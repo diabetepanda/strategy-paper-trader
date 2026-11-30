@@ -94,6 +94,18 @@ def _total_notional_at_open(state, bar_by_coin):
     return total
 
 
+def _total_equity_at_open(state, bar_by_coin):
+    """總權益（跟網站顯示同一套）：已實現權益 + 以這根開盤價計算的浮動損益。
+    進場檢查 1.5 倍槓桿上限時，分母用這個；倉位大小仍只用已實現權益的 0.5%，不要混用。
+    某幣這根沒 K 線時，它的浮動損益當 0（用進場價估）。"""
+    total = state["equity"]
+    for coin, pos in state["positions"].items():
+        bar = bar_by_coin.get(coin)
+        price = float(bar["open"]) if bar else pos["entry_price"]
+        total += pos["qty"] * (price - pos["entry_price"])
+    return total
+
+
 def calc_total_leverage(state, mark_prices):
     """當前總槓桿 = 所有持倉總名目價值（以標記價計）÷ 總權益（現金 + 未實現損益）。
     沒有持倉回傳 0。"""
@@ -173,8 +185,10 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
     只處理 ts > last_processed_ts 的新 K 線；第一次執行時只處理最新一根
     （之前的是暖機歷史，不灌交易紀錄）。重複執行同一批 K 線不會重複開單。
     每根的順序：1) 上一根收盤訊號的待成交單在這根開盤成交（先出場、再按成交額順序進場，
-    進場前檢查 1.5 倍槓桿上限）；2) 盤中止損 / 保本（止損優先）；3) 資金費；4) 收盤訊號
-    （跌破中軌 → 待出場；突破上軌 + 濾網開 + 前 30 名 → 待進場，按成交額排序記錄）。"""
+    進場前檢查 1.5 倍槓桿上限，分母是已實現權益 + 以開盤價計的浮動損益；這根沒該幣 K 線的單
+    留到下一根再試，不作廢）；2) 盤中止損 / 保本（止損優先）；3) 資金費；4) 收盤訊號
+    （跌破中軌 → 待出場；突破上軌 + 濾網開 + 前 30 名 → 待進場，按成交額排序記錄；
+    這根剛止損出場的幣，收盤訊號階段完全跳過，下一根起才可以再依規則判斷）。"""
     funding_maps = funding_maps or {}
     params = state["params"]
     ema_p = int(params.get("ema_period", 15))
@@ -218,22 +232,27 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
 
         # 1) 待成交單在這根開盤成交：先出場，再按成交額順序進場
         pending = state.get("pending") or {}
+        carried = {}  # 這根沒 K 線、成交不了的單，留到下一根再試，不作廢
         if pending:
             state["pending"] = {}
             for coin, order in sorted(pending.items(),
                                       key=lambda kv: 0 if kv[1]["action"] == "exit" else 1):
                 bar = bar_by_coin.get(coin)
                 if bar is None:
-                    continue  # 這根沒該幣的 K 線，無法成交，單子作廢
+                    carried[coin] = order
+                    continue
                 if order["action"] == "exit" and coin in state["positions"]:
                     _close_pos(state, coin, float(bar["open"]), bar_ts, "訊號出場")
                 elif order["action"] == "entry" and coin not in state["positions"]:
-                    # 槓桿上限：開這筆之後總名目 / 已實現權益 > 1.5 倍，整筆略過
+                    # 槓桿上限：開這筆之後總名目 / 總權益（已實現 + 以開盤價計的浮動損益，
+                    # 跟網站顯示同一套）> 1.5 倍，整筆略過、不縮小。
+                    # 倉位大小仍只用已實現權益的 0.5% 算，不受浮動損益影響。
                     qty = position_qty(state["equity"], order["stop_distance"],
                                        float(params.get("risk_pct", 0.005)))
                     new_notional = qty * float(bar["open"])
                     existing = _total_notional_at_open(state, bar_by_coin)
-                    if state["equity"] > 0 and (existing + new_notional) / state["equity"] > max_lev:
+                    total_equity = _total_equity_at_open(state, bar_by_coin)
+                    if total_equity <= 0 or (existing + new_notional) / total_equity > max_lev:
                         continue
                     _open_pos(state, coin, float(bar["open"]), bar_ts,
                               order["stop_distance"], order.get("reason") or "")
@@ -280,6 +299,11 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
             bar = bar_by_coin.get(coin)
             if bar is None:
                 continue
+            # 這根已經止損出場的幣，收盤訊號階段完全跳過：不掛進場單、也不掛出場單，
+            # 下一根起才可以再依規則判斷。（注意：_close_pos 已經把倉位從 positions 拿掉，
+            # 所以這個判斷一定要寫在「if coin in positions」外面，寫在裡面永遠走不到。）
+            if coin in stopped:
+                continue
             close_prices[coin] = float(bar["close"])
             mid, upper = keltner_bands(cs, ema_p, atr_p, ch_mult)
             atr_stop = stop_atr(cs, atr_s)
@@ -287,8 +311,6 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
                 continue  # 暖機不足，跳過
             c = float(bar["close"])
             if coin in state["positions"]:
-                if coin in stopped:
-                    continue  # 這根已被止損出場，不再發訊號
                 if c < mid:
                     new_pending[coin] = {"action": "exit", "stop_distance": None,
                                          "reason": "收盤跌破中軌"}
@@ -299,7 +321,10 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
         # 進場候選按成交額由大到小（top30 順序）記錄，下一根開盤依序成交
         for _rank, coin, dist, reason in sorted(entry_candidates, key=lambda t: t[0]):
             new_pending[coin] = {"action": "entry", "stop_distance": dist, "reason": reason}
-        state["pending"] = new_pending
+        # 沒成交而保留的舊單優先，新訊號不覆蓋它（同一幣不會同時有兩筆待成交單）
+        for k, v in new_pending.items():
+            carried.setdefault(k, v)
+        state["pending"] = carried
 
         # 5) 資金曲線
         _append_curve(state, bar_ts, close_prices)

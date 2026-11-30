@@ -31,7 +31,13 @@ WARMUP_12H = 100  # G1L 12H：每幣抓 100 根 12H（50 天）就夠 EMA15 / AT
 # 成交額排名要 60 根。12H 用 1H 合成（見 indicators.synthesize_12h_utc），
 # 所以每幣要抓 100×12 = 1200 根 1H。
 WARMUP_12H_1H = WARMUP_12H * 12
-WARMUP_BTC_DAILY = 200  # 大盤濾網 EMA150 需要 151 根以上日線
+# 大盤濾網 EMA150 的日線暖機：至少 600 根，留 50 根餘裕所以抓 650 根。
+# 為什麼不能只抓 200 根：EMA 的種子是前 150 根收盤價的平均，之後每根只更新一點點
+# （權重 2/151）。只抓 200 根時，種子之後只更新了 50 次，舊的種子還佔很大比重，
+# EMA 會偏掉。用公開 API 對過：200 根算出來的 EMA150 約 71,407，600 根約 73,433，
+# 差約 2,026（約 2.8%），濾網開關可能因此判錯。抓 650 根時種子之後更新了 500 次，
+# 種子殘留權重只剩 (149/151)^500 ≈ 0.1%，誤差可以忽略。
+WARMUP_BTC_DAILY = 650
 
 
 def now_iso():
@@ -51,6 +57,16 @@ def save_json(path, obj):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)
+
+
+def merge_latest(candles, latest):
+    """把 /market/candles 最新一頁補進 history-candles 抓回的 K 線：去掉重複 ts、依時間排序。
+    history-candles 有時會漏掉最新一根已收盤 K 線（尤其 12H 剛收盤、1H 還沒湊滿 12 根時），
+    沒補的話整根 12H 會因為缺 1H 而被當成未完成丟掉。純函數，好測試。"""
+    seen = {c["ts"] for c in candles}
+    merged = list(candles) + [c for c in latest if c["ts"] not in seen]
+    merged.sort(key=lambda c: c["ts"])
+    return merged
 
 
 def run_portfolio_account(cfg, state, errors):
@@ -73,6 +89,12 @@ def run_portfolio_account(cfg, state, errors):
     for coin in coins:
         try:
             h1 = okx.fetch_candles_back(f"{coin}-USDT-SWAP", "1H", WARMUP_12H_1H)
+            # 補最新一頁：history-candles 可能漏掉最新已收盤的 1H，
+            # 沒補的話 12H 剛收盤時會湊不滿 12 根、整根被丟掉
+            try:
+                h1 = merge_latest(h1, okx.fetch_candles(f"{coin}-USDT-SWAP", "1H", limit=30))
+            except Exception as e:  # noqa: BLE001
+                print(f"[{aid}] {coin} 補最新 1H 失敗（用暖機資料繼續）: {e}")
             cs = synthesize_12h_utc(h1)
             if not cs:
                 skipped.append({"coin": coin, "reason": "1H 合不成 12H K 線"})
@@ -88,6 +110,11 @@ def run_portfolio_account(cfg, state, errors):
         return None
     try:
         btc_daily = okx.fetch_candles_back("BTC-USDT-SWAP", "1Dutc", WARMUP_BTC_DAILY)
+        # 補最新一頁日線（跟舊帳戶同一招，避免 history-candles 漏掉最新已收盤根）
+        try:
+            btc_daily = merge_latest(btc_daily, okx.fetch_candles("BTC-USDT-SWAP", "1Dutc", limit=10))
+        except Exception as e:  # noqa: BLE001
+            print(f"[{aid}] BTC 日線補最新一頁失敗（用暖機資料繼續）: {e}")
     except Exception as e:  # noqa: BLE001
         print(f"[{aid}] BTC 日線抓不到（濾網先當關）: {e}")
         btc_daily = []

@@ -35,8 +35,11 @@ function filtered() {
   let list = [...DATA.accounts];
   if (fStrategy) list = list.filter(a => a.strategy === fStrategy);
   if (fSymbol) list = list.filter(a => a.symbol === fSymbol);
-  if (fPos === "holding") list = list.filter(a => a.position);
-  if (fPos === "flat") list = list.filter(a => !a.position);
+  // 持倉判斷：組合帳戶（G1L）的 position 永遠是 null，真正持倉在 positions；
+  // 單一幣帳戶維持看 position。
+  const hasPos = a => a.kind === "portfolio" ? (a.positions && a.positions.length > 0) : !!a.position;
+  if (fPos === "holding") list = list.filter(a => hasPos(a));
+  if (fPos === "flat") list = list.filter(a => !hasPos(a));
   list.sort((a, b) => (a[sortKey] - b[sortKey]) * sortDir);
   return list;
 }

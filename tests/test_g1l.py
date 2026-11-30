@@ -307,6 +307,83 @@ class TestG1LPortfolio(unittest.TestCase):
         self.assertIn("ETH", st["positions"])
         self.assertEqual(len(st["trades"]), 0)
 
+    def test_stop_then_no_immediate_reentry(self):
+        # 第 1 點回歸測試：開多後，下一根低點打到停損、但收盤又站回上軌。
+        # 舊寫法會平倉後立刻又掛一筆進場單；正確是這根完全跳過，pending 裡沒有該幣。
+        st, by_coin = self._signal_state()
+        self._next_bar(by_coin, BAR_START + 41 * H12)  # 執行根：開盤 105 做多
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertIn("ETH", st["positions"])
+        stop = st["positions"]["ETH"]["stop_price"]
+        # 這根：低點 100 打到停損（約 101.7），收盤 108 又站回上軌之上
+        by_coin["ETH"] = by_coin["ETH"] + [c12(BAR_START + 42 * H12, 105.0, 108.5, 100.0, 108.0)]
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertNotIn("ETH", st["positions"])
+        self.assertEqual(len(st["trades"]), 1)
+        self.assertEqual(st["trades"][0]["exit_reason"], "止損")
+        self.assertLess(st["trades"][0]["exit_price"], stop)
+        self.assertNotIn("ETH", st["pending"])  # 關鍵：同根不立刻重掛進場單
+        # 下一根起可以再依規則判斷：收盤仍在上軌之上 → 重新掛進場單
+        by_coin["ETH"] = by_coin["ETH"] + [c12(BAR_START + 43 * H12, 108.0, 109.0, 107.0, 109.0)]
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertIn("ETH", st["pending"])
+        self.assertEqual(st["pending"]["ETH"]["action"], "entry")
+
+    def test_leverage_uses_total_equity(self):
+        # 第 6 點：槓桿上限的分母是「已實現權益 + 以開盤價計的浮動損益」（跟網站顯示同一套），
+        # 倉位大小仍只用已實現權益的 0.5% 算。
+        # 現有 BTC 持倉：進場 100、數量 140、止損 80（夠遠，不會被測試的 K 線打到）。
+        def setup(btc_open):
+            st = new_portfolio_account(cfg(("BTC", "ETH")))
+            st["positions"]["BTC"] = {
+                "coin": "BTC", "direction": "long", "entry_price": 100.0,
+                "entry_ts": BAR_START, "qty": 140.0, "notional": 14000.0,
+                "initial_stop": 80.0, "stop_price": 80.0, "r": 20.0,
+                "breakeven_active": False, "funding_total": 0.0,
+                "entry_fee": 7.0, "entry_reason": "測試用持倉"}
+            by_coin = {
+                "BTC": flat12(40, qv=1000.0) + [breakout_bar(BAR_START + 40 * H12, qv=1000.0)],
+                "ETH": flat12(40, qv=500.0) + [breakout_bar(BAR_START + 40 * H12, qv=500.0)],
+            }
+            process_new_bars(st, by_coin, filter_on_daily())
+            self.assertEqual(list(st["pending"].keys()), ["ETH"])
+            # 執行根：ETH 開盤 100 做多；BTC 開盤價決定浮動損益
+            by_coin["BTC"] = by_coin["BTC"] + [c12(BAR_START + 41 * H12, btc_open, btc_open + 1, btc_open - 1, btc_open, 1000.0)]
+            by_coin["ETH"] = by_coin["ETH"] + [c12(BAR_START + 41 * H12, 100.0, 101.0, 99.5, 101.0, 500.0)]
+            process_new_bars(st, by_coin, filter_on_daily())
+            return st
+        # (a) BTC 浮盈：開盤 110，總權益 10000+1400=11400，
+        # (15400+1514)/11400 ≈ 1.48 ≤ 1.5 → 開得進去（只用已實現權益算會是 1.69，舊寫法會略過）
+        st_a = setup(110.0)
+        self.assertIn("ETH", st_a["positions"])
+        # (b) BTC 浮虧：開盤 90，總權益 10000-1400=8600，
+        # (12600+1514)/8600 ≈ 1.64 > 1.5 → 整筆略過（只用已實現權益算會是 1.41，舊寫法會開進去）
+        st_b = setup(90.0)
+        self.assertNotIn("ETH", st_b["positions"])
+        self.assertIn("BTC", st_b["positions"])
+
+    def test_pending_carried_when_bar_missing(self):
+        # 第 7 點：待成交單在「這根沒有該幣 K 線」時留到下一根再試，不直接作廢。
+        st = new_portfolio_account(cfg(("BTC", "ETH")))
+        by_coin = {
+            "BTC": flat12(40, qv=100.0),
+            "ETH": flat12(40, qv=1000.0) + [breakout_bar(BAR_START + 40 * H12, qv=1000.0)],
+        }
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertEqual(list(st["pending"].keys()), ["ETH"])
+        # 下一根只有 BTC 有 K 線，ETH 缺根：ETH 的進場單要留著，不能作廢
+        by_coin["BTC"] = by_coin["BTC"] + [c12(BAR_START + 41 * H12, 100.0, 100.5, 99.5, 100.0, 100.0)]
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertIn("ETH", st["pending"])
+        self.assertEqual(st["pending"]["ETH"]["action"], "entry")
+        self.assertNotIn("ETH", st["positions"])
+        # 再下一根 ETH 的 K 線回來了：開盤成交
+        by_coin["ETH"] = by_coin["ETH"] + [c12(BAR_START + 42 * H12, 105.0, 106.0, 104.0, 106.0, 1000.0)]
+        by_coin["BTC"] = by_coin["BTC"] + [c12(BAR_START + 42 * H12, 100.0, 100.5, 99.5, 100.0, 100.0)]
+        process_new_bars(st, by_coin, filter_on_daily())
+        self.assertIn("ETH", st["positions"])
+        self.assertEqual(st["pending"], {})
+
     def test_stats_and_leverage(self):
         st, by_coin = self._signal_state()
         self._next_bar(by_coin, BAR_START + 41 * H12)
@@ -317,6 +394,27 @@ class TestG1LPortfolio(unittest.TestCase):
         self.assertLess(stats["total_leverage"], 1.5)
         self.assertEqual(stats["positions_count"], 1)
         self.assertEqual(calc_total_leverage(new_portfolio_account(cfg(())), {}), 0.0)
+
+
+class TestRunHelpers(unittest.TestCase):
+    def test_merge_latest(self):
+        # 第 2 點：補最新一頁的純邏輯——去重、依時間排序、不改原本的 list
+        from run import merge_latest, WARMUP_BTC_DAILY
+        a = [c12(BASE_TS, 100, 101, 99, 100), c12(BASE_TS + 3600000, 100, 101, 99, 100)]
+        b = [c12(BASE_TS + 3600000, 100, 101, 99, 100), c12(BASE_TS + 7200000, 100, 101, 99, 100)]
+        out = merge_latest(a, b)
+        self.assertEqual([c["ts"] for c in out],
+                         [BASE_TS, BASE_TS + 3600000, BASE_TS + 7200000])
+        self.assertEqual(len(a), 2)  # 原本的不被改到
+        # 最新一頁完全是舊資料時，原樣回傳
+        self.assertEqual([c["ts"] for c in merge_latest(a, a)], [c["ts"] for c in a])
+        # 空的也不會壞
+        self.assertEqual(merge_latest([], b), b)
+
+    def test_btc_daily_warmup_at_least_600(self):
+        # 第 2 點：BTC 日線暖機至少 600 根（EMA150 種子誤差才夠小）
+        from run import WARMUP_BTC_DAILY
+        self.assertGreaterEqual(WARMUP_BTC_DAILY, 600)
 
 
 if __name__ == "__main__":
