@@ -69,27 +69,42 @@ def fetch_history_candles(inst_id, bar, limit=100, before=None, after=None):
     return parse_candles(resp.get("data"))
 
 
+def _fetch_history_raw(inst_id, bar, limit=100, after=None):
+    """抓一頁 history-candles 的「原始」回傳（未過濾 confirm），供分頁迴圈判斷。
+    OKX 官方定義：after = 只回傳比該 ts 更舊（更早）的資料；before = 只回傳更新的資料。
+    所以往前（更舊）翻頁要用 after=最舊一根的 ts，絕對不能用 before。"""
+    params = {"instId": inst_id, "bar": bar, "limit": str(limit)}
+    if after is not None:
+        params["after"] = str(after)
+    resp = _get("/api/v5/market/history-candles", params)
+    if resp.get("code") != "0":
+        raise RuntimeError(f"OKX history-candles 錯誤 {inst_id} {bar}: {resp}")
+    return resp.get("data") or []
+
+
 def fetch_candles_back(inst_id, bar, count, end_before=None):
     """往回抓足夠歷史暖機（例如 4H 至少 600 根）。用 history-candles 分頁往前抓，
-    回傳依 ts 遞增、只含已收盤的 K 線。end_before：只抓 ts < end_before 的（不含未收盤的最新根）。"""
+    回傳依 ts 遞增、只含已收盤的 K 線。end_before：只抓 ts < end_before 的（不含未收盤的最新根）。
+    修正：用 after=最舊一根 ts 往前翻頁；只有「OKX 原始回傳是空的」才停，
+    不能用「過濾後不滿 100 根」當停止條件（濾掉未收盤那根後常常只剩 99 根）。"""
     got = []
-    before = end_before
-    # OKX 單次上限 100（history 可到 100），分頁抓
-    while len(got) < count:
-        page = fetch_history_candles(inst_id, bar, limit=100, before=before)
-        if not page:
-            break
-        got.extend(page)
-        before = page[0]["ts"]  # 最舊一根的 ts，再往前抓
-        if len(page) < 100:
-            break
-        time.sleep(0.15)
-    got.sort(key=lambda c: c["ts"])
-    # 去重後取最後 count 根
     dedup = {}
-    for c in got:
-        dedup[c["ts"]] = c
-    return sorted(dedup.values(), key=lambda c: c["ts"])[-count:]
+    cursor = end_before  # after 游標：下一頁只拿比它更舊的
+    max_pages = count // 100 + 10  # 安全上限，避免無限迴圈
+    for _ in range(max_pages):
+        if len(dedup) >= count:
+            break
+        raw = _fetch_history_raw(inst_id, bar, limit=100, after=cursor)
+        if not raw:
+            break  # 只有原始回傳為空才停
+        page = parse_candles(raw)
+        for c in page:
+            dedup[c["ts"]] = c
+        # 下一頁往更舊翻：after = 這頁原始資料裡最舊一根的 ts
+        cursor = min(int(row[0]) for row in raw)
+        time.sleep(0.15)
+    got = sorted(dedup.values(), key=lambda c: c["ts"])
+    return got[-count:]
 
 
 def fetch_mark_price(inst_id):
