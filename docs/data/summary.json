@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T21:07:32.002619Z",
+  "updated_at": "2026-11-30T22:07:13.432464Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58412.5,
+      "mark_price": 58967.4,
       "trades": [],
       "equity_curve": [
         {
@@ -68,7 +68,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1634.83,
+      "mark_price": 1646.58,
       "trades": [],
       "equity_curve": [
         {
@@ -115,7 +115,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.9,
+      "mark_price": 71.47,
       "trades": [],
       "equity_curve": [
         {
@@ -162,7 +162,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 548.6,
+      "mark_price": 551.36,
       "trades": [],
       "equity_curve": [
         {
@@ -198,11 +198,11 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9979.75,
-      "total_return_pct": -0.2,
+      "equity": 9947.74,
+      "total_return_pct": -0.52,
       "win_rate": 0.0,
       "profit_factor": 0.0,
-      "max_drawdown_pct": 0.14,
+      "max_drawdown_pct": 0.62,
       "trades_count": 0,
       "avg_net_pnl": 0.0,
       "avg_gross_pnl": 0.0,
@@ -213,18 +213,18 @@
         "entry_ts": 1796065200000,
         "qty": 0.067999,
         "notional": 3960.49,
-        "mark_price": 58511.8,
-        "unrealized_pnl": -18.27,
-        "unrealized_pct": -0.46,
+        "mark_price": 58982.5,
+        "unrealized_pnl": -50.28,
+        "unrealized_pct": -1.27,
         "stop_price": 59719.50282022688,
         "initial_stop": 59719.50282022688,
         "take_profit": "訊號出場",
-        "r_current": -0.18,
+        "r_current": -0.5,
         "breakeven_active": false,
         "funding_total": 0.0
       },
       "position_status": "空",
-      "mark_price": 58511.8,
+      "mark_price": 58982.5,
       "trades": [],
       "equity_curve": [
         {
@@ -294,9 +294,13 @@
         {
           "ts": 1796068800000,
           "equity": 9996.03
+        },
+        {
+          "ts": 1796072400000,
+          "equity": 9948.24
         }
       ],
-      "last_processed_ts": 1796068800000,
+      "last_processed_ts": 1796072400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10010.16
@@ -319,7 +323,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.86,
+      "mark_price": 71.47,
       "trades": [],
       "equity_curve": [
         {
@@ -389,9 +393,13 @@
         {
           "ts": 1796068800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796072400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796068800000,
+      "last_processed_ts": 1796072400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -414,7 +422,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1635.88,
+      "mark_price": 1647.49,
       "trades": [],
       "equity_curve": [
         {
@@ -461,7 +469,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.84,
+      "mark_price": 71.5,
       "trades": [],
       "equity_curve": [
         {
@@ -508,7 +516,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58489.8,
+      "mark_price": 59029.4,
       "trades": [],
       "equity_curve": [
         {
@@ -578,9 +586,13 @@
         {
           "ts": 1796068800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796072400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796068800000,
+      "last_processed_ts": 1796072400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -603,7 +615,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1635.65,
+      "mark_price": 1649.48,
       "trades": [],
       "equity_curve": [
         {
@@ -673,9 +685,13 @@
         {
           "ts": 1796068800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796072400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796068800000,
+      "last_processed_ts": 1796072400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -698,7 +714,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.85,
+      "mark_price": 71.66,
       "trades": [],
       "equity_curve": [
         {
@@ -768,9 +784,13 @@
         {
           "ts": 1796068800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796072400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796068800000,
+      "last_processed_ts": 1796072400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -793,7 +813,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1635.59,
+      "mark_price": 1648.68,
       "trades": [],
       "equity_curve": [
         {
@@ -840,7 +860,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.85,
+      "mark_price": 71.62,
       "trades": [],
       "equity_curve": [
         {
