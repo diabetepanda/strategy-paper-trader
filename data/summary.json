@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T14:17:38.154820Z",
+  "updated_at": "2026-11-30T15:07:35.231442Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59028.8,
+      "mark_price": 59050.4,
       "trades": [],
       "equity_curve": [
         {
@@ -60,7 +60,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1634.34,
+      "mark_price": 1637.99,
       "trades": [],
       "equity_curve": [
         {
@@ -99,7 +99,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.5,
+      "mark_price": 70.64,
       "trades": [],
       "equity_curve": [
         {
@@ -138,7 +138,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 549.6,
+      "mark_price": 551.89,
       "trades": [],
       "equity_curve": [
         {
@@ -177,7 +177,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59030.2,
+      "mark_price": 59067.8,
       "trades": [],
       "equity_curve": [
         {
@@ -219,9 +219,13 @@
         {
           "ts": 1796043600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796047200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796043600000,
+      "last_processed_ts": 1796047200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -244,7 +248,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.5,
+      "mark_price": 70.69,
       "trades": [],
       "equity_curve": [
         {
@@ -286,9 +290,13 @@
         {
           "ts": 1796043600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796047200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796043600000,
+      "last_processed_ts": 1796047200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -311,7 +319,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1633.97,
+      "mark_price": 1639.12,
       "trades": [],
       "equity_curve": [
         {
@@ -350,7 +358,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.5,
+      "mark_price": 70.71,
       "trades": [],
       "equity_curve": [
         {
@@ -389,7 +397,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59014.7,
+      "mark_price": 59078.6,
       "trades": [],
       "equity_curve": [
         {
@@ -431,9 +439,13 @@
         {
           "ts": 1796043600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796047200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796043600000,
+      "last_processed_ts": 1796047200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -456,7 +468,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1634.18,
+      "mark_price": 1638.86,
       "trades": [],
       "equity_curve": [
         {
@@ -498,9 +510,13 @@
         {
           "ts": 1796043600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796047200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796043600000,
+      "last_processed_ts": 1796047200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -523,7 +539,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.51,
+      "mark_price": 70.7,
       "trades": [],
       "equity_curve": [
         {
@@ -565,9 +581,13 @@
         {
           "ts": 1796043600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796047200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796043600000,
+      "last_processed_ts": 1796047200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -590,7 +610,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1633.81,
+      "mark_price": 1640.26,
       "trades": [],
       "equity_curve": [
         {
@@ -629,7 +649,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.49,
+      "mark_price": 70.73,
       "trades": [],
       "equity_curve": [
         {
@@ -657,7 +677,7 @@
       "strategy_name": "G1L 12H Keltner 多頭組合",
       "symbol": "多幣組合",
       "timeframe": "12H",
-      "rules_zh": "一個帳戶同時持有多個幣，共用同一份資金，各自從 10,000 USDT 起跑。\n幣池是 40 個 USDT 永續合約，每根 12H K 線收盤時，用過去 30 天的成交額（USDT）排名，只有當下前 30 名的幣可以開新倉；已經持有的不會因為掉出前 30 名而被平倉。\n中軌是收盤價的 EMA15，上軌是中軌加 2.5 倍 ATR20，停損用 ATR14。\n大盤濾網：BTC 最後一根已收盤的日線收盤價要在日線 EMA150 之上，濾網才開。\n進場只做多：某幣 12H 收盤高於上軌、濾網開、目前沒持倉，就在下一根 12H 開盤價做多；倉位大小讓進場價到初始停損的距離剛好等於已實現權益的 0.5%。\n總槓桿上限 1.5 倍：開這筆之後總名目價值除以權益會超過 1.5 倍，這筆整筆略過，不縮小下單；同一根 K 線多個幣同時出訊號，按過去 30 天成交額由大到小處理。\n出場：初始停損在進場價下方 2.5 倍 ATR14，K 線內碰到就出場，開盤跳空穿過用開盤價成交；浮盈達 +1R 後，從下一根 12H 起把停損移到進場價加 0.14%；12H 收盤跌破中軌時，下一根開盤出場；同一根 K 線內止損優先。",
+      "rules_zh": "一個帳戶同時持有多個幣，共用同一份資金，各自從 10,000 USDT 起跑。\n幣池是 40 個 USDT 永續合約，每根 12H K 線收盤時，用過去 30 天的成交額（USDT）排名，只有當下前 30 名的幣可以開新倉；已經持有的不會因為掉出前 30 名而被平倉。\n中軌是收盤價的 EMA15，上軌是中軌加 2.5 倍 ATR20，停損用 ATR14。\n大盤濾網：BTC 最後一根已收盤的日線收盤價要在日線 EMA150 之上，濾網才開。\n進場只做多：某幣 12H 收盤高於上軌、濾網開、目前沒持倉，就在下一根 12H 開盤價做多；倉位大小讓進場價到初始停損的距離剛好等於已實現權益的 0.5%。\n總槓桿上限 1.5 倍：開這筆之後總名目價值除以總權益（已實現權益加浮動損益）會超過 1.5 倍，這筆整筆略過，不縮小下單；倉位大小仍只用已實現權益的 0.5% 算。\n同一根 K 線多個幣同時出訊號，按過去 30 天成交額由大到小處理。\n出場：初始停損在進場價下方 2.5 倍 ATR14，K 線內碰到就出場，開盤跳空穿過用開盤價成交；浮盈達 +1R 後，從下一根 12H 起把停損移到進場價加 0.14%；12H 收盤跌破中軌時，下一根開盤出場；同一根 K 線內止損優先。",
       "equity": 10000.0,
       "total_return_pct": 0.0,
       "win_rate": 0.0,
