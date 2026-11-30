@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T09:03:27.520001Z",
+  "updated_at": "2026-11-30T09:04:18.480967Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59459.6,
+      "mark_price": 59433.0,
       "trades": [],
       "equity_curve": [
         {
@@ -33,7 +33,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "keltner-eth-4h",
@@ -53,7 +56,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1656.25,
+      "mark_price": 1656.3,
       "trades": [],
       "equity_curve": [
         {
@@ -65,7 +68,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "keltner-sol-4h",
@@ -85,7 +91,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.56,
+      "mark_price": 71.57,
       "trades": [],
       "equity_curve": [
         {
@@ -97,7 +103,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "keltner-bnb-4h",
@@ -117,7 +126,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 552.45,
+      "mark_price": 552.55,
       "trades": [],
       "equity_curve": [
         {
@@ -129,7 +138,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "dualthrust-btc-1h",
@@ -149,7 +161,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59455.8,
+      "mark_price": 59473.6,
       "trades": [],
       "equity_curve": [
         {
@@ -173,7 +185,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796025600000
+      "last_processed_ts": 1796025600000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "dualthrust-sol-1h",
@@ -193,7 +208,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.56,
+      "mark_price": 71.57,
       "trades": [],
       "equity_curve": [
         {
@@ -217,7 +232,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796025600000
+      "last_processed_ts": 1796025600000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "bollinger-eth-4h",
@@ -237,7 +255,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1656.52,
+      "mark_price": 1657.09,
       "trades": [],
       "equity_curve": [
         {
@@ -249,7 +267,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "bollinger-sol-4h",
@@ -269,7 +290,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.57,
+      "mark_price": 71.58,
       "trades": [],
       "equity_curve": [
         {
@@ -281,7 +302,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "rbreaker-btc-1h",
@@ -301,7 +325,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59449.9,
+      "mark_price": 59488.1,
       "trades": [],
       "equity_curve": [
         {
@@ -325,7 +349,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796025600000
+      "last_processed_ts": 1796025600000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "rbreaker-eth-1h",
@@ -345,7 +372,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1656.23,
+      "mark_price": 1657.64,
       "trades": [],
       "equity_curve": [
         {
@@ -369,7 +396,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796025600000
+      "last_processed_ts": 1796025600000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "rbreaker-sol-1h",
@@ -389,7 +419,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.57,
+      "mark_price": 71.6,
       "trades": [],
       "equity_curve": [
         {
@@ -413,7 +443,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796025600000
+      "last_processed_ts": 1796025600000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "psar-eth-4h",
@@ -433,7 +466,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1656.19,
+      "mark_price": 1657.35,
       "trades": [],
       "equity_curve": [
         {
@@ -445,7 +478,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     },
     {
       "id": "psar-sol-4h",
@@ -465,7 +501,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.56,
+      "mark_price": 71.6,
       "trades": [],
       "equity_curve": [
         {
@@ -477,7 +513,10 @@
           "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796011200000
+      "last_processed_ts": 1796011200000,
+      "candles_count": 600,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
     }
   ],
   "errors": []
