@@ -15,7 +15,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
 from config import load_accounts  # noqa: E402
-from engine import new_account, process_candles, calc_stats  # noqa: E402
+from engine import new_account, process_candles, calc_stats, backfill_peak_drawdown, downsample_equity_curve  # noqa: E402
 from strategies import load_strategy  # noqa: E402
 import okx  # noqa: E402
 
@@ -60,9 +60,17 @@ def main():
             state["accounts"][aid] = acct
         mod = load_strategy(cfg["strategy"])
         bar = cfg["timeframe"]
+        # 舊版 state 沒有 peak/max_drawdown 欄位時，先從現有資金曲線補算
+        backfill_peak_drawdown(acct)
+        candles_count = 0
+        warmup_ok = False
         try:
             # 暖機 + 新 K 線：往回抓 600 根（含已處理過的，引擎會從 last_processed_ts 接著跑）
             candles = okx.fetch_candles_back(cfg["symbol"], bar, WARMUP)
+            candles_count = len(candles)
+            # 暖機是否足夠：K 線要抓滿 600 根，EMA200 策略還要至少 202 根
+            warmup_ok = candles_count >= WARMUP
+            print(f"[{aid}] 抓到 K 線 {candles_count} 根，暖機{'足夠' if warmup_ok else '不足'}")
             # 再抓最新一頁，補上 history 分頁可能漏掉的最新已收盤根
             try:
                 latest = okx.fetch_candles(cfg["symbol"], bar, limit=10)
@@ -127,10 +135,14 @@ def main():
             "trades": acct.get("trades", []),
             "equity_curve": acct.get("equity_curve", []),
             "last_processed_ts": acct.get("last_processed_ts"),
+            "candles_count": candles_count,
+            "warmup_ok": warmup_ok,
+            "peak_equity": acct.get("peak_equity"),
         })
-        # 限制資金曲線長度（保留最近 2000 點，檔案不會無限變大）
+        # 資金曲線縮小檔案：抽樣保留（最近 500 點全留，較舊的每 6 點留 1 點，
+        # 並保留舊資料最高點），不是直接砍掉舊資料；最大回撤已另存 state，不受影響
         if len(acct["equity_curve"]) > 2000:
-            acct["equity_curve"] = acct["equity_curve"][-2000:]
+            acct["equity_curve"] = downsample_equity_curve(acct["equity_curve"])
 
     state["updated_at"] = now_iso()
     summary = {"updated_at": now_iso(), "initial_equity": 10000,
