@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:07:41.450399Z",
+  "updated_at": "2026-11-30T21:07:32.002619Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58127.5,
+      "mark_price": 58412.5,
       "trades": [],
       "equity_curve": [
         {
@@ -68,7 +68,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1623.59,
+      "mark_price": 1634.83,
       "trades": [],
       "equity_curve": [
         {
@@ -115,7 +115,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.42,
+      "mark_price": 70.9,
       "trades": [],
       "equity_curve": [
         {
@@ -162,7 +162,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 546.19,
+      "mark_price": 548.6,
       "trades": [],
       "equity_curve": [
         {
@@ -198,11 +198,11 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10006.14,
-      "total_return_pct": 0.06,
+      "equity": 9979.75,
+      "total_return_pct": -0.2,
       "win_rate": 0.0,
       "profit_factor": 0.0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.14,
       "trades_count": 0,
       "avg_net_pnl": 0.0,
       "avg_gross_pnl": 0.0,
@@ -213,18 +213,18 @@
         "entry_ts": 1796065200000,
         "qty": 0.067999,
         "notional": 3960.49,
-        "mark_price": 58123.7,
-        "unrealized_pnl": 8.12,
-        "unrealized_pct": 0.2,
+        "mark_price": 58511.8,
+        "unrealized_pnl": -18.27,
+        "unrealized_pct": -0.46,
         "stop_price": 59719.50282022688,
         "initial_stop": 59719.50282022688,
         "take_profit": "訊號出場",
-        "r_current": 0.08,
+        "r_current": -0.18,
         "breakeven_active": false,
         "funding_total": 0.0
       },
       "position_status": "空",
-      "mark_price": 58123.7,
+      "mark_price": 58511.8,
       "trades": [],
       "equity_curve": [
         {
@@ -290,9 +290,13 @@
         {
           "ts": 1796065200000,
           "equity": 10010.16
+        },
+        {
+          "ts": 1796068800000,
+          "equity": 9996.03
         }
       ],
-      "last_processed_ts": 1796065200000,
+      "last_processed_ts": 1796068800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10010.16
@@ -315,7 +319,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.42,
+      "mark_price": 70.86,
       "trades": [],
       "equity_curve": [
         {
@@ -381,9 +385,13 @@
         {
           "ts": 1796065200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796068800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796065200000,
+      "last_processed_ts": 1796068800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -406,7 +414,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1623.95,
+      "mark_price": 1635.88,
       "trades": [],
       "equity_curve": [
         {
@@ -453,7 +461,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.42,
+      "mark_price": 70.84,
       "trades": [],
       "equity_curve": [
         {
@@ -500,7 +508,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58119.9,
+      "mark_price": 58489.8,
       "trades": [],
       "equity_curve": [
         {
@@ -566,9 +574,13 @@
         {
           "ts": 1796065200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796068800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796065200000,
+      "last_processed_ts": 1796068800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -591,7 +603,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1623.49,
+      "mark_price": 1635.65,
       "trades": [],
       "equity_curve": [
         {
@@ -657,9 +669,13 @@
         {
           "ts": 1796065200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796068800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796065200000,
+      "last_processed_ts": 1796068800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -682,7 +698,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.41,
+      "mark_price": 70.85,
       "trades": [],
       "equity_curve": [
         {
@@ -748,9 +764,13 @@
         {
           "ts": 1796065200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796068800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796065200000,
+      "last_processed_ts": 1796068800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -773,7 +793,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1623.3,
+      "mark_price": 1635.59,
       "trades": [],
       "equity_curve": [
         {
@@ -820,7 +840,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.41,
+      "mark_price": 70.85,
       "trades": [],
       "equity_curve": [
         {
