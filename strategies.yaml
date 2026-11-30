@@ -1,1 +1,141 @@
-# test - will be replaced by full push
+# 策略紙上交易場 — 帳戶設定檔
+# 每一個「策略 × 幣種」都是一個完全獨立的虛擬帳戶，各自從 10000 USDT 起跑。
+# 以後加新策略 = 新增 1 個 strategies/*.py + 在這裡加 1 筆，網站會自動出現新卡片，不用改網頁。
+# 幣種一律是 USDT 永續（-USDT-SWAP）。時框：1H / 4H。
+# 參數說明見各策略檔內的白話中文規則。
+accounts:
+  - id: keltner-btc-4h
+    strategy: keltner
+    symbol: BTC-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 20
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.5
+      stop_mult: 2.5
+
+  - id: keltner-eth-4h
+    strategy: keltner
+    symbol: ETH-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 20
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.5
+      stop_mult: 2.5
+
+  - id: keltner-sol-4h
+    strategy: keltner
+    symbol: SOL-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 20
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.5
+      stop_mult: 2.5
+
+  - id: keltner-bnb-4h
+    strategy: keltner
+    symbol: BNB-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 20
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.5
+      stop_mult: 2.5
+
+  - id: dualthrust-btc-1h
+    strategy: dual_thrust
+    symbol: BTC-USDT-SWAP
+    timeframe: 1H
+    params:
+      lookback_days: 4
+      k1: 0.5
+      k2: 0.5
+      atr_period: 14
+      stop_mult: 2.5
+
+  - id: dualthrust-sol-1h
+    strategy: dual_thrust
+    symbol: SOL-USDT-SWAP
+    timeframe: 1H
+    params:
+      lookback_days: 4
+      k1: 0.5
+      k2: 0.5
+      atr_period: 14
+      stop_mult: 2.5
+
+  - id: bollinger-eth-4h
+    strategy: bollinger_ema
+    symbol: ETH-USDT-SWAP
+    timeframe: 4H
+    params:
+      bb_period: 20
+      bb_mult: 2.0
+      ema_period: 200
+      atr_period: 14
+      stop_mult: 2.0
+
+  - id: bollinger-sol-4h
+    strategy: bollinger_ema
+    symbol: SOL-USDT-SWAP
+    timeframe: 4H
+    params:
+      bb_period: 20
+      bb_mult: 2.0
+      ema_period: 200
+      atr_period: 14
+      stop_mult: 2.0
+
+  - id: rbreaker-btc-1h
+    strategy: rbreaker
+    symbol: BTC-USDT-SWAP
+    timeframe: 1H
+    params:
+      atr_period: 14
+      stop_mult: 2.5
+
+  - id: rbreaker-eth-1h
+    strategy: rbreaker
+    symbol: ETH-USDT-SWAP
+    timeframe: 1H
+    params:
+      atr_period: 14
+      stop_mult: 2.5
+
+  - id: rbreaker-sol-1h
+    strategy: rbreaker
+    symbol: SOL-USDT-SWAP
+    timeframe: 1H
+    params:
+      atr_period: 14
+      stop_mult: 2.5
+
+  - id: psar-eth-4h
+    strategy: psar_ema
+    symbol: ETH-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 200
+      atr_period: 14
+      stop_mult: 3.0
+      psar_start: 0.01
+      psar_step: 0.01
+      psar_max: 0.2
+
+  - id: psar-sol-4h
+    strategy: psar_ema
+    symbol: SOL-USDT-SWAP
+    timeframe: 4H
+    params:
+      ema_period: 200
+      atr_period: 14
+      stop_mult: 3.0
+      psar_start: 0.01
+      psar_step: 0.01
+      psar_max: 0.2
