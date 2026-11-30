@@ -69,6 +69,31 @@ class TestDualThrust(unittest.TestCase):
                                     "atr_period": 14, "stop_mult": 2.5})
         self.assertEqual(sig["action"], "flip_long")
 
+    def test_incomplete_first_day_is_skipped(self):
+        # 第 1 天只有 10 根（不完整，H=200 L=10 的極端價位）、接著 4 個完整日（H=110 L=90）、今天
+        # 若把不完整那天算進去，Range 會被拉到 190、上軌 195，收盤 110 不會做多；
+        # 正確做法是丟掉那天，只用 4 個完整日，Range=10、上軌=105，收盤 110 → 做多
+        cs = []
+        ts = BASE_TS  # 2026-01-01 00:00 UTC，不完整日：只有 10 根
+        for h in range(10):
+            hi, lo = (200, 10) if h == 5 else (100, 100)
+            cs.append(candle(ts, 100, hi, lo, 100))
+            ts += 3600000
+        ts = BASE_TS + 24 * 3600000  # 從 01-02 00:00 開始，4 個完整日
+        for _day in range(4):
+            for h in range(24):
+                hi, lo = (110, 90) if h == 10 else (100, 100)
+                cs.append(candle(ts, 100, hi, lo, 100))
+                ts += 3600000
+        for h in range(6):  # 今天 01-06：收盤衝到 110
+            cl = 100 + h * 2
+            cs.append(candle(ts, 100 if h == 0 else 100 + (h - 1) * 2,
+                             max(100, cl) + 0.5, min(100, cl) - 0.5, cl))
+            ts += 3600000
+        sig = dual_thrust.evaluate(cs, None, {}, {"lookback_days": 4, "k1": 0.5, "k2": 0.5,
+                                                  "atr_period": 14, "stop_mult": 2.5})
+        self.assertEqual(sig["action"], "long")
+
 
 class TestBollinger(unittest.TestCase):
     def test_long_on_reenter_above_lower_and_above_ema200(self):
@@ -110,6 +135,27 @@ class TestRBreaker(unittest.TestCase):
     def test_long_above_r3(self):
         # 前日 P=100, R3=130 → 今天收盤 131 做多
         cs = self._candles([100, 120, 131])
+        sig = rbreaker.evaluate(cs, None, {}, {"atr_period": 14, "stop_mult": 2.5})
+        self.assertEqual(sig["action"], "long")
+
+    def test_incomplete_prev_day_is_skipped(self):
+        # 前一天不完整（01-01 只有 10 根，H=200 L=10），再前一個完整日是 01-02（H=110 L=90 C=100）
+        # 正確做法：用最近一個「完整」日算價位，P=100、R3=130，今天收盤 131 → 做多。
+        # 若誤用不完整那天，R3 會變成 386 以上，不會做多。
+        cs = []
+        ts = BASE_TS
+        for h in range(10):
+            hi, lo = (200, 10) if h == 5 else (100, 100)
+            cs.append(candle(ts, 100, hi, lo, 100))
+            ts += 3600000
+        ts = BASE_TS + 24 * 3600000
+        for h in range(24):
+            hi, lo = (110, 90) if h == 10 else (100, 100)
+            cs.append(candle(ts, 100, hi, lo, 100))
+            ts += 3600000
+        for cl in [100, 120, 131]:
+            cs.append(candle(ts, cl, cl + 1, cl - 1, cl))
+            ts += 3600000
         sig = rbreaker.evaluate(cs, None, {}, {"atr_period": 14, "stop_mult": 2.5})
         self.assertEqual(sig["action"], "long")
 
