@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T22:07:13.432464Z",
+  "updated_at": "2026-11-30T22:31:03.287767Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58967.4,
+      "mark_price": 58900.5,
       "trades": [],
       "equity_curve": [
         {
@@ -68,7 +68,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1646.58,
+      "mark_price": 1653.18,
       "trades": [],
       "equity_curve": [
         {
@@ -115,7 +115,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.47,
+      "mark_price": 71.76,
       "trades": [],
       "equity_curve": [
         {
@@ -162,7 +162,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 551.36,
+      "mark_price": 552.48,
       "trades": [],
       "equity_curve": [
         {
@@ -198,8 +198,8 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9947.74,
-      "total_return_pct": -0.52,
+      "equity": 9953.3,
+      "total_return_pct": -0.47,
       "win_rate": 0.0,
       "profit_factor": 0.0,
       "max_drawdown_pct": 0.62,
@@ -213,18 +213,18 @@
         "entry_ts": 1796065200000,
         "qty": 0.067999,
         "notional": 3960.49,
-        "mark_price": 58982.5,
-        "unrealized_pnl": -50.28,
-        "unrealized_pct": -1.27,
+        "mark_price": 58900.7,
+        "unrealized_pnl": -44.72,
+        "unrealized_pct": -1.13,
         "stop_price": 59719.50282022688,
         "initial_stop": 59719.50282022688,
         "take_profit": "訊號出場",
-        "r_current": -0.5,
+        "r_current": -0.45,
         "breakeven_active": false,
         "funding_total": 0.0
       },
       "position_status": "空",
-      "mark_price": 58982.5,
+      "mark_price": 58900.7,
       "trades": [],
       "equity_curve": [
         {
@@ -323,7 +323,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.47,
+      "mark_price": 71.75,
       "trades": [],
       "equity_curve": [
         {
@@ -422,7 +422,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1647.49,
+      "mark_price": 1652.52,
       "trades": [],
       "equity_curve": [
         {
@@ -469,7 +469,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.5,
+      "mark_price": 71.74,
       "trades": [],
       "equity_curve": [
         {
@@ -516,7 +516,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59029.4,
+      "mark_price": 58915.7,
       "trades": [],
       "equity_curve": [
         {
@@ -615,7 +615,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1649.48,
+      "mark_price": 1653.14,
       "trades": [],
       "equity_curve": [
         {
@@ -714,7 +714,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.66,
+      "mark_price": 71.73,
       "trades": [],
       "equity_curve": [
         {
@@ -813,7 +813,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1648.68,
+      "mark_price": 1652.99,
       "trades": [],
       "equity_curve": [
         {
@@ -860,7 +860,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 71.62,
+      "mark_price": 71.73,
       "trades": [],
       "equity_curve": [
         {
