@@ -22,7 +22,7 @@
 
 ```bash
 python3 run.py   # 抓 OKX 公開 K 線 → 引擎逐根處理 → 寫 data/state.json、data/summary.json、docs/data/summary.json
-python3 -m unittest discover -s tests   # 測試，38 項
+python3 -m unittest discover -s tests   # 測試，49 項
 ```
 
 - 只用 Python 標準庫，零外部依賴（連 PyYAML 都不用，`config.py` 自己解析本專案用的簡單 YAML）。
@@ -40,6 +40,17 @@ python3 -m unittest discover -s tests   # 測試，38 項
 - 日線一律 UTC 日界（用 1H 合成 UTC 00:00–24:00），不用 OKX 預設的香港時間 1D。
 - 從第一次執行那一刻開始往前跑，不用歷史資料預先灌交易紀錄。啟動時往回抓 600 根暖機（才算得出 EMA200）。
 - 策略 3 的止損與保本以「收盤價」判斷；策略 2 被止損打掉的那一根不反手。
+
+## cron-job.org 設定步驟
+
+GitHub 內建定時常常延遲或漏跑，所以用 cron-job.org 每小時觸發一次 workflow（repo 裡還有備用排程每小時第 7 分鐘，重複觸發沒關係）：
+
+1. 到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token。
+2. Token name 填 strategy-paper-trader-cron；Repository access 選 Only select repositories，只選 strategy-paper-trader 這個 repo；Repository permissions 只開 Actions，選 Read and write，其他權限都不要開。按 Generate token。
+3. 打開 cron-job.org，登入後按 Create cronjob，Title 填 strategy-paper-trader。
+4. URL 填 https://api.github.com/repos/diabetepanda/strategy-paper-trader/actions/workflows/run.yml/dispatches，方法選 POST，內容填 {"ref":"main"}。
+5. Headers 加三個：Authorization 填 Bearer （貼上你剛建立的 token），Accept 填 application/vnd.github+json，X-GitHub-Api-Version 填 2022-11-28。
+6. Schedule 設每小時第 3 分鐘執行，存檔。token 只貼進 cron-job.org，絕對不要貼進對話。
 
 ## 檔案
 
