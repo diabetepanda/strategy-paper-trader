@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-11-30T19:07:59.159455Z",
+  "updated_at": "2026-11-30T20:07:41.450376Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -35,9 +35,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -75,9 +79,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -115,9 +123,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -155,9 +167,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -175,9 +191,23 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 10000.0,
+      "equity": 9998.019755085843,
       "initial_equity": 10000.0,
-      "position": null,
+      "position": {
+        "direction": "short",
+        "entry_price": 58243.075110000005,
+        "entry_ts": 1796065200000,
+        "qty": 0.06799932559939754,
+        "notional": 3960.8859169067478,
+        "initial_stop": 59719.50282022688,
+        "stop_price": 59719.50282022688,
+        "r": 1470.6028202268812,
+        "breakeven_active": false,
+        "funding_total": 0.0,
+        "entry_fee": 1.9802449141575287,
+        "entry_reason": "收盤跌破下軌",
+        "stop_mode": "intrabar"
+      },
       "trades": [],
       "equity_curve": [
         {
@@ -239,18 +269,16 @@
         {
           "ts": 1796061600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796065200000,
+          "equity": 10010.16
         }
       ],
-      "last_processed_ts": 1796061600000,
-      "pending": {
-        "action": "short",
-        "stop_distance": 1470.6028202268812,
-        "stop_mode": "intrabar",
-        "reason": "收盤跌破下軌",
-        "exit_reason": null
-      },
+      "last_processed_ts": 1796065200000,
+      "pending": null,
       "ctx": {},
-      "peak_equity": 10000.0,
+      "peak_equity": 10010.16,
       "max_drawdown_pct": 0.0
     },
     "dualthrust-sol-1h": {
@@ -329,9 +357,13 @@
         {
           "ts": 1796061600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796065200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796061600000,
+      "last_processed_ts": 1796065200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -369,9 +401,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -409,9 +445,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -490,9 +530,13 @@
         {
           "ts": 1796061600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796065200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796061600000,
+      "last_processed_ts": 1796065200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -571,9 +615,13 @@
         {
           "ts": 1796061600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796065200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796061600000,
+      "last_processed_ts": 1796065200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -652,9 +700,13 @@
         {
           "ts": 1796061600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796065200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796061600000,
+      "last_processed_ts": 1796065200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -693,9 +745,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -734,9 +790,13 @@
         {
           "ts": 1796040000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796054400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796040000000,
+      "last_processed_ts": 1796054400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
