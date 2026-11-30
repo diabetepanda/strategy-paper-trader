@@ -1,0 +1,32 @@
+name: 策略紙上交易場
+
+on:
+  workflow_dispatch: {}  # 由 cron-job.org 每小時整點過 3 分鐘用 API 觸發
+  schedule:
+    - cron: "7 * * * *"  # 備用：每小時第 7 分鐘（GitHub 內建定時常延遲或漏跑，僅當備用）
+
+# 同一時間只跑一個，避免兩次一起寫 JSON 衝突；重複觸發沒關係（引擎防重複）
+concurrency:
+  group: strategy-paper-trader
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 跑紙上交易引擎（只用 OKX 公開 API，不需要任何金鑰）
+        run: python run.py
+      - name: 把更新後的 JSON 推回 repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/state.json data/summary.json docs/data/summary.json
+          git diff --cached --quiet || git commit -m "自動更新：紙上交易資料 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
