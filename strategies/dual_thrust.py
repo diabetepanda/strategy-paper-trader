@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """策略 2：Dual Thrust A 版（1H，永遠在場）"""
-from indicators import atr_series, synthesize_daily_utc
+from indicators import atr_series, synthesize_daily_utc, complete_daily_utc
 
 STRATEGY_ID = "dual_thrust"
 STRATEGY_NAME = "Dual Thrust A 版"
@@ -21,7 +21,11 @@ def _levels(candles, params):
     if len(days) < 5:
         return None, None
     today = days[-1]
-    prev4 = days[-5:-1]  # 前 4 個完整日（不含今天）
+    # 前 4 天必須是「完整」的 UTC 日（1H 共 24 根）：暖機開頭不完整的那天要丟掉，不能拿來算
+    prev4 = complete_daily_utc(candles, bars_per_day=24)
+    prev4 = [d for d in prev4 if d["date"] != today["date"]][-4:]
+    if len(prev4) < 4:
+        return None, None
     # 若今天還只有 1 根 1H，days[-1] 仍是今天；若 candles 剛好跨日需確認今天有開盤價即可
     hh = max(d["high"] for d in prev4)
     ll = min(d["low"] for d in prev4)
