@@ -122,17 +122,27 @@ def utc_day_key(ts_ms):
 
 def synthesize_daily_utc(candles):
     """用 1H（或任何）K 線合成 UTC 日 K：同一 UTC 日開=第一根開、高=最高、 低=最低、收=最後一根收。
-    回傳依日期排序的 list，每筆含 date, open, high, low, close, ts（該日第一根 ts）。"""
+    回傳依日期排序的 list，每筆含 date, open, high, low, close, ts（該日第一根 ts），
+    以及 count（該日有幾根 K 線）。注意：暖機開頭那天常常只有幾根，是「不完整的 UTC 日」，
+    拿來算價位會算錯，策略要用 complete_daily_utc() 只取完整的日子。"""
     days = {}
     order = []
     for c in candles:
         d = utc_day_key(int(c["ts"]))
         if d not in days:
             days[d] = {"date": d, "open": float(c["open"]), "high": float(c["high"]),
-                       "low": float(c["low"]), "close": float(c["close"]), "ts": int(c["ts"])}
+                       "low": float(c["low"]), "close": float(c["close"]), "ts": int(c["ts"]),
+                       "count": 1}
             order.append(d)
         else:
             days[d]["high"] = max(days[d]["high"], float(c["high"]))
             days[d]["low"] = min(days[d]["low"], float(c["low"]))
             days[d]["close"] = float(c["close"])
+            days[d]["count"] += 1
     return [days[d] for d in order]
+
+
+def complete_daily_utc(candles, bars_per_day=24):
+    """只回傳「完整」的 UTC 日 K（該日 K 線根數 = bars_per_day，1H 就是 24 根）。
+    暖機開頭不完整的那天、以及還沒收完的今天，都不在裡面。"""
+    return [d for d in synthesize_daily_utc(candles) if d["count"] == bars_per_day]
