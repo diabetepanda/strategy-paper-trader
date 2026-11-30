@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """策略 4：R-Breaker B 版（1H，可隔日持有）"""
-from indicators import atr_series, synthesize_daily_utc, utc_day_key
+from indicators import atr_series, synthesize_daily_utc, complete_daily_utc, utc_day_key
 
 STRATEGY_ID = "rbreaker"
 STRATEGY_NAME = "R-Breaker B 版"
@@ -17,7 +17,12 @@ def _levels(candles):
     days = synthesize_daily_utc(candles)
     if len(days) < 2:
         return None
-    prev = days[-2]  # 前一個完整 UTC 日（今天還沒收完，不能用今天）
+    # 前一個 UTC 日必須是「完整」的（1H 共 24 根）：暖機開頭不完整的那天要丟掉
+    today_date = days[-1]["date"]
+    complete = [d for d in complete_daily_utc(candles, bars_per_day=24) if d["date"] != today_date]
+    if not complete:
+        return None
+    prev = complete[-1]  # 最近一個完整 UTC 日（今天還沒收完，不能用今天）
     # 若最後一根 K 線剛好是 UTC 00:00 的第一根，今天只有 1 根，days[-2] 仍是昨天，正確。
     h, l, c = prev["high"], prev["low"], prev["close"]
     p = (h + l + c) / 3.0
