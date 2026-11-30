@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T18:06:37.031165Z",
+  "updated_at": "2026-11-30T19:07:59.159474Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58712.2,
+      "mark_price": 58266.4,
       "trades": [],
       "equity_curve": [
         {
@@ -64,7 +64,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1638.99,
+      "mark_price": 1626.84,
       "trades": [],
       "equity_curve": [
         {
@@ -107,7 +107,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.72,
+      "mark_price": 70.37,
       "trades": [],
       "equity_curve": [
         {
@@ -150,7 +150,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 551.19,
+      "mark_price": 546.83,
       "trades": [],
       "equity_curve": [
         {
@@ -193,7 +193,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58708.6,
+      "mark_price": 58279.4,
       "trades": [],
       "equity_curve": [
         {
@@ -251,9 +251,13 @@
         {
           "ts": 1796058000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796061600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796058000000,
+      "last_processed_ts": 1796061600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -276,7 +280,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.72,
+      "mark_price": 70.37,
       "trades": [],
       "equity_curve": [
         {
@@ -334,9 +338,13 @@
         {
           "ts": 1796058000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796061600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796058000000,
+      "last_processed_ts": 1796061600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -359,7 +367,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1639.47,
+      "mark_price": 1627.08,
       "trades": [],
       "equity_curve": [
         {
@@ -402,7 +410,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.73,
+      "mark_price": 70.38,
       "trades": [],
       "equity_curve": [
         {
@@ -445,7 +453,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 58708.8,
+      "mark_price": 58283.0,
       "trades": [],
       "equity_curve": [
         {
@@ -503,9 +511,13 @@
         {
           "ts": 1796058000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796061600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796058000000,
+      "last_processed_ts": 1796061600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -528,7 +540,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1639.46,
+      "mark_price": 1627.16,
       "trades": [],
       "equity_curve": [
         {
@@ -586,9 +598,13 @@
         {
           "ts": 1796058000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796061600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796058000000,
+      "last_processed_ts": 1796061600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -611,7 +627,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.75,
+      "mark_price": 70.38,
       "trades": [],
       "equity_curve": [
         {
@@ -669,9 +685,13 @@
         {
           "ts": 1796058000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796061600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796058000000,
+      "last_processed_ts": 1796061600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -694,7 +714,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1639.8,
+      "mark_price": 1628.37,
       "trades": [],
       "equity_curve": [
         {
@@ -737,7 +757,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 70.75,
+      "mark_price": 70.4,
       "trades": [],
       "equity_curve": [
         {
