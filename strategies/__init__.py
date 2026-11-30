@@ -15,6 +15,7 @@ REGISTRY = {
     "bollinger_ema": "strategies.bollinger_ema",
     "rbreaker": "strategies.rbreaker",
     "psar_ema": "strategies.psar_ema",
+    "g1l_keltner": "strategies.g1l_keltner",
 }
 
 

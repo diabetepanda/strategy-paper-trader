@@ -146,3 +146,31 @@ def complete_daily_utc(candles, bars_per_day=24):
     """只回傳「完整」的 UTC 日 K（該日 K 線根數 = bars_per_day，1H 就是 24 根）。
     暖機開頭不完整的那天、以及還沒收完的今天，都不在裡面。"""
     return [d for d in synthesize_daily_utc(candles) if d["count"] == bars_per_day]
+
+
+def synthesize_12h_utc(candles_1h):
+    """用 1H K 線合成 UTC 12H K 線（00:00–12:00、12:00–24:00 UTC）。
+    為什麼不用 OKX 原生的 12H：OKX 的 12H 是按 UTC+8 對齊的（開盤在 UTC 04:00 / 16:00），
+    跟規格「UTC 00:00 和 12:00 收盤」對不上（跟 1D 香港時間是同一個坑，專案一律用 UTC 日界）。
+    每筆含 ts（該半天第一根 1H 的 ts）、open、high、low、close、quote_volume（12 根加總）、count。
+    只有湊滿 12 根 1H 的半天才算「已收盤」，正在進行的半天不在裡面。"""
+    buckets = {}
+    order = []
+    for c in candles_1h:
+        dt = datetime.fromtimestamp(int(c["ts"]) / 1000, tz=timezone.utc)
+        key = (dt.date(), 0 if dt.hour < 12 else 1)
+        if key not in buckets:
+            buckets[key] = {"ts": int(c["ts"]), "open": float(c["open"]),
+                            "high": float(c["high"]), "low": float(c["low"]),
+                            "close": float(c["close"]),
+                            "quote_volume": float(c.get("quote_volume") or 0.0),
+                            "count": 1}
+            order.append(key)
+        else:
+            b = buckets[key]
+            b["high"] = max(b["high"], float(c["high"]))
+            b["low"] = min(b["low"], float(c["low"]))
+            b["close"] = float(c["close"])
+            b["quote_volume"] += float(c.get("quote_volume") or 0.0)
+            b["count"] += 1
+    return [buckets[k] for k in order if buckets[k]["count"] == 12]

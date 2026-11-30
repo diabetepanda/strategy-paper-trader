@@ -16,14 +16,22 @@ sys.path.insert(0, BASE)
 
 from config import load_accounts  # noqa: E402
 from engine import new_account, process_candles, calc_stats, backfill_peak_drawdown, downsample_equity_curve  # noqa: E402
+from indicators import synthesize_12h_utc  # noqa: E402
 from strategies import load_strategy  # noqa: E402
 import okx  # noqa: E402
+import portfolio as portfolio_mod  # noqa: E402
+from strategies.g1l_keltner import STRATEGY_NAME as G1L_NAME, RULES_ZH as G1L_RULES  # noqa: E402
 
 DATA_DIR = os.path.join(BASE, "data")
 DOCS_DATA_DIR = os.path.join(BASE, "docs", "data")
 STATE_PATH = os.path.join(DATA_DIR, "state.json")
 SUMMARY_PATH = os.path.join(DATA_DIR, "summary.json")
 WARMUP = 600
+WARMUP_12H = 100  # G1L 12H：每幣抓 100 根 12H（50 天）就夠 EMA15 / ATR20 暖機、
+# 成交額排名要 60 根。12H 用 1H 合成（見 indicators.synthesize_12h_utc），
+# 所以每幣要抓 100×12 = 1200 根 1H。
+WARMUP_12H_1H = WARMUP_12H * 12
+WARMUP_BTC_DAILY = 200  # 大盤濾網 EMA150 需要 151 根以上日線
 
 
 def now_iso():
@@ -45,6 +53,106 @@ def save_json(path, obj):
     os.replace(tmp, path)
 
 
+def run_portfolio_account(cfg, state, errors):
+    """G1L 多幣組合帳戶（kind: portfolio）：40 個幣各抓 1200 根 1H K 線、
+    合成 100 根 UTC 12H K 線（OKX 原生 12H 是按 UTC+8 對齊的，不能直接用），
+    BTC 日線 200 根（大盤濾網 EMA150 用），再抓各幣資金費率，交給 portfolio 引擎。
+    某幣在 OKX 下架或抓不到就跳過，記進 skipped_coins 在網站註明。
+    回傳 summary 的一筆 dict，失敗回傳 None（錯誤記進 errors）。"""
+    aid = cfg["id"]
+    coins = [c.strip() for c in str(cfg.get("coins", "")).split(",") if c.strip()]
+    cfg2 = dict(cfg)
+    cfg2["coins"] = coins
+    acct = state["accounts"].get(aid)
+    if acct is None:
+        acct = portfolio_mod.new_portfolio_account(cfg2)
+        state["accounts"][aid] = acct
+    backfill_peak_drawdown(acct)
+    candles_by_coin = {}
+    skipped = []
+    for coin in coins:
+        try:
+            h1 = okx.fetch_candles_back(f"{coin}-USDT-SWAP", "1H", WARMUP_12H_1H)
+            cs = synthesize_12h_utc(h1)
+            if not cs:
+                skipped.append({"coin": coin, "reason": "1H 合不成 12H K 線"})
+                continue
+            candles_by_coin[coin] = cs
+            print(f"[{aid}] {coin} 抓到 1H K 線 {len(h1)} 根 → 合成 UTC 12H K 線 {len(cs)} 根")
+        except Exception as e:  # noqa: BLE001
+            skipped.append({"coin": coin, "reason": str(e)[:120]})
+            print(f"[{aid}] {coin} 跳過: {e}")
+        time.sleep(0.2)  # 40 個幣連續抓，留一點間隔，避開 OKX 頻率限制
+    if not candles_by_coin:
+        errors.append(f"{aid}: 40 個幣都抓不到 K 線")
+        return None
+    try:
+        btc_daily = okx.fetch_candles_back("BTC-USDT-SWAP", "1Dutc", WARMUP_BTC_DAILY)
+    except Exception as e:  # noqa: BLE001
+        print(f"[{aid}] BTC 日線抓不到（濾網先當關）: {e}")
+        btc_daily = []
+    funding_maps = {}
+    for coin in candles_by_coin:
+        try:
+            fmap = {}
+            for r in okx.fetch_funding_rates(f"{coin}-USDT-SWAP", limit=100):
+                fmap[r["fundingTime"]] = r["fundingRate"]
+            funding_maps[coin] = fmap
+        except Exception as e:  # noqa: BLE001
+            print(f"[{aid}] {coin} 資金費率抓不到（先當 0）: {e}")
+        time.sleep(0.1)
+    acct["skipped_coins"] = skipped
+    try:
+        portfolio_mod.process_new_bars(acct, candles_by_coin, btc_daily, funding_maps)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"{aid}: {e}")
+        print(f"[{aid}] 處理失敗: {e}")
+        return None
+    # 標記價（算未實現損益與總槓桿用；抓不到就用最後收盤價）
+    mark_prices = {}
+    for coin in acct.get("positions", {}):
+        try:
+            mark_prices[coin] = okx.fetch_mark_price(f"{coin}-USDT-SWAP")
+        except Exception as e:  # noqa: BLE001
+            print(f"[{aid}] {coin} 標記價抓不到: {e}")
+            cs = candles_by_coin.get(coin)
+            if cs:
+                mark_prices[coin] = float(cs[-1]["close"])
+    stats = portfolio_mod.calc_portfolio_stats(acct, mark_prices)
+    counts = [len(cs) for cs in candles_by_coin.values()]
+    # 暖機門檻：成交額排名要 60 根、指標要約 50 根，80 根綽綽有餘。
+    # （抓 1200 根 1H 合成時，第一個半天常常不完整，所以通常是 99 根不是 100 根。）
+    warmup_ok = bool(counts) and min(counts) >= 80
+    if len(acct["equity_curve"]) > 2000:
+        acct["equity_curve"] = downsample_equity_curve(acct["equity_curve"])
+    positions = portfolio_mod.positions_view(acct, mark_prices)
+    n_pos = len(positions)
+    return {
+        "id": aid, "kind": "portfolio", "strategy": cfg["strategy"],
+        "strategy_name": G1L_NAME, "symbol": cfg.get("symbol", "多幣組合"),
+        "timeframe": cfg.get("timeframe", "12H"), "rules_zh": G1L_RULES,
+        "equity": stats["equity"], "total_return_pct": stats["total_return_pct"],
+        "win_rate": stats["win_rate"], "profit_factor": stats["profit_factor"],
+        "max_drawdown_pct": stats["max_drawdown_pct"],
+        "trades_count": stats["trades_count"],
+        "avg_net_pnl": stats["avg_net_pnl"], "avg_gross_pnl": stats["avg_gross_pnl"],
+        "avg_holding_hours": stats["avg_holding_hours"],
+        "position": None, "positions": positions,
+        "position_status": f"{n_pos} 個幣持有" if n_pos else "空手",
+        "total_leverage": stats["total_leverage"],
+        "filter_on": acct.get("filter_on", False), "top30": acct.get("top30", []),
+        "skipped_coins": skipped, "universe_count": len(coins),
+        "available_coins": len(candles_by_coin),
+        "mark_price": None,
+        "trades": acct.get("trades", []),
+        "equity_curve": acct.get("equity_curve", []),
+        "last_processed_ts": acct.get("last_processed_ts"),
+        "candles_count": min(counts) if counts else 0,
+        "warmup_ok": warmup_ok,
+        "peak_equity": acct.get("peak_equity"),
+    }
+
+
 def main():
     accounts_cfg = load_accounts()
     state = load_state()
@@ -54,6 +162,17 @@ def main():
 
     for cfg in accounts_cfg:
         aid = cfg["id"]
+        # G1L 多幣組合走自己的引擎（多倉位），不走單倉位引擎
+        if cfg.get("kind") == "portfolio":
+            try:
+                entry = run_portfolio_account(cfg, state, errors)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{aid}: {e}")
+                print(f"[{aid}] 處理失敗: {e}")
+                continue
+            if entry is not None:
+                summary_accounts.append(entry)
+            continue
         acct = state["accounts"].get(aid)
         if acct is None:
             acct = new_account(cfg)

@@ -34,10 +34,14 @@ class TestConfig(unittest.TestCase):
     def test_fourteen_accounts_claim_vs_list(self):
         # 規格標題寫 14 個，但逐項列出的幣種加總是 13 個（4+2+2+3+2）。
         # 這裡驗證「明確列出的」帳戶數，並記錄這個落差，程式不自行多加帳戶。
+        # 2026-11-30 新增第 14 個帳戶 G1L 多幣組合（一個帳戶同時持有多個幣），
+        # 所以總數是 14：13 個單一幣種帳戶 + 1 個多幣組合帳戶。
         accounts = load_accounts()
-        self.assertEqual(len(accounts), 13)
+        self.assertEqual(len(accounts), 14)
+        singles = [a for a in accounts if a.get("kind") != "portfolio"]
+        self.assertEqual(len(singles), 13)
         by_strategy = {}
-        for a in accounts:
+        for a in singles:
             by_strategy.setdefault(a["strategy"], []).append(a["symbol"])
         self.assertEqual(sorted(by_strategy["keltner"]),
                          ["BNB-USDT-SWAP", "BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"])
@@ -46,10 +50,15 @@ class TestConfig(unittest.TestCase):
         self.assertEqual(sorted(by_strategy["rbreaker"]),
                          ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"])
         self.assertEqual(sorted(by_strategy["psar_ema"]), ["ETH-USDT-SWAP", "SOL-USDT-SWAP"])
-        for a in accounts:
+        for a in singles:
             self.assertTrue(a["id"])
             self.assertIn(a["timeframe"], ("1H", "4H"))
             self.assertTrue(a["symbol"].endswith("-USDT-SWAP"))
+        pf = [a for a in accounts if a.get("kind") == "portfolio"]
+        self.assertEqual(len(pf), 1)
+        self.assertEqual(pf[0]["id"], "g1l-12h")
+        self.assertEqual(pf[0]["timeframe"], "12H")
+        self.assertEqual(len(pf[0]["coins"].split(",")), 40)
 
 class TestFetchCandlesBack(unittest.TestCase):
     def test_paginates_with_after_and_stops_only_on_empty_raw(self):

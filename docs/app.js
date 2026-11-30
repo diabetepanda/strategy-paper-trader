@@ -42,6 +42,13 @@ function filtered() {
 }
 
 function posHtml(a) {
+  if (a.kind === "portfolio") {
+    const n = (a.positions || []).length;
+    const lev = a.total_leverage || 0;
+    const filter = a.filter_on ? '<span class="up">濾網開</span>' : '<span class="down">濾網關</span>';
+    return n ? `<span class="pos long">${n} 個幣持有</span> · 總槓桿 ${fmt(lev)} 倍 · ${filter}`
+             : `<span class="pos flat">空手</span> · 總槓桿 ${fmt(lev)} 倍 · ${filter}`;
+  }
   if (!a.position) return '<span class="pos flat">空手</span>';
   const p = a.position;
   const cls = p.direction === "long" ? "long" : "short";
@@ -74,8 +81,8 @@ function renderOverview() {
   </div>
   <div class="grid">${filtered().map(a => `
     <div class="card" onclick="location.hash='#/account/${a.id}'">
-      <h3>${esc(a.strategy_name)} · ${esc(coin(a.symbol))}</h3>
-      <div class="meta">${esc(a.symbol)} · ${esc(a.timeframe)} · ${esc(a.id)}</div>
+      <h3>${a.kind === "portfolio" ? esc(a.strategy_name) : esc(a.strategy_name) + " · " + esc(coin(a.symbol))}</h3>
+      <div class="meta">${a.kind === "portfolio" ? "多幣組合 · 12H · " + esc(a.id) : esc(a.symbol) + " · " + esc(a.timeframe) + " · " + esc(a.id)}</div>
       <div class="big ${a.total_return_pct >= 0 ? "up" : "down"}">${fmtPct(a.total_return_pct)}</div>
       <div>資金 ${fmt(a.equity)} USDT</div>
       <div>持倉：${posHtml(a)}</div>
@@ -115,19 +122,32 @@ function renderDetail(id) {
   const a = DATA.accounts.find(x => x.id === id);
   const app = document.getElementById("app");
   if (!a) { app.innerHTML = "<p>找不到這個帳戶。<a href='#/'>回總覽</a></p>"; return; }
+  const isPf = a.kind === "portfolio";
   const p = a.position;
   const holdHrs = p ? ((Date.now() - p.entry_ts) / 3600000) : 0;
+  const coinCell = t => isPf ? `<td>${esc(t.coin || "")}</td>` : "";
   const rows = (a.trades || []).slice().reverse().map(t => `<tr>
-    <td>${taipei(t.entry_ts)}</td><td>${taipei(t.exit_ts)}</td>
+    ${coinCell(t)}<td>${taipei(t.entry_ts)}</td><td>${taipei(t.exit_ts)}</td>
     <td>${t.direction === "long" ? "多" : "空"}</td>
     <td>${fmt(t.entry_price, 4)}</td><td>${fmt(t.exit_price, 4)}</td><td>${fmt(t.qty, 4)}</td>
     <td class="${t.net_pnl >= 0 ? "up" : "down"}">${fmt(t.net_pnl)}</td>
     <td>${fmt(t.r_multiple)}R</td><td>${esc(t.exit_reason)}</td></tr>`).join("");
-  app.innerHTML = `
-  <a class="back" href="#/">← 回總覽</a>
-  <h1>${esc(a.strategy_name)} · ${esc(coin(a.symbol))}</h1>
-  <div class="sub">${esc(a.symbol)} · ${esc(a.timeframe)} · 資金 ${fmt(a.equity)} USDT · 總報酬 ${fmtPct(a.total_return_pct)}</div>
-  <div class="panel"><h2>資金曲線</h2><canvas id="curve"></canvas></div>
+  const posRows = (a.positions || []).map(pp => `<tr>
+    <td>${esc(pp.coin)}</td><td>${fmt(pp.entry_price, 4)}</td><td>${fmt(pp.qty, 4)}</td>
+    <td>${fmt(pp.notional)}</td><td>${fmt(pp.mark_price, 4)}</td>
+    <td class="${pp.unrealized_pnl >= 0 ? "up" : "down"}">${fmt(pp.unrealized_pnl)}（${fmtPct(pp.unrealized_pct)}）</td>
+    <td>${fmt(pp.stop_price, 4)}</td><td>${fmt(pp.r_current)}R</td>
+    <td>${pp.breakeven_active ? "已啟動" : "尚未"}</td><td>${fmt(pp.funding_total, 4)}</td></tr>`).join("");
+  const filterPanel = isPf ? `<div class="panel"><h2>大盤濾網與幣池</h2><div class="kv">
+    <span>大盤濾網（BTC 日線收盤 &gt; EMA150） <b class="${a.filter_on ? "up" : "down"}">${a.filter_on ? "開（可以開新倉）" : "關（不開新倉）"}</b></span>
+    <span>當前總槓桿 <b>${fmt(a.total_leverage)} 倍（上限 1.5 倍）</b></span>
+    <span>候選幣池 <b>${a.universe_count || 40} 個幣，抓得到 ${a.available_coins || 0} 個</b></span>
+  </div>
+  <p class="sub">這一輪前 30 名（過去 30 天成交額由大到小）：${(a.top30 || []).map(esc).join("、") || "—"}</p>
+  ${(a.skipped_coins && a.skipped_coins.length) ? `<p class="sub">OKX 上抓不到、已跳過的幣：${a.skipped_coins.map(s => esc(s.coin)).join("、")}</p>` : ""}
+  </div>` : "";
+  const posPanel = isPf ? `<div class="panel"><h2>目前持倉（${(a.positions || []).length} 個幣）</h2>
+    ${(a.positions && a.positions.length) ? `<div class="wrap"><table><tr><th>幣</th><th>進場價</th><th>數量</th><th>名目價值</th><th>標記價</th><th>浮盈虧</th><th>止損價</th><th>目前幾 R</th><th>保本止損</th><th>資金費累計</th></tr>${posRows}</table></div>` : "<p>目前空手。</p>"}</div>` : `
   <div class="panel"><h2>目前持倉</h2>${p ? `
     <div class="kv">
       <span>方向 <b class="pos ${p.direction === "long" ? "long" : "short"}">${p.direction === "long" ? "多" : "空"}</b></span>
@@ -139,7 +159,14 @@ function renderDetail(id) {
       <span>目前幾 R <b>${fmt(p.r_current)}R</b></span><span>持倉多久 <b>${fmt(holdHrs, 1)} 小時</b></span>
       <span>保本止損是否啟動 <b>${p.breakeven_active ? "已啟動" : "尚未"}</b></span>
       <span>資金費累計 <b>${fmt(p.funding_total, 4)} USDT</b></span>
-    </div>` : "<p>目前空手。</p>"}</div>
+    </div>` : "<p>目前空手。</p>"}</div>`;
+  app.innerHTML = `
+  <a class="back" href="#/">← 回總覽</a>
+  <h1>${isPf ? esc(a.strategy_name) : esc(a.strategy_name) + " · " + esc(coin(a.symbol))}</h1>
+  <div class="sub">${isPf ? "多幣組合 · 12H · 資金 " + fmt(a.equity) + " USDT · 總報酬 " + fmtPct(a.total_return_pct) + " · 總槓桿 " + fmt(a.total_leverage) + " 倍" : esc(a.symbol) + " · " + esc(a.timeframe) + " · 資金 " + fmt(a.equity) + " USDT · 總報酬 " + fmtPct(a.total_return_pct)}</div>
+  <div class="panel"><h2>資金曲線</h2><canvas id="curve"></canvas></div>
+  ${posPanel}
+  ${filterPanel}
   <div class="panel"><h2>績效統計</h2><div class="kv">
     <span>總報酬 <b>${fmtPct(a.total_return_pct)}</b></span><span>勝率 <b>${fmt(a.win_rate, 1)}%</b></span>
     <span>獲利因子 <b>${fmt(a.profit_factor)}</b></span><span>最大回撤 <b>-${fmt(a.max_drawdown_pct)}%</b></span>
@@ -147,7 +174,7 @@ function renderDetail(id) {
     <span>平均持倉時間 <b>${fmt(a.avg_holding_hours, 1)} 小時</b></span><span>交易次數 <b>${a.trades_count}</b></span>
   </div></div>
   <div class="panel"><h2>交易紀錄（${a.trades_count} 筆，含手續費、滑價與資金費）</h2>
-    <div class="wrap">${a.trades && a.trades.length ? `<table><tr><th>進場時間</th><th>出場時間</th><th>方向</th><th>進場價</th><th>出場價</th><th>數量</th><th>損益</th><th>R</th><th>出場原因</th></tr>${rows}</table>` : "<p>還沒有已平倉的交易。</p>"}</div></div>
+    <div class="wrap">${a.trades && a.trades.length ? `<table><tr>${isPf ? "<th>幣</th>" : ""}<th>進場時間</th><th>出場時間</th><th>方向</th><th>進場價</th><th>出場價</th><th>數量</th><th>損益</th><th>R</th><th>出場原因</th></tr>${rows}</table>` : "<p>還沒有已平倉的交易。</p>"}</div></div>
   <div class="panel"><h2>策略規則（白話）</h2><div class="rules">${esc(a.rules_zh)}</div></div>
   <div class="disclaimer">${DISCLAIMER}</div>`;
   drawCurve(document.getElementById("curve"), a.equity_curve);

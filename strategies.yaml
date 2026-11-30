@@ -1,7 +1,8 @@
 # 策略紙上交易場 — 帳戶設定檔
 # 每一個「策略 × 幣種」都是一個完全獨立的虛擬帳戶，各自從 10000 USDT 起跑。
+# G1L 是例外：一個帳戶同時持有多個幣，共用同一份資金（kind: portfolio）。
 # 以後加新策略 = 新增 1 個 strategies/*.py + 在這裡加 1 筆，網站會自動出現新卡片，不用改網頁。
-# 幣種一律是 USDT 永續（-USDT-SWAP）。時框：1H / 4H。
+# 幣種一律是 USDT 永續（-USDT-SWAP）。時框：1H / 4H / 12H。
 # 參數說明見各策略檔內的白話中文規則。
 accounts:
   - id: keltner-btc-4h
@@ -139,3 +140,22 @@ accounts:
       psar_start: 0.01
       psar_step: 0.01
       psar_max: 0.2
+
+  # G1L 12H Keltner 多頭組合：一個帳戶同時持有多個幣，共用同一份資金。
+  # coins 是候選幣池（40 個），OKX 上沒有或抓不到的會跳過並在網站註明。
+  - id: g1l-12h
+    kind: portfolio
+    strategy: g1l_keltner
+    symbol: 多幣組合
+    timeframe: 12H
+    coins: BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK,LTC,TRX,DOT,BCH,ATOM,NEAR,FIL,ETC,UNI,APT,OP,XLM,HBAR,AAVE,CRV,SAND,MANA,AXS,ALGO,KSM,PEOPLE,SHIB,ICP,BICO,CFX,BAT,DYDX,TRB,GALA,IOST,CHZ
+    params:
+      ema_period: 15
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.5
+      stop_mult: 2.5
+      risk_pct: 0.005
+      max_leverage: 1.5
+      universe_top_n: 30
+      turnover_days: 30

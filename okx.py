@@ -39,6 +39,9 @@ def parse_candles(data):
             continue
         out.append({"ts": int(row[0]), "open": float(row[1]), "high": float(row[2]),
                     "low": float(row[3]), "close": float(row[4]), "volume": float(row[5]) if row[5] else 0.0,
+                    # row[7] 是 volCcyQuote（以 USDT 計價的成交額），G1L 幣池排名用它；
+                    # 沒有就當 0，不影響舊帳戶
+                    "quote_volume": float(row[7]) if len(row) > 7 and row[7] else 0.0,
                     "confirm": "1"})
     out.sort(key=lambda c: c["ts"])
     return out
