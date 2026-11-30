@@ -84,8 +84,45 @@ def new_account(cfg):
         "timeframe": cfg["timeframe"], "params": cfg.get("params", {}),
         "equity": INITIAL_EQUITY, "initial_equity": INITIAL_EQUITY,
         "position": None, "trades": [], "equity_curve": [],
+        # 歷史最高資金 / 最大回撤（%）存在 state 裡逐根更新，資金曲線縮減也不會少算
+        "peak_equity": INITIAL_EQUITY, "max_drawdown_pct": 0.0,
         "last_processed_ts": None, "pending": None, "ctx": {},
     }
+
+
+def downsample_equity_curve(curve, keep_recent=500, stride=6):
+    """資金曲線抽樣保留：最近 keep_recent 點全部留著，較舊的每 stride 點留 1 點，
+    並且一定保留舊資料裡資金最高的那一點（否則回撤會被抽樣抽掉）。
+    回傳仍依 ts 遞增。長度不足上限時原樣回傳。"""
+    if len(curve) <= 2000:
+        return list(curve)
+    recent = list(curve[-keep_recent:])
+    older = list(curve[:-keep_recent])
+    sampled = list(older[::stride])
+    if older:
+        peak_pt = max(older, key=lambda p: p["equity"])
+        if peak_pt not in sampled:
+            sampled.append(peak_pt)
+        if older[-1] not in sampled:
+            sampled.append(older[-1])
+    sampled.sort(key=lambda p: p["ts"])
+    return sampled + recent
+
+
+def backfill_peak_drawdown(state):
+    """舊版 state 沒有 peak_equity / max_drawdown_pct 時，從現有資金曲線補算一次，
+    之後逐根更新。"""
+    curve = state.get("equity_curve") or []
+    if "peak_equity" not in state or "max_drawdown_pct" not in state:
+        peak, mdd = state.get("initial_equity", INITIAL_EQUITY), 0.0
+        for pt in curve:
+            e = pt["equity"]
+            peak = max(peak, e)
+            if peak > 0:
+                mdd = max(mdd, (peak - e) / peak * 100)
+        state["peak_equity"] = peak
+        state["max_drawdown_pct"] = round(mdd, 2)
+    return state
 
 
 def _close_position(state, exit_price_raw, exit_ts, exit_reason, buy_to_close):
@@ -210,11 +247,19 @@ def process_candles(state, candles, strategy_mod, funding_map=None):
                     hit = True
                 if hit:
                     reason = "保本止損" if pos["breakeven_active"] else "止損"
-                    _close_position(state, stop, bar_ts, reason,
+                    # 跳空越過止損：開盤就已經在止損價之外，用開盤價成交
+                    # （多單取開盤價和止損價較低的，空單取較高的），不是用止損價
+                    if pos["direction"] == "long":
+                        exit_raw = min(float(bar["open"]), stop)
+                    else:
+                        exit_raw = max(float(bar["open"]), stop)
+                    _close_position(state, exit_raw, bar_ts, reason,
                                     buy_to_close=(pos["direction"] == "short"))
                     stopped_this_bar = True
                 else:
                     # (b) 沒被止損，再看有沒有賺到 +1R → 移到保本+0.14%
+                    # 保守做法：這一根只移止損，不檢查保本止損。
+                    # 同一根同時碰到 +1R 和保本價時不知道哪個先發生，下一根才開始檢查保本止損。
                     triggered = False
                     if pos["direction"] == "long" and float(bar["high"]) >= entry + r:
                         triggered = True
@@ -228,16 +273,6 @@ def process_candles(state, candles, strategy_mod, funding_map=None):
                         else:
                             pos["stop_price"] = min(pos["stop_price"], new_stop)
                         pos["breakeven_active"] = True
-                        # (c) 移完保本止損後，同一根又跌回保本止損價 → 保本止損出場
-                        hit2 = False
-                        if pos["direction"] == "long" and float(bar["low"]) <= pos["stop_price"]:
-                            hit2 = True
-                        if pos["direction"] == "short" and float(bar["high"]) >= pos["stop_price"]:
-                            hit2 = True
-                        if hit2:
-                            _close_position(state, pos["stop_price"], bar_ts, "保本止損",
-                                            buy_to_close=(pos["direction"] == "short"))
-                            stopped_this_bar = True
             # 資金費：持倉到這根收盤、且區間內有結算時間，就照實際費率扣/加
             if state["position"] is not None:
                 for st in settlement_times_between(bar_ts, bar_close):
@@ -256,18 +291,23 @@ def process_candles(state, candles, strategy_mod, funding_map=None):
             if pos_now is not None and pos_now.get("stop_mode") == "close":
                 entry, stop, r = pos_now["entry_price"], pos_now["stop_price"], pos_now["r"]
                 c = float(bar["close"])
+                # 保守做法：這一根剛移到保本時，不檢查保本止損，下一根才開始檢查
+                just_activated = False
                 if pos_now["direction"] == "long" and c >= entry + r and not pos_now["breakeven_active"]:
                     new_stop = breakeven_stop(entry, "long")
                     pos_now["stop_price"] = max(stop, new_stop)
                     pos_now["breakeven_active"] = True
                     stop = pos_now["stop_price"]
+                    just_activated = True
                 if pos_now["direction"] == "short" and c <= entry - r and not pos_now["breakeven_active"]:
                     new_stop = breakeven_stop(entry, "short")
                     pos_now["stop_price"] = min(stop, new_stop)
                     pos_now["breakeven_active"] = True
                     stop = pos_now["stop_price"]
-                hit_close = (pos_now["direction"] == "long" and c <= stop) or \
-                            (pos_now["direction"] == "short" and c >= stop)
+                    just_activated = True
+                hit_close = (not just_activated) and (
+                    (pos_now["direction"] == "long" and c <= stop) or
+                    (pos_now["direction"] == "short" and c >= stop))
                 if hit_close:
                     reason = "保本止損" if pos_now["breakeven_active"] else "止損"
                     state["pending"] = {"action": "exit", "stop_distance": None,
@@ -296,7 +336,14 @@ def _append_curve(state, bar):
     if pos is not None:
         sign = 1 if pos["direction"] == "long" else -1
         equity += sign * (float(bar["close"]) - pos["entry_price"]) * pos["qty"]
-    state["equity_curve"].append({"ts": int(bar["ts"]), "equity": round(equity, 2)})
+    equity = round(equity, 2)
+    state["equity_curve"].append({"ts": int(bar["ts"]), "equity": equity})
+    # 逐根更新歷史最高資金與最大回撤，存在 state 裡，不受資金曲線截斷/抽樣影響
+    peak = max(state.get("peak_equity", state.get("initial_equity", INITIAL_EQUITY)), equity)
+    state["peak_equity"] = peak
+    if peak > 0:
+        dd = (peak - equity) / peak * 100
+        state["max_drawdown_pct"] = round(max(state.get("max_drawdown_pct", 0.0), dd), 2)
 
 
 # ---------- 績效統計 ----------
@@ -322,18 +369,23 @@ def calc_stats(state, mark_price=None):
     gross_profit = sum(t["net_pnl"] for t in wins)
     gross_loss = abs(sum(t["net_pnl"] for t in losses))
     pf = round(gross_profit / gross_loss, 2) if gross_loss > 0 else (round(gross_profit, 2) if gross_profit > 0 else 0.0)
-    # 最大回撤：資金曲線從高點回落的最大幅度
-    peak, mdd = -1e18, 0.0
-    for pt in curve:
-        e = pt["equity"]
-        peak = max(peak, e)
-        if peak > 0:
-            mdd = max(mdd, (peak - e) / peak)
+    # 最大回撤：優先用 state 裡逐根更新的值（資金曲線抽樣後也不會少算）；
+    # 舊版 state 沒有該欄位時，才從資金曲線現算。
+    if state.get("max_drawdown_pct") is not None:
+        mdd = state["max_drawdown_pct"] / 100.0
+    else:
+        peak, mdd = -1e18, 0.0
+        for pt in curve:
+            e = pt["equity"]
+            peak = max(peak, e)
+            if peak > 0:
+                mdd = max(mdd, (peak - e) / peak)
     avg_net = round(sum(t["net_pnl"] for t in trades) / len(trades), 2) if trades else 0.0
     avg_gross = round(sum(t["gross_pnl"] for t in trades) / len(trades), 2) if trades else 0.0
     avg_hold = round(sum(t["holding_hours"] for t in trades) / len(trades), 2) if trades else 0.0
     return {
         "equity": round(equity, 2),
+        "peak_equity": round(state.get("peak_equity", initial), 2),
         "total_return_pct": round((equity - initial) / initial * 100, 2),
         "win_rate": round(len(wins) / len(trades) * 100, 1) if trades else 0.0,
         "profit_factor": pf,
