@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 import unittest
+from unittest import mock
 
+import okx
 from okx import parse_candles
 from config import load_accounts
 from indicators import synthesize_daily_utc
@@ -48,6 +50,53 @@ class TestConfig(unittest.TestCase):
             self.assertTrue(a["id"])
             self.assertIn(a["timeframe"], ("1H", "4H"))
             self.assertTrue(a["symbol"].endswith("-USDT-SWAP"))
+
+class TestFetchCandlesBack(unittest.TestCase):
+    def test_paginates_with_after_and_stops_only_on_empty_raw(self):
+        # 模擬 OKX 分頁：共 700 根 1H K 線，每頁 100 根（最新在前），
+        # 其中第 3 頁有一根未收盤（confirm="0"），過濾後該頁只剩 99 根。
+        # 舊寫法會在 99 根那頁提早停、只抓到 99 根；新寫法要抓滿 600 根。
+        total = 700
+        rows = []
+        for i in range(total):
+            ts = BASE_TS + (total - 1 - i) * 3600000  # 最新在前
+            confirm = "0" if i == 250 else "1"  # 第 3 頁裡的一根未收盤
+            rows.append([str(ts), "100", "101", "99", "100", "1", "1", "1", confirm])
+        calls = []
+
+        def fake_raw(inst_id, bar, limit=100, after=None):
+            calls.append(after)
+            if after is None:
+                page = rows[:limit]
+            else:
+                page = [r for r in rows if int(r[0]) < after][:limit]
+            return page
+
+        with mock.patch.object(okx, "_fetch_history_raw", side_effect=fake_raw):
+            out = okx.fetch_candles_back("BTC-USDT-SWAP", "1H", 600)
+        # 抓滿 600 根、不重複、依時間遞增
+        self.assertEqual(len(out), 600)
+        tss = [c["ts"] for c in out]
+        self.assertEqual(len(set(tss)), 600)
+        self.assertEqual(tss, sorted(tss))
+        self.assertTrue(all(c["confirm"] == "1" for c in out))
+        # 沒有在 99 根那頁提早停：要翻到第 7 頁才湊滿 600 根已收盤
+        self.assertEqual(len(calls), 7)
+        # 往前翻頁用 after=最舊一根的 ts，游標遞減（第一次沒有 after）
+        self.assertIsNone(calls[0])
+        self.assertTrue(all(calls[i] < calls[i - 1] for i in range(2, len(calls))))
+
+    def test_stops_when_raw_page_empty(self):
+        calls = []
+
+        def fake_raw(inst_id, bar, limit=100, after=None):
+            calls.append(after)
+            return []  # OKX 原始回傳空的 → 停
+
+        with mock.patch.object(okx, "_fetch_history_raw", side_effect=fake_raw):
+            out = okx.fetch_candles_back("BTC-USDT-SWAP", "1H", 600)
+        self.assertEqual(out, [])
+        self.assertEqual(len(calls), 1)
 
     def test_utc_daily_not_hk_daily(self):
         # 同一批 1H K 線用 UTC 合成日 K：香港時間 00:00 的那根（UTC 前一日 16:00）
