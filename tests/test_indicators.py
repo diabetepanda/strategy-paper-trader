@@ -2,7 +2,8 @@
 import math
 import unittest
 
-from indicators import ema_series, atr_series, bollinger_series, psar_series, synthesize_daily_utc, utc_day_key
+from indicators import (ema_series, atr_series, bollinger_series, psar_series,
+                        synthesize_daily_utc, complete_daily_utc, utc_day_key)
 from tests.helpers import series, candle, BASE_TS
 
 
@@ -96,6 +97,16 @@ class TestUTCDay(unittest.TestCase):
         self.assertEqual(days[1]["date"], "2026-01-02")
         self.assertEqual(days[1]["open"], 101)
         self.assertEqual(days[1]["close"], 103)
+
+    def test_complete_daily_utc_drops_incomplete_day(self):
+        # 第 1 天只有 2 根、第 2 天滿 24 根：合成日 K 要標 count，完整日只剩第 2 天
+        cs = [candle(BASE_TS + i * 3600000, 100, 101, 99, 100) for i in range(2)]
+        cs += [candle(BASE_TS + 24 * 3600000 + i * 3600000, 100, 101, 99, 100) for i in range(24)]
+        days = synthesize_daily_utc(cs)
+        self.assertEqual([d["count"] for d in days], [2, 24])
+        complete = complete_daily_utc(cs, bars_per_day=24)
+        self.assertEqual(len(complete), 1)
+        self.assertEqual(complete[0]["date"], "2026-01-02")
 
 
 if __name__ == "__main__":
