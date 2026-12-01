@@ -19,6 +19,7 @@ from strategies.g1l_keltner import (keltner_bands, stop_atr, btc_filter_ok,
 import strategies.g1l_keltner as _g1l
 
 BAR_MS = 12 * 3600000  # 12H
+DAY_MS = 86400000  # 1 天（日 K 長度）：日 K 開盤時間 + 1 天才是它的收盤時間
 
 
 def _key(coin, slice_label):
@@ -155,25 +156,51 @@ def _open_pos(state, key, coin, slice_label, open_raw, bar_ts, stop_distance, re
     return pos
 
 
-def _total_notional_at_open(state, bar_by_coin):
-    """現有持倉在「這根 K 線開盤價」的總名目價值（槓桿上限檢查用）。
-    某持倉鍵這根沒 K 線時，用進場價估算。"""
+def _latest_price_at_open(key, bar_by_coin, hist):
+    """這個持倉鍵在「這根開盤那一刻」的最新價格，優先順序：
+    1) 這根該鍵的 K 線開盤價；2) 同幣、其他切法在這根開盤的 K 線開盤價
+    （12H K 的開盤價就是那一小時 1H K 的開盤價，同幣、同小時價格一樣，所以
+    在 04 切法那根開盤時，@00 子倉的最新價就是 @04 那根的開盤價）；
+    3) 該持倉最近一根已收盤 K 線的收盤價。都拿不到才回傳 None（呼叫端再用進場價，
+    那時浮動損益仍是 0，但只有完全沒 K 線資料時才會發生）。
+    絕對不用進場價當「最新價」：進場價會把浮動盈虧算成 0，讓總權益和總名目都錯。"""
+    bar = bar_by_coin.get(key)
+    if bar is not None:
+        return float(bar["open"])
+    coin = _coin_of(key)
+    for other_key, other_bar in bar_by_coin.items():
+        if _coin_of(other_key) == coin:
+            return float(other_bar["open"])
+    cs = (hist or {}).get(key)
+    if cs:
+        return float(cs[-1]["close"])
+    return None
+
+
+def _total_notional_at_open(state, bar_by_coin, hist=None):
+    """現有持倉在「這根 K 線開盤那一刻最新價格」的總名目價值（槓桿上限檢查用）。
+    每個持倉都用當下最新價（見 _latest_price_at_open），不是進場價。
+    hist 是到這根為止的各持倉鍵 K 線（拿不到其他切法開盤價時，退回最近收盤價用）。"""
     total = 0.0
     for key, pos in state["positions"].items():
-        bar = bar_by_coin.get(key)
-        price = float(bar["open"]) if bar else pos["entry_price"]
+        price = _latest_price_at_open(key, bar_by_coin, hist)
+        if price is None:
+            price = pos["entry_price"]
         total += pos["qty"] * price
     return total
 
 
-def _total_equity_at_open(state, bar_by_coin):
-    """總權益（跟網站顯示同一套）：已實現權益 + 以這根開盤價計算的浮動損益。
-    進場檢查 1.5 倍槓桿上限時，分母用這個。
-    某持倉鍵這根沒 K 線時，它的浮動損益當 0（用進場價估）。"""
+def _total_equity_at_open(state, bar_by_coin, hist=None):
+    """總權益（跟網站顯示同一套）：已實現權益 + 以這根開盤那一刻最新價格計算的浮動損益。
+    進場檢查 1.5 倍槓桿上限時，分母用這個；V2X 的每筆風險（權益 × 0.5% ÷ 3）也用這個。
+    每個持倉都用當下最新價（見 _latest_price_at_open），不是進場價。
+    hist 是到這根為止的各持倉鍵 K 線（拿不到其他切法開盤價時，退回最近收盤價用）。
+    單一切法（G1L）時，每個持倉鍵這根都有自己的 K 線，走第 1 條路，和改版前完全一樣。"""
     total = state["equity"]
     for key, pos in state["positions"].items():
-        bar = bar_by_coin.get(key)
-        price = float(bar["open"]) if bar else pos["entry_price"]
+        price = _latest_price_at_open(key, bar_by_coin, hist)
+        if price is None:
+            price = pos["entry_price"]
         total += pos["qty"] * (price - pos["entry_price"])
     return total
 
@@ -317,14 +344,22 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
                 hist[key] = up_to
                 if int(up_to[-1]["ts"]) == bar_ts:
                     bar_by_coin[key] = up_to[-1]
-        # 大盤濾網：用收盤時間 <= 這根收盤的日線（已收盤的才在資料裡）
-        daily_up_to = [c for c in btc_daily_candles if int(c["ts"]) < bar_close_ts]
+        # 大盤濾網：只用「已經收盤」的日線——日 K 開盤時間 + 1 天 ≤ 這根收盤時間
+        # 才算收盤。只看「開盤時間 < 這根收盤」會把當天還沒收盤的日 K 也算進來，
+        # 補跑多根時等於偷看了未來（那根日 K 在訊號 K 收盤時根本還沒走完）。
+        daily_up_to = [c for c in btc_daily_candles
+                       if int(c["ts"]) + DAY_MS <= bar_close_ts]
         filter_on = btc_filter_ok(daily_up_to)
         state["filter_on"] = filter_on
         eth_daily_up_to = [c for c in (eth_daily_candles or [])
-                           if int(c["ts"]) < bar_close_ts]
-        # 成交額排名（用這根以前的歷史算；多切法時用 00 切法的 K 線算，避免重複計算）
+                           if int(c["ts"]) + DAY_MS <= bar_close_ts]
+        # 成交額排名：傳進來的排名 K 線可能含這根之後的未來 K 線（補跑多根時），
+        # 先截到「收盤時間 ≤ 這根收盤」的 K 線再排名（12H K 收盤時間 = ts + 12H）。
+        # 沒另外傳排名 K 線時，下面用 hist 拼，hist 本來就只到這根為止，不用再截。
         rank_hist = turnover_hist
+        if rank_hist is not None:
+            rank_hist = {coin: [c for c in cs if int(c["ts"]) + BAR_MS <= bar_close_ts]
+                         for coin, cs in rank_hist.items()}
         if rank_hist is None:
             # 沒另外傳排名用的 K 線時，自己從各持倉鍵的歷史拼一份「每幣一組」：
             # 優先用幣名本身的 K 線（G1L），其次用 00 切法（多切法），再其次用第一組
@@ -360,14 +395,14 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
                     # 倉位大小：風險基準由策略參數決定（G1L 用已實現權益；V2X 用含浮動盈虧的
                     # 總權益），再除以 risk_divisor（V2X 是 3，G1L 是 1）。
                     if risk_base_name == "total_equity":
-                        risk_base = _total_equity_at_open(state, bar_by_coin)
+                        risk_base = _total_equity_at_open(state, bar_by_coin, hist)
                     else:
                         risk_base = state["equity"]
                     qty = position_qty(risk_base, order["stop_distance"],
                                        risk_pct / risk_divisor)
                     new_notional = qty * float(bar["open"])
-                    existing = _total_notional_at_open(state, bar_by_coin)
-                    total_equity = _total_equity_at_open(state, bar_by_coin)
+                    existing = _total_notional_at_open(state, bar_by_coin, hist)
+                    total_equity = _total_equity_at_open(state, bar_by_coin, hist)
                     if total_equity <= 0 or (existing + new_notional) / total_equity > max_lev:
                         continue
                     _open_pos(state, key, _coin_of(key), _slice_of(key),
@@ -474,8 +509,9 @@ def process_new_bars(state, candles_by_coin, btc_daily_candles, funding_maps=Non
     # 收尾（只有傳了 ETH 日線的策略才有）：山寨季濾網與各幣資金費率狀態，給網站顯示
     if eth_daily_candles is not None and new_ts_list:
         last_close_ts = new_ts_list[-1] + BAR_MS
-        btc_up = [c for c in btc_daily_candles if int(c["ts"]) < last_close_ts]
-        eth_up = [c for c in eth_daily_candles if int(c["ts"]) < last_close_ts]
+        # 山寨季濾網顯示用：同樣只用已經收盤的日線（開盤 + 1 天 ≤ 最後一根收盤）
+        btc_up = [c for c in btc_daily_candles if int(c["ts"]) + DAY_MS <= last_close_ts]
+        eth_up = [c for c in eth_daily_candles if int(c["ts"]) + DAY_MS <= last_close_ts]
         alt_fn = getattr(strat, "altseason_ok", None)
         if alt_fn is not None:
             state["altseason_on"] = bool(alt_fn(eth_up, btc_up))

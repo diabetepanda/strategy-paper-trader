@@ -5,7 +5,9 @@ BTC 日線從 2026-01-01 起共 170 根，濾網 EMA150 才有足夠暖機。"""
 import unittest
 
 from indicators import synthesize_12h, synthesize_12h_utc
-from portfolio import new_portfolio_account, process_new_bars, calc_portfolio_stats
+from portfolio import (new_portfolio_account, process_new_bars,
+                       calc_portfolio_stats, _total_equity_at_open,
+                       _total_notional_at_open)
 from strategies import load_strategy
 from strategies.v2x_ens import (entry_signal, entry_filters_ok, funding_ok,
                                 altseason_ok, COINS, STRATEGY_NAME,
@@ -422,6 +424,128 @@ class TestPartialTP(unittest.TestCase):
         self.assertEqual(st["trades"], [])
         self.assertIn("ETH@00", st["positions"])
         self.assertNotIn("partial_tp_done", st["positions"]["ETH@00"])
+
+
+class TestLatestPriceEquity(unittest.TestCase):
+    """必修第 1 點：總權益／總名目要用每個持倉「當下最新價」，不是進場價。
+    多切法時，某個切法的持倉在別的切法那根開盤時沒有自己的 K 線，舊寫法用進場價
+    估算，浮動盈虧被當成 0，總權益和槓桿檢查都算錯。"""
+
+    def _placed_state(self, qty=50.0):
+        st = new_portfolio_account(vcfg(("ETH", "SOL")))
+        st["equity"] = 10000.0
+        st["positions"]["ETH@00"] = {
+            "coin": "ETH", "slice": "00", "direction": "long", "entry_price": 100.0,
+            "entry_ts": BAR_START, "qty": qty, "notional": round(qty * 100.0, 2),
+            "initial_stop": 80.0, "stop_price": 80.0, "r": 20.0,
+            "breakeven_active": False, "funding_total": 0.0,
+            "entry_fee": 0.0, "entry_reason": "測試用持倉",
+            "bars_held": 0, "saw_1r_close": False}
+        return st
+
+    def test_other_slice_open_is_latest_price(self):
+        # ETH@00 以 100 進場、數量 50，現在價格 150：在 04 切法那根開盤時，
+        # @00 子倉沒有自己的 K 線，但 @04 那根開盤 150 就是那一小時 1H K 的開盤價，
+        # 權益 = 10000 + 50×(150−100) = 12500，現有名目 = 50×150 = 7500。
+        # （自己切法最近一根收盤是 140：要證明用的是 @04 開盤價 150，不是 140）
+        st = self._placed_state()
+        exec_ts = BAR_START + 4 * 3600000 + 40 * H12
+        bar_by_coin = {"ETH@04": c12(exec_ts, 150.0, 151.0, 149.0, 150.5, 1000.0)}
+        hist = {"ETH@00": flat12(40) + [c12(BAR_START + 40 * H12, 139.0, 141.0, 138.0, 140.0, 1000.0)]}
+        self.assertAlmostEqual(_total_equity_at_open(st, bar_by_coin, hist), 12500.0)
+        self.assertAlmostEqual(_total_notional_at_open(st, bar_by_coin, hist), 7500.0)
+
+    def test_fallback_to_last_closed_close(self):
+        # 沒有其他切法在這根開盤的 K 線時，退回自己最近一根已收盤 K 線的收盤價 140：
+        # 權益 = 10000 + 50×(140−100) = 12000，名目 = 50×140 = 7000。
+        st = self._placed_state()
+        hist = {"ETH@00": flat12(40) + [c12(BAR_START + 40 * H12, 139.0, 141.0, 138.0, 140.0, 1000.0)]}
+        self.assertAlmostEqual(_total_equity_at_open(st, {}, hist), 12000.0)
+        self.assertAlmostEqual(_total_notional_at_open(st, {}, hist), 7000.0)
+        # 完全沒 K 線資料時才用進場價（浮動損益 0）：權益 10000、名目 5000
+        self.assertAlmostEqual(_total_equity_at_open(st, {}, {}), 10000.0)
+        self.assertAlmostEqual(_total_notional_at_open(st, {}, {}), 5000.0)
+
+    def test_sizing_uses_total_equity_with_floating_pnl(self):
+        # 走完整引擎：在 04 切法那根開盤，SOL@04 的進場單成交，數量要用含浮動盈虧的
+        # 權益 12500 算：(12500 × 0.5% ÷ 3) ÷ 停損距離 10 = 2.0833。
+        # （舊寫法用進場價、浮動當 0，會算成 (10000 × 0.5% ÷ 3) ÷ 10 = 1.6667）
+        st = self._placed_state()
+        exec_ts = BAR_START + 4 * 3600000 + 40 * H12
+        st["last_processed_ts"] = BAR_START + 40 * H12
+        st["pending"] = {"SOL@04": {"action": "entry", "stop_distance": 10.0, "reason": "測試"}}
+        eth, btc = eth_daily_rising()
+        by_coin = {
+            "ETH@00": flat12(40) + [c12(BAR_START + 40 * H12, 139.0, 141.0, 138.0, 140.0, 1000.0)],
+            "ETH@04": [c12(BAR_START + 4 * 3600000 + i * H12, 150.0, 151.0, 149.0, 150.0, 1000.0)
+                       for i in range(41)],
+            "SOL@04": [c12(exec_ts, 150.0, 151.0, 149.0, 150.5, 1000.0)],
+        }
+        run_bar(st, by_coin, btc, eth_daily=eth)
+        pos = st["positions"].get("SOL@04")
+        self.assertIsNotNone(pos)
+        self.assertAlmostEqual(pos["qty"], (12500.0 * 0.005 / 3) / 10.0, places=6)
+
+    def test_leverage_check_uses_latest_price(self):
+        # ETH@00 進場 100、數量 130，現在價格跌到 60：正確權益 = 10000 + 130×(60−100)
+        # = 4800，現有名目 = 130×60 = 7800，已經 1.625 倍，新倉不管多小都該整筆跳過。
+        # （舊寫法用進場價：權益 10000、名目 13000，1.3 倍，會錯誤地開進去。）
+        st = self._placed_state(qty=130.0)
+        exec_ts = BAR_START + 4 * 3600000 + 40 * H12
+        st["last_processed_ts"] = BAR_START + 40 * H12
+        st["pending"] = {"SOL@04": {"action": "entry", "stop_distance": 10.0, "reason": "測試"}}
+        eth, btc = eth_daily_rising()
+        by_coin = {
+            "ETH@00": flat12(40) + [c12(BAR_START + 40 * H12, 99.0, 100.0, 98.0, 99.0, 1000.0)],
+            "ETH@04": [c12(BAR_START + 4 * 3600000 + i * H12, 60.0, 61.0, 59.0, 60.0, 1000.0)
+                       for i in range(41)],
+            "SOL@04": [c12(exec_ts, 150.0, 151.0, 149.0, 150.5, 1000.0)],
+        }
+        run_bar(st, by_coin, btc, eth_daily=eth)
+        self.assertNotIn("SOL@04", st["positions"])
+        self.assertNotIn("SOL@04", st["pending"])
+        self.assertIn("ETH@00", st["positions"])
+
+
+class TestNoLookaheadCatchUp(unittest.TestCase):
+    """順便修：一次補跑好幾根 K 線時，日線濾網和成交額排名都只能用當根收盤前已收盤的資料。"""
+
+    def test_catchup_daily_filter_ignores_unclosed_day(self):
+        # BTC 日線最後一根已收盤收 90（濾網關），再加一根在訊號 K 收盤那天才開盤、
+        # 還沒收盤的日 K（收盤 200）：舊寫法會把它當已收盤，濾網被它打開；
+        # 正確寫法要排除它，濾網維持關，ETH 的進場單也不會掛。
+        # 收尾的山寨季顯示也一樣：ETH 未來日 K（收盤 1.0）配 BTC 未來日 K（收盤 200）
+        # 會把比值壓到 0.005，舊寫法山寨季關；正確寫法兩根都排除，山寨季開。
+        st = new_portfolio_account(vcfg(("ETH",)))
+        eth, _btc = eth_daily_rising()
+        eth = eth + [c12(BAR_START + 20 * DAY, 1.0, 1.5, 0.5, 1.0, 1000.0)]
+        btc = filter_off_daily()
+        btc = btc + [c12(BAR_START + 20 * DAY, 200.0, 200.5, 199.5, 200.0, 1000.0)]
+        by_coin = {"ETH@00": slice_bars(0)}
+        # 一次補跑兩根（39、40 號）：先設 last_processed_ts，再一次傳入整段序列
+        st["last_processed_ts"] = BAR_START + 38 * H12
+        run_bar(st, by_coin, btc, eth_daily=eth)
+        self.assertFalse(st["filter_on"])
+        self.assertEqual(st["pending"], {})
+        self.assertTrue(st.get("altseason_on"))
+
+    def test_catchup_turnover_ignores_future_bars(self):
+        # BTC、ETH 都在同一根出突破訊號，前 30 名只取 1 名：過去 30 天成交額 ETH 大、
+        # BTC 小，ETH 該是第 1 名。排名用的 K 線另外多給 60 根「未來」K 線（BTC 成交額暴增），
+        # 舊寫法會讓 BTC 衝到第 1 名；正確寫法截到訊號根為止，ETH 才是第 1 名。
+        st = new_portfolio_account(vcfg(("BTC", "ETH"), universe_top_n=1))
+        eth, btc = eth_daily_rising()
+        by_coin = {
+            "BTC@00": flat12(40, qv=100.0) + [breakout_bar(BAR_START + 40 * H12, qv=100.0)],
+            "ETH@00": flat12(40, qv=1000.0) + [breakout_bar(BAR_START + 40 * H12, qv=1000.0)],
+        }
+        future = [c12(BAR_START + 41 * H12 + i * H12, 100.0, 100.5, 99.5, 100.0, 100000.0)
+                  for i in range(60)]
+        turnover = {"BTC": by_coin["BTC@00"] + future, "ETH": by_coin["ETH@00"]}
+        st["last_processed_ts"] = BAR_START + 38 * H12
+        run_bar(st, by_coin, btc, eth_daily=eth, turnover=turnover)
+        self.assertEqual(st["top30"], ["ETH"])
+        self.assertEqual(list(st["pending"].keys()), ["ETH@00"])
 
 
 if __name__ == "__main__":
