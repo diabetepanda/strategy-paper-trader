@@ -10,22 +10,19 @@
 
 | 策略 | 時框 | 幣種 |
 |---|---|---|
-| 肯特納通道突破 | 4H | BTC、ETH、SOL、BNB |
-| Dual Thrust A 版 | 1H | BTC、SOL |
-| 布林回歸 + EMA200 | 4H | ETH、SOL |
-| R-Breaker B 版 | 1H | BTC、ETH、SOL |
-| 拋物線 SAR + EMA200 | 4H | ETH、SOL |
+| 肯特納通道突破 | 4H | BTC、ETH |
+| Dual Thrust A 版 | 1H | SOL |
 | G1L 12H Keltner 多頭組合 | 12H | 40 個幣的幣池，每輪取成交額前 30 名，一個帳戶同時持有多個幣 |
 | V2X：V2x-T 分散切K＋時間停損 | 12H | 40 個幣的幣池，每輪取成交額前 30 名，三種切法（00/04/08 UTC），同一幣最多三個子倉 |
 | V2XTP：V2x-T＋5R 半倉停利 | 12H | 和 V2X 完全相同，只多一條 5R 半倉停利 |
 
-**注意：** 規格標題寫 14 個帳戶，但逐項列出的幣種加總是 13 個（4+2+2+3+2）。這裡照「明確列出的幣種」做 13 個，不自行多加；若要第 14 個，請指定是哪個策略 × 幣種。G1L 是第 14 個帳戶，但它是一個多幣組合帳戶，不是單一幣種帳戶。
+其他帳戶因為回測扣掉手續費後沒有穩定獲利，已於 2026-12-01 下架（下架的帳戶：4H Keltner SOL、BNB；1H Dual Thrust BTC；4H 布林通道 ETH、SOL；1H R-Breaker BTC、ETH、SOL；PSAR＋EMA200 ETH、SOL）。它們的歷史資料封存在 `data/archive/removed-accounts-2026-12-01.json`，策略程式檔留著不刪，只是不再被呼叫。
 
 ## 怎麼跑
 
 ```bash
 python3 run.py   # 抓 OKX 公開 K 線 → 引擎逐根處理 → 寫 data/state.json、data/summary.json、docs/data/summary.json
-python3 -m unittest discover -s tests   # 測試，95 項（原 49 項 + G1L 27 項 + V2X 19 項）
+python3 -m unittest discover -s tests   # 測試，101 項（原 49 項 + G1L 27 項 + V2X 19 項 + 2026-12-01 修正 6 項）
 ```
 
 - 只用 Python 標準庫，零外部依賴（連 PyYAML 都不用，`config.py` 自己解析本專案用的簡單 YAML）。

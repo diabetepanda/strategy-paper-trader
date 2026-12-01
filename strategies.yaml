@@ -5,6 +5,7 @@
 # 幣種一律是 USDT 永續（-USDT-SWAP）。時框：1H / 4H / 12H。
 # 參數說明見各策略檔內的白話中文規則。
 accounts:
+# 2026-12-01 下架 10 個帳戶：回測扣掉手續費後沒有穩定獲利。下架的帳戶：keltner-sol-4h、keltner-bnb-4h、dualthrust-btc-1h、bollinger-eth-4h、bollinger-sol-4h、rbreaker-btc-1h、rbreaker-eth-1h、rbreaker-sol-1h、psar-eth-4h、psar-sol-4h。它們的歷史資料封存在 data/archive/removed-accounts-2026-12-01.json，策略程式檔（bollinger_ema、rbreaker、psar_ema）留著不刪，只是不再被呼叫。
   - id: keltner-btc-4h
     strategy: keltner
     symbol: BTC-USDT-SWAP
@@ -15,7 +16,6 @@ accounts:
       atr_stop_period: 14
       channel_mult: 2.5
       stop_mult: 2.5
-
   - id: keltner-eth-4h
     strategy: keltner
     symbol: ETH-USDT-SWAP
@@ -26,40 +26,6 @@ accounts:
       atr_stop_period: 14
       channel_mult: 2.5
       stop_mult: 2.5
-
-  - id: keltner-sol-4h
-    strategy: keltner
-    symbol: SOL-USDT-SWAP
-    timeframe: 4H
-    params:
-      ema_period: 20
-      atr_period: 20
-      atr_stop_period: 14
-      channel_mult: 2.5
-      stop_mult: 2.5
-
-  - id: keltner-bnb-4h
-    strategy: keltner
-    symbol: BNB-USDT-SWAP
-    timeframe: 4H
-    params:
-      ema_period: 20
-      atr_period: 20
-      atr_stop_period: 14
-      channel_mult: 2.5
-      stop_mult: 2.5
-
-  - id: dualthrust-btc-1h
-    strategy: dual_thrust
-    symbol: BTC-USDT-SWAP
-    timeframe: 1H
-    params:
-      lookback_days: 4
-      k1: 0.5
-      k2: 0.5
-      atr_period: 14
-      stop_mult: 2.5
-
   - id: dualthrust-sol-1h
     strategy: dual_thrust
     symbol: SOL-USDT-SWAP
@@ -70,79 +36,6 @@ accounts:
       k2: 0.5
       atr_period: 14
       stop_mult: 2.5
-
-  - id: bollinger-eth-4h
-    strategy: bollinger_ema
-    symbol: ETH-USDT-SWAP
-    timeframe: 4H
-    params:
-      bb_period: 20
-      bb_mult: 2.0
-      ema_period: 200
-      atr_period: 14
-      stop_mult: 2.0
-
-  - id: bollinger-sol-4h
-    strategy: bollinger_ema
-    symbol: SOL-USDT-SWAP
-    timeframe: 4H
-    params:
-      bb_period: 20
-      bb_mult: 2.0
-      ema_period: 200
-      atr_period: 14
-      stop_mult: 2.0
-
-  - id: rbreaker-btc-1h
-    strategy: rbreaker
-    symbol: BTC-USDT-SWAP
-    timeframe: 1H
-    params:
-      atr_period: 14
-      stop_mult: 2.5
-
-  - id: rbreaker-eth-1h
-    strategy: rbreaker
-    symbol: ETH-USDT-SWAP
-    timeframe: 1H
-    params:
-      atr_period: 14
-      stop_mult: 2.5
-
-  - id: rbreaker-sol-1h
-    strategy: rbreaker
-    symbol: SOL-USDT-SWAP
-    timeframe: 1H
-    params:
-      atr_period: 14
-      stop_mult: 2.5
-
-  - id: psar-eth-4h
-    strategy: psar_ema
-    symbol: ETH-USDT-SWAP
-    timeframe: 4H
-    params:
-      ema_period: 200
-      atr_period: 14
-      stop_mult: 3.0
-      psar_start: 0.01
-      psar_step: 0.01
-      psar_max: 0.2
-
-  - id: psar-sol-4h
-    strategy: psar_ema
-    symbol: SOL-USDT-SWAP
-    timeframe: 4H
-    params:
-      ema_period: 200
-      atr_period: 14
-      stop_mult: 3.0
-      psar_start: 0.01
-      psar_step: 0.01
-      psar_max: 0.2
-
-  # G1L 12H Keltner 多頭組合：一個帳戶同時持有多個幣，共用同一份資金。
-  # coins 是候選幣池（40 個），OKX 上沒有或抓不到的會跳過並在網站註明。
   - id: g1l-12h
     kind: portfolio
     strategy: g1l_keltner
@@ -185,7 +78,6 @@ accounts:
       partial_tp_r: null
       time_stop_bars: 10
       slices: "00,04,08"
-
   - id: v2xtp-12h
     kind: portfolio
     strategy: v2x_ens

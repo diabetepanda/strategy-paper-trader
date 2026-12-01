@@ -31,27 +31,32 @@ class TestOKXParse(unittest.TestCase):
 
 
 class TestConfig(unittest.TestCase):
-    def test_fourteen_accounts_claim_vs_list(self):
-        # 規格標題寫 14 個，但逐項列出的幣種加總是 13 個（4+2+2+3+2）。
-        # 這裡驗證「明確列出的」帳戶數，並記錄這個落差，程式不自行多加帳戶。
-        # 2026-11-30 新增第 14 個帳戶 G1L 多幣組合（一個帳戶同時持有多個幣），
-        # 所以總數是 14：13 個單一幣種帳戶 + 1 個多幣組合帳戶。
-        # 2026-12-01 新增第 15、16 個帳戶 V2X、V2XTP（多幣組合、三切法），
-        # 所以總數是 16：13 個單一幣種帳戶 + 3 個多幣組合帳戶。
+    def test_exactly_six_kept_accounts(self):
+        # 2026-12-01 下架 10 個帳戶（回測扣掉手續費後沒有穩定獲利），
+        # 帳戶設定裡剛好只剩下面 6 個：4H Keltner BTC、4H Keltner ETH、
+        # 1H Dual Thrust SOL、G1L、V2X、V2XTP。
+        # 下架的 10 個：keltner-sol-4h、keltner-bnb-4h、dualthrust-btc-1h、
+        # bollinger-eth-4h、bollinger-sol-4h、rbreaker-btc-1h、rbreaker-eth-1h、
+        # rbreaker-sol-1h、psar-eth-4h、psar-sol-4h。
         accounts = load_accounts()
-        self.assertEqual(len(accounts), 16)
+        self.assertEqual(
+            [a["id"] for a in accounts],
+            ["keltner-btc-4h", "keltner-eth-4h", "dualthrust-sol-1h",
+             "g1l-12h", "v2x-12h", "v2xtp-12h"])
+        self.assertEqual(len(accounts), 6)
+        removed = {"keltner-sol-4h", "keltner-bnb-4h", "dualthrust-btc-1h",
+                   "bollinger-eth-4h", "bollinger-sol-4h",
+                   "rbreaker-btc-1h", "rbreaker-eth-1h", "rbreaker-sol-1h",
+                   "psar-eth-4h", "psar-sol-4h"}
+        self.assertTrue(removed.isdisjoint({a["id"] for a in accounts}))
         singles = [a for a in accounts if a.get("kind") != "portfolio"]
-        self.assertEqual(len(singles), 13)
+        self.assertEqual(len(singles), 3)
         by_strategy = {}
         for a in singles:
             by_strategy.setdefault(a["strategy"], []).append(a["symbol"])
         self.assertEqual(sorted(by_strategy["keltner"]),
-                         ["BNB-USDT-SWAP", "BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"])
-        self.assertEqual(sorted(by_strategy["dual_thrust"]), ["BTC-USDT-SWAP", "SOL-USDT-SWAP"])
-        self.assertEqual(sorted(by_strategy["bollinger_ema"]), ["ETH-USDT-SWAP", "SOL-USDT-SWAP"])
-        self.assertEqual(sorted(by_strategy["rbreaker"]),
-                         ["BTC-USDT-SWAP", "ETH-USDT-SWAP", "SOL-USDT-SWAP"])
-        self.assertEqual(sorted(by_strategy["psar_ema"]), ["ETH-USDT-SWAP", "SOL-USDT-SWAP"])
+                         ["BTC-USDT-SWAP", "ETH-USDT-SWAP"])
+        self.assertEqual(sorted(by_strategy["dual_thrust"]), ["SOL-USDT-SWAP"])
         for a in singles:
             self.assertTrue(a["id"])
             self.assertIn(a["timeframe"], ("1H", "4H"))
