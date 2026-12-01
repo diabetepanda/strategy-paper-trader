@@ -20,6 +20,9 @@ from indicators import synthesize_12h  # noqa: E402
 from strategies import load_strategy  # noqa: E402
 import okx  # noqa: E402
 import portfolio as portfolio_mod  # noqa: E402
+import etf_data as etf_data_mod  # noqa: E402
+import etf_portfolio as etf_portfolio_mod  # noqa: E402
+from strategies import etf_dip as etf_dip_mod  # noqa: E402
 
 DATA_DIR = os.path.join(BASE, "data")
 DOCS_DATA_DIR = os.path.join(BASE, "docs", "data")
@@ -229,15 +232,141 @@ def run_portfolio_account(cfg, state, errors):
     }
 
 
+def run_etf_portfolio_account(cfg, state, errors, etf_cache):
+    """美股 ETF 跌深反彈組合帳戶（kind: etf_portfolio）：
+    每個美股交易日收盤後透過 yfinance 抓 16 檔美股 ETF 還原日線（auto_adjust=True），
+    1 倍與 2 倍共用同一批抓回來的資料（etf_cache）。
+    若今天已處理過最新已收盤美股交易日，直接沿用現有狀態不重複抓。
+    若 yfinance 抓不到資料，跳過當天並記錄，不讓整個流程失敗。"""
+    aid = cfg["id"]
+    acct = state["accounts"].get(aid)
+    if acct is None:
+        acct = etf_portfolio_mod.new_etf_account(cfg)
+        state["accounts"][aid] = acct
+    backfill_peak_drawdown(acct)
+
+    target_date = etf_data_mod.latest_closed_us_date()
+    force_etf = os.environ.get("FORCE_ETF") == "1"
+    already_done = (
+        acct.get("last_processed_date") is not None
+        and acct["last_processed_date"] >= target_date
+        and not force_etf
+    )
+
+    if not already_done:
+        if "data_map" not in etf_cache:
+            try:
+                data_map, skipped = etf_data_mod.fetch_etf_daily(
+                    etf_dip_mod.TICKERS_V2, period="2y", max_date=target_date
+                )
+            except Exception as e:  # noqa: BLE001
+                data_map, skipped = {}, [{"ticker": "ALL", "reason": str(e)[:120]}]
+            etf_cache["data_map"] = data_map
+            etf_cache["skipped"] = skipped
+        data_map = etf_cache["data_map"]
+        skipped = etf_cache["skipped"]
+        acct["skipped_tickers"] = skipped
+
+        if not data_map:
+            msg = f"{aid}: yfinance 抓不到美股 ETF 日線資料，跳過本次更新（目標日 {target_date}）"
+            errors.append(msg)
+            print(f"[{aid}] {msg}")
+        else:
+            try:
+                etf_portfolio_mod.process_etf_bars(acct, data_map)
+                print(
+                    f"[{aid}] 美股 ETF 組合處理完成：已抓到 {len(data_map)}/{len(etf_dip_mod.TICKERS_V2)} 檔，"
+                    f"最後處理日 {acct.get('last_processed_date')}，目前持倉 {len(acct.get('positions', {}))} 檔"
+                )
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{aid}: {e}")
+                print(f"[{aid}] 處理失敗（保留先前狀態）: {e}")
+    else:
+        print(f"[{aid}] 已處理至 {acct.get('last_processed_date')}（目標日 {target_date}），略過重複抓取")
+
+    if len(acct.get("equity_curve", [])) > 2000:
+        acct["equity_curve"] = downsample_equity_curve(acct["equity_curve"])
+
+    stats = etf_portfolio_mod.calc_etf_stats(acct)
+    positions = etf_portfolio_mod.etf_positions_view(acct)
+    params = acct["params"]
+    max_pos = int(params.get("max_pos", 5))
+    n_pos = len(positions)
+    sig = acct.get("today_signals") or {}
+    n_entries = len(sig.get("entries") or [])
+    n_exits = len(sig.get("exits") or [])
+    if n_pos:
+        pos_status = f"{n_pos} / {max_pos} 檔持有"
+    elif n_entries:
+        pos_status = f"空手 · 今日買進訊號 {n_entries} 筆"
+    else:
+        pos_status = "空手"
+
+    available_cnt = len(etf_dip_mod.TICKERS_V2) - len(acct.get("skipped_tickers") or [])
+    return {
+        "id": aid,
+        "kind": "etf_portfolio",
+        "strategy": cfg["strategy"],
+        "strategy_name": etf_dip_mod.strategy_name(params),
+        "symbol": cfg.get("symbol", "美股 ETF 組合"),
+        "timeframe": cfg.get("timeframe", "1D"),
+        "currency": "USD",
+        "rules_zh": etf_dip_mod.rules_zh(params),
+        "backtest_ref": etf_dip_mod.backtest_ref(params),
+        "equity": stats["equity"],
+        "total_return_pct": stats["total_return_pct"],
+        "win_rate": stats["win_rate"],
+        "profit_factor": stats["profit_factor"],
+        "max_drawdown_pct": stats["max_drawdown_pct"],
+        "trades_count": stats["trades_count"],
+        "trades_per_month": stats["trades_per_month"],
+        "avg_net_pnl": stats["avg_net_pnl"],
+        "avg_gross_pnl": stats["avg_gross_pnl"],
+        "avg_hold_days": stats["avg_hold_days"],
+        "avg_holding_hours": stats["avg_holding_hours"],
+        "position": None,
+        "positions": positions,
+        "position_status": pos_status,
+        "total_leverage": stats["total_leverage"],
+        "max_pos": max_pos,
+        "leverage_target": float(params.get("leverage", 1.0)),
+        "today_signals": acct.get("today_signals"),
+        "start_date": acct.get("start_date"),
+        "last_processed_date": acct.get("last_processed_date"),
+        "skipped_tickers": acct.get("skipped_tickers", []),
+        "universe_count": len(etf_dip_mod.TICKERS_V2),
+        "available_tickers": max(0, available_cnt),
+        "cells_count": len(etf_dip_mod.CELLS_V2),
+        "mark_price": None,
+        "trades": acct.get("trades", []),
+        "equity_curve": acct.get("equity_curve", []),
+        "last_processed_ts": acct.get("last_processed_ts"),
+        "warmup_ok": True,
+        "peak_equity": acct.get("peak_equity"),
+    }
+
+
 def main():
     accounts_cfg = load_accounts()
     state = load_state()
     state.setdefault("accounts", {})
     summary_accounts = []
     errors = []
+    etf_cache = {}
 
     for cfg in accounts_cfg:
         aid = cfg["id"]
+        # 美股 ETF 跌深反彈組合走日線 ETF 引擎
+        if cfg.get("kind") == "etf_portfolio":
+            try:
+                entry = run_etf_portfolio_account(cfg, state, errors, etf_cache)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{aid}: {e}")
+                print(f"[{aid}] 處理失敗: {e}")
+                continue
+            if entry is not None:
+                summary_accounts.append(entry)
+            continue
         # G1L 多幣組合走自己的引擎（多倉位），不走單倉位引擎
         if cfg.get("kind") == "portfolio":
             try:

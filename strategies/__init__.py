@@ -17,6 +17,7 @@ REGISTRY = {
     "psar_ema": "strategies.psar_ema",
     "g1l_keltner": "strategies.g1l_keltner",
     "v2x_ens": "strategies.v2x_ens",
+    "etf_dip": "strategies.etf_dip",
 }
 
 

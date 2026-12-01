@@ -4,6 +4,7 @@ on:
   workflow_dispatch: {}  # 由 cron-job.org 每小時整點過 3 分鐘用 API 觸發
   schedule:
     - cron: "7 * * * *"  # 備用：每小時第 7 分鐘（GitHub 內建定時常延遲或漏跑，僅當備用）
+    - cron: "15 22 * * 1-5"  # 美股交易日收盤後（台灣時間週二至週六 06:15）跑美股 ETF 組合
 
 # 同一時間只跑一個，避免兩次一起寫 JSON 衝突；重複觸發沒關係（引擎防重複）
 concurrency:
@@ -21,7 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 跑紙上交易引擎（只用 OKX 公開 API，不需要任何金鑰）
+      - name: 安裝美股 ETF 資料套件（yfinance）
+        run: pip install -q yfinance
+      - name: 跑紙上交易引擎（只用公開資料，不需要任何金鑰）
         run: python run.py
       - name: 把更新後的 JSON 推回 repo
         run: |

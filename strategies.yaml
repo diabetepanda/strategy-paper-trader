@@ -99,3 +99,25 @@ accounts:
       partial_tp_r: 5
       time_stop_bars: 10
       slices: "00,04,08"
+
+  # 跌深反彈美股 ETF 組合（ag_bt71 版本 2：只留 ETF，38 格、16 檔美股 ETF，排除個股）。
+  # 日線收盤判斷、隔天開盤成交；最多同時持有 5 檔、固定等權分倉；雙邊成本 5bp。
+  # 1 倍版本每格 20% 資金，2 倍版本每格 40% 資金，分開模擬。
+  - id: etf-dip-1x
+    kind: etf_portfolio
+    strategy: etf_dip
+    symbol: 美股 ETF 組合（1x）
+    timeframe: 1D
+    params:
+      leverage: 1.0
+      max_pos: 5
+      cost_bps: 5.0
+  - id: etf-dip-2x
+    kind: etf_portfolio
+    strategy: etf_dip
+    symbol: 美股 ETF 組合（2x）
+    timeframe: 1D
+    params:
+      leverage: 2.0
+      max_pos: 5
+      cost_bps: 5.0

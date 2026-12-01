@@ -32,24 +32,20 @@ class TestOKXParse(unittest.TestCase):
 
 class TestConfig(unittest.TestCase):
     def test_exactly_six_kept_accounts(self):
-        # 2026-12-01 下架 10 個帳戶（回測扣掉手續費後沒有穩定獲利），
-        # 帳戶設定裡剛好只剩下面 6 個：4H Keltner BTC、4H Keltner ETH、
-        # 1H Dual Thrust SOL、G1L、V2X、V2XTP。
-        # 下架的 10 個：keltner-sol-4h、keltner-bnb-4h、dualthrust-btc-1h、
-        # bollinger-eth-4h、bollinger-sol-4h、rbreaker-btc-1h、rbreaker-eth-1h、
-        # rbreaker-sol-1h、psar-eth-4h、psar-sol-4h。
+        # 2026-12-01 下架 10 個帳戶（回測扣掉手續費後沒有穩定獲利），保留原本 6 個加密貨幣帳戶，
+        # 再加上 2 個美股跌深反彈 ETF 組合（etf-dip-1x、etf-dip-2x），共 8 個帳戶。
         accounts = load_accounts()
         self.assertEqual(
             [a["id"] for a in accounts],
             ["keltner-btc-4h", "keltner-eth-4h", "dualthrust-sol-1h",
-             "g1l-12h", "v2x-12h", "v2xtp-12h"])
-        self.assertEqual(len(accounts), 6)
+             "g1l-12h", "v2x-12h", "v2xtp-12h", "etf-dip-1x", "etf-dip-2x"])
+        self.assertEqual(len(accounts), 8)
         removed = {"keltner-sol-4h", "keltner-bnb-4h", "dualthrust-btc-1h",
                    "bollinger-eth-4h", "bollinger-sol-4h",
                    "rbreaker-btc-1h", "rbreaker-eth-1h", "rbreaker-sol-1h",
                    "psar-eth-4h", "psar-sol-4h"}
         self.assertTrue(removed.isdisjoint({a["id"] for a in accounts}))
-        singles = [a for a in accounts if a.get("kind") != "portfolio"]
+        singles = [a for a in accounts if a.get("kind") not in ("portfolio", "etf_portfolio")]
         self.assertEqual(len(singles), 3)
         by_strategy = {}
         for a in singles:
@@ -75,6 +71,9 @@ class TestConfig(unittest.TestCase):
         p1.pop("partial_tp_r"); p2.pop("partial_tp_r")
         self.assertEqual(p1, p2)
         self.assertEqual(len(pf[0]["coins"].split(",")), 40)
+        etf = [a for a in accounts if a.get("kind") == "etf_portfolio"]
+        self.assertEqual([a["id"] for a in etf], ["etf-dip-1x", "etf-dip-2x"])
+        self.assertEqual([a["params"]["leverage"] for a in etf], [1.0, 2.0])
 
 class TestFetchCandlesBack(unittest.TestCase):
     def test_paginates_with_after_and_stops_only_on_empty_raw(self):
