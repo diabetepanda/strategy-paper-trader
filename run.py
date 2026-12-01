@@ -16,11 +16,10 @@ sys.path.insert(0, BASE)
 
 from config import load_accounts  # noqa: E402
 from engine import new_account, process_candles, calc_stats, backfill_peak_drawdown, downsample_equity_curve  # noqa: E402
-from indicators import synthesize_12h_utc  # noqa: E402
+from indicators import synthesize_12h  # noqa: E402
 from strategies import load_strategy  # noqa: E402
 import okx  # noqa: E402
 import portfolio as portfolio_mod  # noqa: E402
-from strategies.g1l_keltner import STRATEGY_NAME as G1L_NAME, RULES_ZH as G1L_RULES  # noqa: E402
 
 DATA_DIR = os.path.join(BASE, "data")
 DOCS_DATA_DIR = os.path.join(BASE, "docs", "data")
@@ -70,12 +69,15 @@ def merge_latest(candles, latest):
 
 
 def run_portfolio_account(cfg, state, errors):
-    """G1L 多幣組合帳戶（kind: portfolio）：40 個幣各抓 1200 根 1H K 線、
-    合成 100 根 UTC 12H K 線（OKX 原生 12H 是按 UTC+8 對齊的，不能直接用），
-    BTC 日線 200 根（大盤濾網 EMA150 用），再抓各幣資金費率，交給 portfolio 引擎。
+    """多幣組合帳戶（kind: portfolio，G1L / V2X / V2XTP 共用同一套引擎）：
+    40 個幣各抓 1200 根 1H K 線、按策略的切法合成 12H K 線（G1L 只有 00 切法；
+    V2X 有 00/04/08 三種切法，OKX 原生 12H 是按 UTC+8 對齊的，不能直接用），
+    BTC 日線 650 根（大盤濾網 EMA150 用），V2X 還要 ETH 日線 650 根（山寨季濾網用），
+    再抓各幣資金費率，交給 portfolio 引擎。
     某幣在 OKX 下架或抓不到就跳過，記進 skipped_coins 在網站註明。
     回傳 summary 的一筆 dict，失敗回傳 None（錯誤記進 errors）。"""
     aid = cfg["id"]
+    strat_mod = load_strategy(cfg["strategy"])
     coins = [c.strip() for c in str(cfg.get("coins", "")).split(",") if c.strip()]
     cfg2 = dict(cfg)
     cfg2["coins"] = coins
@@ -84,7 +86,11 @@ def run_portfolio_account(cfg, state, errors):
         acct = portfolio_mod.new_portfolio_account(cfg2)
         state["accounts"][aid] = acct
     backfill_peak_drawdown(acct)
-    candles_by_coin = {}
+    # 切法：G1L 只有 ["00"]，V2X 是 ["00", "04", "08"]；切法 offset 由策略模組定義
+    slices = [s.strip() for s in str(acct["params"].get("slices", "00")).split(",") if s.strip()]
+    offsets = getattr(strat_mod, "SLICE_OFFSETS", {}) or {}
+    series = {}  # 持倉鍵 -> 12H K 線；單一切法時鍵就是幣名（G1L 和改版前一樣）
+    turnover_hist = None
     skipped = []
     for coin in coins:
         try:
@@ -95,19 +101,33 @@ def run_portfolio_account(cfg, state, errors):
                 h1 = merge_latest(h1, okx.fetch_candles(f"{coin}-USDT-SWAP", "1H", limit=30))
             except Exception as e:  # noqa: BLE001
                 print(f"[{aid}] {coin} 補最新 1H 失敗（用暖機資料繼續）: {e}")
-            cs = synthesize_12h_utc(h1)
-            if not cs:
+            made = {}
+            for sl in slices:
+                cs = synthesize_12h(h1, offsets.get(sl, int(sl)))
+                if cs:
+                    made[sl] = cs
+            if not made:
                 skipped.append({"coin": coin, "reason": "1H 合不成 12H K 線"})
                 continue
-            candles_by_coin[coin] = cs
-            print(f"[{aid}] {coin} 抓到 1H K 線 {len(h1)} 根 → 合成 UTC 12H K 線 {len(cs)} 根")
+            for sl, cs in made.items():
+                key = coin if len(slices) == 1 and sl == "00" else f"{coin}@{sl}"
+                series[key] = cs
+            print(f"[{aid}] {coin} 抓到 1H K 線 {len(h1)} 根 → 合成 12H K 線 "
+                  + "、".join(f"{sl} 切法 {len(made[sl])} 根" for sl in made))
         except Exception as e:  # noqa: BLE001
             skipped.append({"coin": coin, "reason": str(e)[:120]})
             print(f"[{aid}] {coin} 跳過: {e}")
         time.sleep(0.2)  # 40 個幣連續抓，留一點間隔，避開 OKX 頻率限制
-    if not candles_by_coin:
+    if not series:
         errors.append(f"{aid}: 40 個幣都抓不到 K 線")
         return None
+    # 成交額排名用 00 切法的 K 線算（每種切法涵蓋同一段 30 天，用一種就夠，不重複計算）
+    if len(slices) > 1:
+        turnover_hist = {}
+        for coin in coins:
+            cs = series.get(coin + "@00") or series.get(coin)
+            if cs:
+                turnover_hist[coin] = cs
     try:
         btc_daily = okx.fetch_candles_back("BTC-USDT-SWAP", "1Dutc", WARMUP_BTC_DAILY)
         # 補最新一頁日線（跟舊帳戶同一招，避免 history-candles 漏掉最新已收盤根）
@@ -118,8 +138,20 @@ def run_portfolio_account(cfg, state, errors):
     except Exception as e:  # noqa: BLE001
         print(f"[{aid}] BTC 日線抓不到（濾網先當關）: {e}")
         btc_daily = []
+    # 山寨季濾網要 ETH 日線（只有提供 altseason_ok 的策略才抓，G1L 不抓）
+    eth_daily = None
+    if hasattr(strat_mod, "altseason_ok"):
+        try:
+            eth_daily = okx.fetch_candles_back("ETH-USDT-SWAP", "1Dutc", WARMUP_BTC_DAILY)
+            try:
+                eth_daily = merge_latest(eth_daily, okx.fetch_candles("ETH-USDT-SWAP", "1Dutc", limit=10))
+            except Exception as e:  # noqa: BLE001
+                print(f"[{aid}] ETH 日線補最新一頁失敗（用暖機資料繼續）: {e}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[{aid}] ETH 日線抓不到（山寨季濾網先當關）: {e}")
+            eth_daily = []
     funding_maps = {}
-    for coin in candles_by_coin:
+    for coin in coins:
         try:
             fmap = {}
             for r in okx.fetch_funding_rates(f"{coin}-USDT-SWAP", limit=100):
@@ -130,23 +162,28 @@ def run_portfolio_account(cfg, state, errors):
         time.sleep(0.1)
     acct["skipped_coins"] = skipped
     try:
-        portfolio_mod.process_new_bars(acct, candles_by_coin, btc_daily, funding_maps)
+        portfolio_mod.process_new_bars(acct, series, btc_daily, funding_maps,
+                                       eth_daily_candles=eth_daily,
+                                       turnover_hist=turnover_hist, strat=strat_mod)
     except Exception as e:  # noqa: BLE001
         errors.append(f"{aid}: {e}")
         print(f"[{aid}] 處理失敗: {e}")
         return None
     # 標記價（算未實現損益與總槓桿用；抓不到就用最後收盤價）
     mark_prices = {}
-    for coin in acct.get("positions", {}):
+    for key, pos in acct.get("positions", {}).items():
+        coin = pos.get("coin", key.split("@")[0])
+        if coin in mark_prices:
+            continue
         try:
             mark_prices[coin] = okx.fetch_mark_price(f"{coin}-USDT-SWAP")
         except Exception as e:  # noqa: BLE001
             print(f"[{aid}] {coin} 標記價抓不到: {e}")
-            cs = candles_by_coin.get(coin)
+            cs = series.get(key)
             if cs:
                 mark_prices[coin] = float(cs[-1]["close"])
     stats = portfolio_mod.calc_portfolio_stats(acct, mark_prices)
-    counts = [len(cs) for cs in candles_by_coin.values()]
+    counts = [len(cs) for cs in series.values()]
     # 暖機門檻：成交額排名要 60 根、指標要約 50 根，80 根綽綽有餘。
     # （抓 1200 根 1H 合成時，第一個半天常常不完整，所以通常是 99 根不是 100 根。）
     warmup_ok = bool(counts) and min(counts) >= 80
@@ -154,10 +191,19 @@ def run_portfolio_account(cfg, state, errors):
         acct["equity_curve"] = downsample_equity_curve(acct["equity_curve"])
     positions = portfolio_mod.positions_view(acct, mark_prices)
     n_pos = len(positions)
+    params = acct["params"]
+    if callable(getattr(strat_mod, "strategy_name", None)):
+        strat_name = strat_mod.strategy_name(params)
+    else:
+        strat_name = strat_mod.STRATEGY_NAME
+    if callable(getattr(strat_mod, "rules_zh", None)):
+        rules = strat_mod.rules_zh(params)
+    else:
+        rules = strat_mod.RULES_ZH
     return {
         "id": aid, "kind": "portfolio", "strategy": cfg["strategy"],
-        "strategy_name": G1L_NAME, "symbol": cfg.get("symbol", "多幣組合"),
-        "timeframe": cfg.get("timeframe", "12H"), "rules_zh": G1L_RULES,
+        "strategy_name": strat_name, "symbol": cfg.get("symbol", "多幣組合"),
+        "timeframe": cfg.get("timeframe", "12H"), "rules_zh": rules,
         "equity": stats["equity"], "total_return_pct": stats["total_return_pct"],
         "win_rate": stats["win_rate"], "profit_factor": stats["profit_factor"],
         "max_drawdown_pct": stats["max_drawdown_pct"],
@@ -165,11 +211,14 @@ def run_portfolio_account(cfg, state, errors):
         "avg_net_pnl": stats["avg_net_pnl"], "avg_gross_pnl": stats["avg_gross_pnl"],
         "avg_holding_hours": stats["avg_holding_hours"],
         "position": None, "positions": positions,
-        "position_status": f"{n_pos} 個幣持有" if n_pos else "空手",
+        "position_status": (f"{n_pos} 個子倉持有" if n_pos and len(slices) > 1 else
+                            f"{n_pos} 個幣持有" if n_pos else "空手"),
         "total_leverage": stats["total_leverage"],
         "filter_on": acct.get("filter_on", False), "top30": acct.get("top30", []),
+        "altseason_on": acct.get("altseason_on"),
+        "funding_status": acct.get("funding_status", {}),
         "skipped_coins": skipped, "universe_count": len(coins),
-        "available_coins": len(candles_by_coin),
+        "available_coins": len([c for c in coins if any(k == c or k.startswith(c + "@") for k in series)]),
         "mark_price": None,
         "trades": acct.get("trades", []),
         "equity_curve": acct.get("equity_curve", []),

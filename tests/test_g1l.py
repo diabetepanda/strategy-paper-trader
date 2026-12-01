@@ -417,5 +417,46 @@ class TestRunHelpers(unittest.TestCase):
         self.assertGreaterEqual(WARMUP_BTC_DAILY, 600)
 
 
+class TestG1LGoldenRegression(unittest.TestCase):
+    def _assert_close(self, actual, expected, path=""):
+        # 遞迴比對：dict/list 結構要完全一樣，浮點數允許 1e-6 誤差
+        if isinstance(expected, dict):
+            self.assertIsInstance(actual, dict, path)
+            self.assertEqual(set(actual.keys()), set(expected.keys()), path)
+            for k in expected:
+                self._assert_close(actual[k], expected[k], f"{path}.{k}")
+        elif isinstance(expected, list):
+            self.assertIsInstance(actual, list, path)
+            self.assertEqual(len(actual), len(expected), path)
+            for i, (a, e) in enumerate(zip(actual, expected)):
+                self._assert_close(a, e, f"{path}[{i}]")
+        elif isinstance(expected, float):
+            self.assertAlmostEqual(actual, expected, places=6, msg=path)
+        else:
+            self.assertEqual(actual, expected, path)
+
+    def test_engine_matches_pre_refactor(self):
+        # 第 9 點：引擎改成可設定參數的版本後，G1L 用同一份歷史跑出來的結果要和改之前完全一樣。
+        # 對照值是 2026-12-01 改版前用舊引擎跑同一份輸入產生的（tests/fixtures/g1l_golden.json），
+        # 內容包括一次停損、一次跳空止損、一次保本止損、資金費、停損後不立刻重掛。
+        import json
+        import os
+        path = os.path.join(os.path.dirname(__file__), "fixtures", "g1l_golden.json")
+        with open(path, encoding="utf-8") as f:
+            fx = json.load(f)
+        st = new_portfolio_account(cfg(tuple(fx["cfg_coins"])))
+        inp = fx["input"]
+        by_coin = inp["candles_by_coin"]
+        for ts in fx["replay_ts"]:
+            sub = {coin: [c for c in cs if int(c["ts"]) <= ts]
+                   for coin, cs in by_coin.items()}
+            process_new_bars(st, sub, inp["btc_daily"], inp["funding_maps"])
+        exp = fx["expected"]
+        for key in ["equity", "positions", "trades", "equity_curve", "pending",
+                    "top30", "filter_on", "last_processed_ts", "peak_equity",
+                    "max_drawdown_pct"]:
+            self._assert_close(st[key], exp[key], key)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -159,3 +159,51 @@ accounts:
       max_leverage: 1.5
       universe_top_n: 30
       turnover_days: 30
+
+  # V2X：12H Keltner 分散切 K＋時間停損。三種切法（00/04/08 UTC）是三個獨立子策略，
+  # 同一幣最多三個子倉；進場是穿越訊號；濾網有 BTC 大盤、資金費率、山寨季三個；
+  # 每筆風險是含浮動盈虧的權益 × 0.5% ÷ 3；10 根內收盤沒到 +1R 就時間停損。
+  # V2XTP 規則完全相同，只多一條半倉停利（partial_tp_r: 5）。
+  - id: v2x-12h
+    kind: portfolio
+    strategy: v2x_ens
+    symbol: 多幣組合 V2X
+    timeframe: 12H
+    coins: BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK,LTC,TRX,DOT,BCH,ATOM,NEAR,FIL,ETC,UNI,APT,OP,XLM,HBAR,AAVE,CRV,SAND,MANA,AXS,ALGO,KSM,PEOPLE,SHIB,ICP,BICO,CFX,BAT,DYDX,TRB,GALA,IOST,CHZ
+    params:
+      ema_period: 15
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.0
+      stop_mult: 2.5
+      risk_pct: 0.005
+      risk_divisor: 3
+      risk_base: total_equity
+      max_leverage: 1.5
+      universe_top_n: 30
+      turnover_days: 30
+      partial_tp_r: null
+      time_stop_bars: 10
+      slices: "00,04,08"
+
+  - id: v2xtp-12h
+    kind: portfolio
+    strategy: v2x_ens
+    symbol: 多幣組合 V2XTP
+    timeframe: 12H
+    coins: BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK,LTC,TRX,DOT,BCH,ATOM,NEAR,FIL,ETC,UNI,APT,OP,XLM,HBAR,AAVE,CRV,SAND,MANA,AXS,ALGO,KSM,PEOPLE,SHIB,ICP,BICO,CFX,BAT,DYDX,TRB,GALA,IOST,CHZ
+    params:
+      ema_period: 15
+      atr_period: 20
+      atr_stop_period: 14
+      channel_mult: 2.0
+      stop_mult: 2.5
+      risk_pct: 0.005
+      risk_divisor: 3
+      risk_base: total_equity
+      max_leverage: 1.5
+      universe_top_n: 30
+      turnover_days: 30
+      partial_tp_r: 5
+      time_stop_bars: 10
+      slices: "00,04,08"

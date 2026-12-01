@@ -9,6 +9,8 @@ def _scalar(s):
     s = s.strip()
     if s.startswith(('"', "'")) and s.endswith(s[0]):
         return s[1:-1]
+    if s.lower() in ("null", "~", "none"):
+        return None
     try:
         if "." in s:
             return float(s)

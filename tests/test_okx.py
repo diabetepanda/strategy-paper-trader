@@ -36,8 +36,10 @@ class TestConfig(unittest.TestCase):
         # 這裡驗證「明確列出的」帳戶數，並記錄這個落差，程式不自行多加帳戶。
         # 2026-11-30 新增第 14 個帳戶 G1L 多幣組合（一個帳戶同時持有多個幣），
         # 所以總數是 14：13 個單一幣種帳戶 + 1 個多幣組合帳戶。
+        # 2026-12-01 新增第 15、16 個帳戶 V2X、V2XTP（多幣組合、三切法），
+        # 所以總數是 16：13 個單一幣種帳戶 + 3 個多幣組合帳戶。
         accounts = load_accounts()
-        self.assertEqual(len(accounts), 14)
+        self.assertEqual(len(accounts), 16)
         singles = [a for a in accounts if a.get("kind") != "portfolio"]
         self.assertEqual(len(singles), 13)
         by_strategy = {}
@@ -55,9 +57,18 @@ class TestConfig(unittest.TestCase):
             self.assertIn(a["timeframe"], ("1H", "4H"))
             self.assertTrue(a["symbol"].endswith("-USDT-SWAP"))
         pf = [a for a in accounts if a.get("kind") == "portfolio"]
-        self.assertEqual(len(pf), 1)
-        self.assertEqual(pf[0]["id"], "g1l-12h")
-        self.assertEqual(pf[0]["timeframe"], "12H")
+        self.assertEqual(len(pf), 3)
+        self.assertEqual([a["id"] for a in pf], ["g1l-12h", "v2x-12h", "v2xtp-12h"])
+        for a in pf:
+            self.assertEqual(a["timeframe"], "12H")
+        v2x = [a for a in pf if a["id"] == "v2x-12h"][0]
+        v2xtp = [a for a in pf if a["id"] == "v2xtp-12h"][0]
+        # V2X 與 V2XTP 除了 partial_tp_r，其他參數完全相同
+        self.assertIsNone(v2x["params"]["partial_tp_r"])
+        self.assertEqual(v2xtp["params"]["partial_tp_r"], 5)
+        p1 = dict(v2x["params"]); p2 = dict(v2xtp["params"])
+        p1.pop("partial_tp_r"); p2.pop("partial_tp_r")
+        self.assertEqual(p1, p2)
         self.assertEqual(len(pf[0]["coins"].split(",")), 40)
 
 class TestFetchCandlesBack(unittest.TestCase):

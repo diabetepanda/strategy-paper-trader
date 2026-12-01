@@ -49,7 +49,8 @@ function posHtml(a) {
     const n = (a.positions || []).length;
     const lev = a.total_leverage || 0;
     const filter = a.filter_on ? '<span class="up">濾網開</span>' : '<span class="down">濾網關</span>';
-    return n ? `<span class="pos long">${n} 個幣持有</span> · 總槓桿 ${fmt(lev)} 倍 · ${filter}`
+    const label = a.position_status || (n + " 個幣持有");
+    return n ? `<span class="pos long">${esc(label)}</span> · 總槓桿 ${fmt(lev)} 倍 · ${filter}`
              : `<span class="pos flat">空手</span> · 總槓桿 ${fmt(lev)} 倍 · ${filter}`;
   }
   if (!a.position) return '<span class="pos flat">空手</span>';
@@ -128,7 +129,7 @@ function renderDetail(id) {
   const isPf = a.kind === "portfolio";
   const p = a.position;
   const holdHrs = p ? ((Date.now() - p.entry_ts) / 3600000) : 0;
-  const coinCell = t => isPf ? `<td>${esc(t.coin || "")}</td>` : "";
+  const coinCell = t => isPf ? `<td>${esc(t.slice ? (t.coin || "") + "@" + t.slice : (t.coin || ""))}</td>` : "";
   const rows = (a.trades || []).slice().reverse().map(t => `<tr>
     ${coinCell(t)}<td>${taipei(t.entry_ts)}</td><td>${taipei(t.exit_ts)}</td>
     <td>${t.direction === "long" ? "多" : "空"}</td>
@@ -136,21 +137,33 @@ function renderDetail(id) {
     <td class="${t.net_pnl >= 0 ? "up" : "down"}">${fmt(t.net_pnl)}</td>
     <td>${fmt(t.r_multiple)}R</td><td>${esc(t.exit_reason)}</td></tr>`).join("");
   const posRows = (a.positions || []).map(pp => `<tr>
-    <td>${esc(pp.coin)}</td><td>${fmt(pp.entry_price, 4)}</td><td>${fmt(pp.qty, 4)}</td>
+    <td>${esc(pp.coin)}</td><td>${pp.slice ? esc(pp.slice) + " 切法" : "—"}</td><td>${fmt(pp.entry_price, 4)}</td><td>${fmt(pp.qty, 4)}</td>
     <td>${fmt(pp.notional)}</td><td>${fmt(pp.mark_price, 4)}</td>
     <td class="${pp.unrealized_pnl >= 0 ? "up" : "down"}">${fmt(pp.unrealized_pnl)}（${fmtPct(pp.unrealized_pct)}）</td>
     <td>${fmt(pp.stop_price, 4)}</td><td>${fmt(pp.r_current)}R</td>
+    <td>${pp.bars_held === undefined ? "—" : pp.bars_held + " 根"}</td>
+    <td>${pp.saw_1r_close === undefined ? "—" : (pp.saw_1r_close ? "已達" : "未達")}</td>
+    <td>${pp.partial_tp_done === undefined ? "—" : (pp.partial_tp_done ? "已半倉" : "尚未")}</td>
     <td>${pp.breakeven_active ? "已啟動" : "尚未"}</td><td>${fmt(pp.funding_total, 4)}</td></tr>`).join("");
+  const fundingRows = (a.funding_status && (a.top30 || []).map(c => {
+    const f = a.funding_status[c];
+    if (!f) return "";
+    const rate = f.rate === null || f.rate === undefined ? "抓不到" : (f.rate * 100).toFixed(4) + "%";
+    return `<tr><td>${esc(c)}</td><td>${rate}</td><td class="${f.ok ? "up" : "down"}">${f.ok ? "通過" : "不通過"}</td></tr>`;
+  }).join("")) || "";
   const filterPanel = isPf ? `<div class="panel"><h2>大盤濾網與幣池</h2><div class="kv">
     <span>大盤濾網（BTC 日線收盤 &gt; EMA150） <b class="${a.filter_on ? "up" : "down"}">${a.filter_on ? "開（可以開新倉）" : "關（不開新倉）"}</b></span>
+    ${a.altseason_on === undefined ? "" : `<span>山寨季濾網（ETH/BTC 日比值 &gt; 比值 EMA50） <b class="${a.altseason_on ? "up" : "down"}">${a.altseason_on ? "開（山寨幣可以開新倉）" : "關（山寨幣不開新倉，BTC、ETH 不受限制）"}</b></span>`}
     <span>當前總槓桿 <b>${fmt(a.total_leverage)} 倍（上限 1.5 倍）</b></span>
     <span>候選幣池 <b>${a.universe_count || 40} 個幣，抓得到 ${a.available_coins || 0} 個</b></span>
   </div>
   <p class="sub">這一輪前 30 名（過去 30 天成交額由大到小）：${(a.top30 || []).map(esc).join("、") || "—"}</p>
   ${(a.skipped_coins && a.skipped_coins.length) ? `<p class="sub">OKX 上抓不到、已跳過的幣：${a.skipped_coins.map(s => esc(s.coin)).join("、")}</p>` : ""}
+  ${fundingRows ? `<p class="sub">資金費率濾網（最後一次已結算的費率 ≤ 0.05% 才可以開新倉，抓不到就允許）：</p><div class="wrap"><table><tr><th>幣</th><th>最後結算費率</th><th>濾網</th></tr>${fundingRows}</table></div>` : ""}
   </div>` : "";
-  const posPanel = isPf ? `<div class="panel"><h2>目前持倉（${(a.positions || []).length} 個幣）</h2>
-    ${(a.positions && a.positions.length) ? `<div class="wrap"><table><tr><th>幣</th><th>進場價</th><th>數量</th><th>名目價值</th><th>標記價</th><th>浮盈虧</th><th>止損價</th><th>目前幾 R</th><th>保本止損</th><th>資金費累計</th></tr>${posRows}</table></div>` : "<p>目前空手。</p>"}</div>` : `
+  const posUnit = (a.positions || []).some(pp => pp.slice) ? "個子倉" : "個幣";
+  const posPanel = isPf ? `<div class="panel"><h2>目前持倉（${(a.positions || []).length} ${posUnit}）</h2>
+    ${(a.positions && a.positions.length) ? `<div class="wrap"><table><tr><th>幣</th><th>切法</th><th>進場價</th><th>數量</th><th>名目價值</th><th>標記價</th><th>浮盈虧</th><th>止損價</th><th>目前幾 R</th><th>已過幾根 12H</th><th>1R 收盤</th><th>半倉停利</th><th>保本止損</th><th>資金費累計</th></tr>${posRows}</table></div>` : "<p>目前空手。</p>"}</div>` : `
   <div class="panel"><h2>目前持倉</h2>${p ? `
     <div class="kv">
       <span>方向 <b class="pos ${p.direction === "long" ? "long" : "short"}">${p.direction === "long" ? "多" : "空"}</b></span>

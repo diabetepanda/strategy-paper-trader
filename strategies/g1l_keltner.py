@@ -111,3 +111,40 @@ def position_qty(realized_equity, stop_distance, risk_pct=0.005):
     if realized_equity <= 0 or stop_distance <= 0:
         return 0.0
     return (realized_equity * risk_pct) / stop_distance
+
+
+def last_funding_rate(funding_map, before_ts):
+    """在 before_ts 之前「最後一次已結算」的資金費率；沒有結算紀錄回傳 None。
+    只用已結算的費率，絕不偷看未來。"""
+    settled = [(ts, r) for ts, r in (funding_map or {}).items() if ts < before_ts]
+    if not settled:
+        return None
+    return max(settled, key=lambda kv: kv[0])[1]
+
+
+# ---- 引擎用的策略鉤子（portfolio.py 透過這些函數問策略，G1L 與 V2X 共用同一套引擎）----
+def entry_signal(candles, mid, upper, atr_stop, params):
+    """進場訊號：這根收盤 > 上軌就成立。回傳 (是否成立, 止損距離, 原因)。
+    G1L 只看這一根收盤有沒有站上上軌。"""
+    if mid is None or upper is None or atr_stop is None:
+        return False, None, ""
+    c = float(candles[-1]["close"])
+    if c > upper:
+        return True, float(params.get("stop_mult", 2.5)) * atr_stop, "收盤突破上軌"
+    return False, None, ""
+
+
+def entry_filters_ok(coin, ctx):
+    """進場濾網：G1L 只有大盤濾網（BTC 日線收盤 > EMA150），ctx["filter_on"] 已經算好。"""
+    return bool(ctx.get("filter_on"))
+
+
+def trade_exit_reason(order):
+    """訊號出場的交易紀錄原因：G1L 沿用舊寫法，一律寫「訊號出場」。
+    （pending 單上的 reason 是「收盤跌破中軌」，交易紀錄寫「訊號出場」是歷史寫法，保留不改。）"""
+    return "訊號出場"
+
+
+def mid_break_reason():
+    """收盤跌破中軌時，pending 出場單的 reason。"""
+    return "收盤跌破中軌"
