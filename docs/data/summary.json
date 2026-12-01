@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T03:15:57.587869Z",
+  "updated_at": "2026-12-01T03:32:08.956495Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60233.0,
+      "mark_price": 60177.3,
       "trades": [],
       "equity_curve": [
         {
@@ -72,7 +72,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1688.92,
+      "mark_price": 1692.51,
       "trades": [],
       "equity_curve": [
         {
@@ -123,7 +123,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.7,
+      "mark_price": 73.54,
       "trades": [],
       "equity_curve": [
         {
@@ -174,7 +174,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 561.54,
+      "mark_price": 561.58,
       "trades": [],
       "equity_curve": [
         {
@@ -225,7 +225,7 @@
       "avg_holding_hours": 4.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60254.2,
+      "mark_price": 60194.2,
       "trades": [
         {
           "entry_ts": 1796065200000,
@@ -360,7 +360,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.72,
+      "mark_price": 73.55,
       "trades": [],
       "equity_curve": [
         {
@@ -479,7 +479,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1689.75,
+      "mark_price": 1692.97,
       "trades": [],
       "equity_curve": [
         {
@@ -530,7 +530,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.73,
+      "mark_price": 73.55,
       "trades": [],
       "equity_curve": [
         {
@@ -581,7 +581,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60261.8,
+      "mark_price": 60203.3,
       "trades": [],
       "equity_curve": [
         {
@@ -700,7 +700,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1690.17,
+      "mark_price": 1693.08,
       "trades": [],
       "equity_curve": [
         {
@@ -819,7 +819,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.75,
+      "mark_price": 73.56,
       "trades": [],
       "equity_curve": [
         {
@@ -938,7 +938,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1690.26,
+      "mark_price": 1692.69,
       "trades": [],
       "equity_curve": [
         {
@@ -989,7 +989,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.76,
+      "mark_price": 73.57,
       "trades": [],
       "equity_curve": [
         {
@@ -1076,6 +1076,8 @@
         "ALGO",
         "PEOPLE"
       ],
+      "altseason_on": null,
+      "funding_status": {},
       "skipped_coins": [],
       "universe_count": 40,
       "available_coins": 40,
