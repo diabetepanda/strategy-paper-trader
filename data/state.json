@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-01T02:06:57.176097Z",
+  "updated_at": "2026-12-01T03:07:28.191303Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -315,9 +315,13 @@
         {
           "ts": 1796086800000,
           "equity": 9895.19
+        },
+        {
+          "ts": 1796090400000,
+          "equity": 9895.19
         }
       ],
-      "last_processed_ts": 1796086800000,
+      "last_processed_ts": 1796090400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10010.16,
@@ -427,9 +431,13 @@
         {
           "ts": 1796086800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796090400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796086800000,
+      "last_processed_ts": 1796090400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -632,9 +640,13 @@
         {
           "ts": 1796086800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796090400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796086800000,
+      "last_processed_ts": 1796090400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -741,9 +753,13 @@
         {
           "ts": 1796086800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796090400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796086800000,
+      "last_processed_ts": 1796090400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -850,9 +866,13 @@
         {
           "ts": 1796086800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796090400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796086800000,
+      "last_processed_ts": 1796090400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
