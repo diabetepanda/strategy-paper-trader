@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T16:00:32.040148Z",
+  "updated_at": "2026-12-01T16:14:24.220318Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60794.1,
+      "mark_price": 61088.5,
       "trades": [],
       "equity_curve": [
         {
@@ -59,9 +59,13 @@
         {
           "ts": 1796112000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796126400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796112000000,
+      "last_processed_ts": 1796126400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -84,7 +88,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1696.26,
+      "mark_price": 1702.36,
       "trades": [],
       "equity_curve": [
         {
@@ -122,9 +126,13 @@
         {
           "ts": 1796112000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796126400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796112000000,
+      "last_processed_ts": 1796126400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -147,7 +155,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.33,
+      "mark_price": 73.57,
       "trades": [],
       "equity_curve": [
         {
@@ -289,9 +297,13 @@
         {
           "ts": 1796133600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796137200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796133600000,
+      "last_processed_ts": 1796137200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -529,7 +541,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -4.04172066124e-05,
           "ok": true
         },
         "MANA": {
@@ -537,7 +549,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.89495784339e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -561,7 +573,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -1.12502118204e-05,
+          "rate": -1.90132698202e-05,
           "ok": true
         },
         "CFX": {
@@ -614,9 +626,13 @@
         {
           "ts": 1796083200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796097600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796083200000,
+      "last_processed_ts": 1796097600000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
