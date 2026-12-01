@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-01T21:14:52.603299Z",
+  "updated_at": "2026-12-01T22:14:29.785709Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -319,9 +319,13 @@
         {
           "ts": 1796155200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796158800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796155200000,
+      "last_processed_ts": 1796158800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1052,101 +1056,103 @@
       },
       "equity": 10000.0,
       "initial_equity": 10000.0,
-      "positions": {},
+      "positions": {
+        "A2_IBS_XLE_25": {
+          "cell_id": "A2_IBS_XLE_25",
+          "market": "XLE",
+          "strategy": "IBS_Relax",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 63.34000015258789,
+          "notional": 2000.0,
+          "units": 31.575623542499876,
+          "entry_fee": 1.0,
+          "hold_days": 1,
+          "last_close": 63.09000015258789
+        },
+        "A2_IBS_XLE_30": {
+          "cell_id": "A2_IBS_XLE_30",
+          "market": "XLE",
+          "strategy": "IBS_Relax",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 63.34000015258789,
+          "notional": 2000.0,
+          "units": 31.575623542499876,
+          "entry_fee": 1.0,
+          "hold_days": 1,
+          "last_close": 63.09000015258789
+        },
+        "A1_IBS_XLB_20": {
+          "cell_id": "A1_IBS_XLB_20",
+          "market": "XLB",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 51.86000061035156,
+          "notional": 2000.0,
+          "units": 38.5653678453831,
+          "entry_fee": 1.0,
+          "hold_days": 1,
+          "last_close": 51.70000076293945
+        },
+        "A1_IBS_KRE_20": {
+          "cell_id": "A1_IBS_KRE_20",
+          "market": "KRE",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 69.47000122070312,
+          "notional": 2000.0,
+          "units": 28.789404992898852,
+          "entry_fee": 1.0,
+          "hold_days": 1,
+          "last_close": 68.88999938964844
+        },
+        "BASE_DIA_IBS": {
+          "cell_id": "BASE_DIA_IBS",
+          "market": "DIA",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 508.3399963378906,
+          "notional": 2000.0,
+          "units": 3.93437465949583,
+          "entry_fee": 1.0,
+          "hold_days": 1,
+          "last_close": 509.1600036621094
+        }
+      },
       "pending_exits": {},
-      "pending_entries": [
-        [
-          0.06122957392313022,
-          "A2_IBS_XLE_25"
-        ],
-        [
-          0.06122957392313022,
-          "A2_IBS_XLE_30"
-        ],
-        [
-          0.07692006729527759,
-          "A1_IBS_XLB_20"
-        ],
-        [
-          0.0839695990215777,
-          "A1_IBS_KRE_20"
-        ],
-        [
-          0.13521813400894417,
-          "BASE_DIA_IBS"
-        ],
-        [
-          0.178378779630821,
-          "A1_IBS_XLP_20"
-        ]
-      ],
+      "pending_entries": [],
       "trades": [],
       "equity_curve": [
         {
           "ts": 1796072400000,
           "date": "2026-11-30",
           "equity": 10000.0
+        },
+        {
+          "ts": 1796158800000,
+          "date": "2026-12-01",
+          "equity": 9959.57
         }
       ],
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.4,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-11-30",
-      "last_processed_ts": 1796072400000,
+      "last_processed_date": "2026-12-01",
+      "last_processed_ts": 1796158800000,
       "today_signals": {
-        "date": "2026-11-30",
-        "avail_slots": 5,
+        "date": "2026-12-01",
+        "avail_slots": 0,
         "exits": [],
-        "entries": [
-          {
-            "rank": 1,
-            "cell_id": "A2_IBS_XLE_25",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0612,
-            "will_fill": true
-          },
-          {
-            "rank": 2,
-            "cell_id": "A2_IBS_XLE_30",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0612,
-            "will_fill": true
-          },
-          {
-            "rank": 3,
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
-            "strategy": "IBS",
-            "score": 0.0769,
-            "will_fill": true
-          },
-          {
-            "rank": 4,
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
-            "score": 0.084,
-            "will_fill": true
-          },
-          {
-            "rank": 5,
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
-            "score": 0.1352,
-            "will_fill": true
-          },
-          {
-            "rank": 6,
-            "cell_id": "A1_IBS_XLP_20",
-            "market": "XLP",
-            "strategy": "IBS",
-            "score": 0.1784,
-            "will_fill": false
-          }
-        ]
+        "entries": []
       },
       "skipped_tickers": [],
       "blown": false
@@ -1165,101 +1171,103 @@
       },
       "equity": 10000.0,
       "initial_equity": 10000.0,
-      "positions": {},
+      "positions": {
+        "A2_IBS_XLE_25": {
+          "cell_id": "A2_IBS_XLE_25",
+          "market": "XLE",
+          "strategy": "IBS_Relax",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 63.34000015258789,
+          "notional": 4000.0,
+          "units": 63.15124708499975,
+          "entry_fee": 2.0,
+          "hold_days": 1,
+          "last_close": 63.09000015258789
+        },
+        "A2_IBS_XLE_30": {
+          "cell_id": "A2_IBS_XLE_30",
+          "market": "XLE",
+          "strategy": "IBS_Relax",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 63.34000015258789,
+          "notional": 4000.0,
+          "units": 63.15124708499975,
+          "entry_fee": 2.0,
+          "hold_days": 1,
+          "last_close": 63.09000015258789
+        },
+        "A1_IBS_XLB_20": {
+          "cell_id": "A1_IBS_XLB_20",
+          "market": "XLB",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 51.86000061035156,
+          "notional": 4000.0,
+          "units": 77.1307356907662,
+          "entry_fee": 2.0,
+          "hold_days": 1,
+          "last_close": 51.70000076293945
+        },
+        "A1_IBS_KRE_20": {
+          "cell_id": "A1_IBS_KRE_20",
+          "market": "KRE",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 69.47000122070312,
+          "notional": 4000.0,
+          "units": 57.578809985797704,
+          "entry_fee": 2.0,
+          "hold_days": 1,
+          "last_close": 68.88999938964844
+        },
+        "BASE_DIA_IBS": {
+          "cell_id": "BASE_DIA_IBS",
+          "market": "DIA",
+          "strategy": "IBS",
+          "max_hold": 5,
+          "entry_date": "2026-12-01",
+          "entry_ts": 1796158800000,
+          "entry_open": 508.3399963378906,
+          "notional": 4000.0,
+          "units": 7.86874931899166,
+          "entry_fee": 2.0,
+          "hold_days": 1,
+          "last_close": 509.1600036621094
+        }
+      },
       "pending_exits": {},
-      "pending_entries": [
-        [
-          0.06122957392313022,
-          "A2_IBS_XLE_25"
-        ],
-        [
-          0.06122957392313022,
-          "A2_IBS_XLE_30"
-        ],
-        [
-          0.07692006729527759,
-          "A1_IBS_XLB_20"
-        ],
-        [
-          0.0839695990215777,
-          "A1_IBS_KRE_20"
-        ],
-        [
-          0.13521813400894417,
-          "BASE_DIA_IBS"
-        ],
-        [
-          0.178378779630821,
-          "A1_IBS_XLP_20"
-        ]
-      ],
+      "pending_entries": [],
       "trades": [],
       "equity_curve": [
         {
           "ts": 1796072400000,
           "date": "2026-11-30",
           "equity": 10000.0
+        },
+        {
+          "ts": 1796158800000,
+          "date": "2026-12-01",
+          "equity": 9919.14
         }
       ],
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 0.0,
+      "max_drawdown_pct": 0.81,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-11-30",
-      "last_processed_ts": 1796072400000,
+      "last_processed_date": "2026-12-01",
+      "last_processed_ts": 1796158800000,
       "today_signals": {
-        "date": "2026-11-30",
-        "avail_slots": 5,
+        "date": "2026-12-01",
+        "avail_slots": 0,
         "exits": [],
-        "entries": [
-          {
-            "rank": 1,
-            "cell_id": "A2_IBS_XLE_25",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0612,
-            "will_fill": true
-          },
-          {
-            "rank": 2,
-            "cell_id": "A2_IBS_XLE_30",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0612,
-            "will_fill": true
-          },
-          {
-            "rank": 3,
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
-            "strategy": "IBS",
-            "score": 0.0769,
-            "will_fill": true
-          },
-          {
-            "rank": 4,
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
-            "score": 0.084,
-            "will_fill": true
-          },
-          {
-            "rank": 5,
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
-            "score": 0.1352,
-            "will_fill": true
-          },
-          {
-            "rank": 6,
-            "cell_id": "A1_IBS_XLP_20",
-            "market": "XLP",
-            "strategy": "IBS",
-            "score": 0.1784,
-            "will_fill": false
-          }
-        ]
+        "entries": []
       },
       "skipped_tickers": [],
       "blown": false
