@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T14:12:08.982077Z",
+  "updated_at": "2026-12-01T16:00:32.040148Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60571.1,
+      "mark_price": 60794.1,
       "trades": [],
       "equity_curve": [
         {
@@ -84,7 +84,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1699.13,
+      "mark_price": 1696.26,
       "trades": [],
       "equity_curve": [
         {
@@ -147,7 +147,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 73.14,
+      "mark_price": 73.33,
       "trades": [],
       "equity_curve": [
         {
@@ -285,9 +285,13 @@
         {
           "ts": 1796130000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796133600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796130000000,
+      "last_processed_ts": 1796133600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -770,7 +774,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -4.04172066124e-05,
           "ok": true
         },
         "MANA": {
@@ -778,7 +782,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.89495784339e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -802,7 +806,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -1.12502118204e-05,
+          "rate": -1.90132698202e-05,
           "ok": true
         },
         "CFX": {
@@ -855,10 +859,232 @@
         {
           "ts": 1796083200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796097600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796083200000,
+      "last_processed_ts": 1796097600000,
       "candles_count": 99,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
+    },
+    {
+      "id": "etf-dip-1x",
+      "kind": "etf_portfolio",
+      "strategy": "etf_dip",
+      "strategy_name": "跌深反彈 ETF 組合（1 倍）",
+      "symbol": "美股 ETF 組合（1x）",
+      "timeframe": "1D",
+      "currency": "USD",
+      "rules_zh": "【策略概念】美股純 ETF 短線跌深反彈組合（1 倍槓桿，對應回測「版本 2：只留 ETF」）。\n• 成員：共 38 個策略格，涵蓋 16 檔美股 ETF（DIA, EWT, IGV, IWM, KRE, QQQ, SMH, SOXX, SPY, XBI, XLB, XLE, XLI, XLP, XLY, XME），排除所有單一個股。\n• 三種進出場訊號（全部只做多，美股收盤後判斷、隔天開盤成交）：\n  1. IBS 跌深反彈：日內位置 IBS = (收盤 - 最低) / (最高 - 最低) 低於門檻（0.20 / 0.25 / 0.30）買進；IBS > 0.80 或持有滿 5 個交易日賣出。\n  2. RSI(2) 超賣反彈：收盤價高於 200 日均線且 2 日 Wilder RSI 低於門檻（10 / 15 / 20 / 25）買進；收盤站回 5 日均線或持有滿 10 個交易日賣出。\n  3. 連跌反彈（2 天 / 3 天）：收盤價高於 200 日均線且連續 2 天或 3 天收低買進；收盤突破前一日最高價或持有滿 7 個交易日賣出。\n• 倉位與排序：整個組合最多同時持有 5 檔，每格固定分倉 20% 資金（總曝險上限 100%）。\n  出場永遠先於進場（先釋放格子）；同日訊號超過可用格子數時，優先挑 IBS（IBS / 連跌策略）或 RSI2/100（RSI2 策略）最低者進場。\n  不限制同標的重複進場（不同策略格可同時持有同一檔 ETF）。\n• 交易成本：買進與賣出各計 5bp（0.05%），資料來源為 Yahoo Finance 還原除權息日線。\n\n【歷史回測參考（非實盤績效，起始紙上模擬從上線日開始）】\n• 1 倍版本歷史回測：年化報酬 16.51%、最大回撤 33.11%、勝率 62.40%、每月開單 23.83 筆。",
+      "backtest_ref": {
+        "label": "歷史回測參考（2005–2026，非實盤績效）",
+        "cagr_pct": 16.51,
+        "max_drawdown_pct": 33.11,
+        "win_rate_pct": 62.4,
+        "trades_per_month": 23.83,
+        "slot_pct": 20,
+        "leverage": 1
+      },
+      "equity": 10000.0,
+      "total_return_pct": 0.0,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_drawdown_pct": 0.0,
+      "trades_count": 0,
+      "trades_per_month": 0.0,
+      "avg_net_pnl": 0.0,
+      "avg_gross_pnl": 0.0,
+      "avg_hold_days": 0.0,
+      "avg_holding_hours": 0.0,
+      "position": null,
+      "positions": [],
+      "position_status": "空手 · 今日買進訊號 6 筆",
+      "total_leverage": 0.0,
+      "max_pos": 5,
+      "leverage_target": 1.0,
+      "today_signals": {
+        "date": "2026-11-30",
+        "avail_slots": 5,
+        "exits": [],
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0612,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "A2_IBS_XLE_30",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0612,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "A1_IBS_XLB_20",
+            "market": "XLB",
+            "strategy": "IBS",
+            "score": 0.0769,
+            "will_fill": true
+          },
+          {
+            "rank": 4,
+            "cell_id": "A1_IBS_KRE_20",
+            "market": "KRE",
+            "strategy": "IBS",
+            "score": 0.084,
+            "will_fill": true
+          },
+          {
+            "rank": 5,
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
+            "strategy": "IBS",
+            "score": 0.1352,
+            "will_fill": true
+          },
+          {
+            "rank": 6,
+            "cell_id": "A1_IBS_XLP_20",
+            "market": "XLP",
+            "strategy": "IBS",
+            "score": 0.1784,
+            "will_fill": false
+          }
+        ]
+      },
+      "start_date": "2026-11-30",
+      "last_processed_date": "2026-11-30",
+      "skipped_tickers": [],
+      "universe_count": 16,
+      "available_tickers": 16,
+      "cells_count": 38,
+      "mark_price": null,
+      "trades": [],
+      "equity_curve": [
+        {
+          "ts": 1796072400000,
+          "date": "2026-11-30",
+          "equity": 10000.0
+        }
+      ],
+      "last_processed_ts": 1796072400000,
+      "warmup_ok": true,
+      "peak_equity": 10000.0
+    },
+    {
+      "id": "etf-dip-2x",
+      "kind": "etf_portfolio",
+      "strategy": "etf_dip",
+      "strategy_name": "跌深反彈 ETF 組合（2 倍）",
+      "symbol": "美股 ETF 組合（2x）",
+      "timeframe": "1D",
+      "currency": "USD",
+      "rules_zh": "【策略概念】美股純 ETF 短線跌深反彈組合（2 倍槓桿，對應回測「版本 2：只留 ETF」）。\n• 成員：共 38 個策略格，涵蓋 16 檔美股 ETF（DIA, EWT, IGV, IWM, KRE, QQQ, SMH, SOXX, SPY, XBI, XLB, XLE, XLI, XLP, XLY, XME），排除所有單一個股。\n• 三種進出場訊號（全部只做多，美股收盤後判斷、隔天開盤成交）：\n  1. IBS 跌深反彈：日內位置 IBS = (收盤 - 最低) / (最高 - 最低) 低於門檻（0.20 / 0.25 / 0.30）買進；IBS > 0.80 或持有滿 5 個交易日賣出。\n  2. RSI(2) 超賣反彈：收盤價高於 200 日均線且 2 日 Wilder RSI 低於門檻（10 / 15 / 20 / 25）買進；收盤站回 5 日均線或持有滿 10 個交易日賣出。\n  3. 連跌反彈（2 天 / 3 天）：收盤價高於 200 日均線且連續 2 天或 3 天收低買進；收盤突破前一日最高價或持有滿 7 個交易日賣出。\n• 倉位與排序：整個組合最多同時持有 5 檔，每格固定分倉 40% 資金（總曝險上限 200%）。\n  出場永遠先於進場（先釋放格子）；同日訊號超過可用格子數時，優先挑 IBS（IBS / 連跌策略）或 RSI2/100（RSI2 策略）最低者進場。\n  不限制同標的重複進場（不同策略格可同時持有同一檔 ETF）。\n• 交易成本：買進與賣出各計 5bp（0.05%），資料來源為 Yahoo Finance 還原除權息日線。\n\n【歷史回測參考（非實盤績效，起始紙上模擬從上線日開始）】\n• 2 倍版本歷史回測：年化報酬 31.53%、最大回撤 60.21%、勝率 62.40%、每月開單 23.83 筆。",
+      "backtest_ref": {
+        "label": "歷史回測參考（2005–2026，非實盤績效）",
+        "cagr_pct": 31.53,
+        "max_drawdown_pct": 60.21,
+        "win_rate_pct": 62.4,
+        "trades_per_month": 23.83,
+        "slot_pct": 40,
+        "leverage": 2
+      },
+      "equity": 10000.0,
+      "total_return_pct": 0.0,
+      "win_rate": 0.0,
+      "profit_factor": 0.0,
+      "max_drawdown_pct": 0.0,
+      "trades_count": 0,
+      "trades_per_month": 0.0,
+      "avg_net_pnl": 0.0,
+      "avg_gross_pnl": 0.0,
+      "avg_hold_days": 0.0,
+      "avg_holding_hours": 0.0,
+      "position": null,
+      "positions": [],
+      "position_status": "空手 · 今日買進訊號 6 筆",
+      "total_leverage": 0.0,
+      "max_pos": 5,
+      "leverage_target": 2.0,
+      "today_signals": {
+        "date": "2026-11-30",
+        "avail_slots": 5,
+        "exits": [],
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0612,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "A2_IBS_XLE_30",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0612,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "A1_IBS_XLB_20",
+            "market": "XLB",
+            "strategy": "IBS",
+            "score": 0.0769,
+            "will_fill": true
+          },
+          {
+            "rank": 4,
+            "cell_id": "A1_IBS_KRE_20",
+            "market": "KRE",
+            "strategy": "IBS",
+            "score": 0.084,
+            "will_fill": true
+          },
+          {
+            "rank": 5,
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
+            "strategy": "IBS",
+            "score": 0.1352,
+            "will_fill": true
+          },
+          {
+            "rank": 6,
+            "cell_id": "A1_IBS_XLP_20",
+            "market": "XLP",
+            "strategy": "IBS",
+            "score": 0.1784,
+            "will_fill": false
+          }
+        ]
+      },
+      "start_date": "2026-11-30",
+      "last_processed_date": "2026-11-30",
+      "skipped_tickers": [],
+      "universe_count": 16,
+      "available_tickers": 16,
+      "cells_count": 38,
+      "mark_price": null,
+      "trades": [],
+      "equity_curve": [
+        {
+          "ts": 1796072400000,
+          "date": "2026-11-30",
+          "equity": 10000.0
+        }
+      ],
+      "last_processed_ts": 1796072400000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }
