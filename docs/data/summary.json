@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T21:12:13.847182Z",
+  "updated_at": "2026-12-02T22:13:06.755090Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59527.9,
+      "mark_price": 59269.4,
       "trades": [],
       "equity_curve": [
         {
@@ -116,7 +116,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1670.42,
+      "mark_price": 1660.81,
       "trades": [],
       "equity_curve": [
         {
@@ -211,7 +211,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 72.37,
+      "mark_price": 71.67,
       "trades": [],
       "equity_curve": [
         {
@@ -473,9 +473,13 @@
         {
           "ts": 1796241600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796245200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796241600000,
+      "last_processed_ts": 1796245200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1140,8 +1144,8 @@
         "slot_pct": 20,
         "leverage": 1
       },
-      "equity": 9959.57,
-      "total_return_pct": -0.4,
+      "equity": 9989.81,
+      "total_return_pct": -0.1,
       "win_rate": 0.0,
       "profit_factor": 0.0,
       "max_drawdown_pct": 0.4,
@@ -1164,10 +1168,10 @@
           "entry_price": 508.34,
           "qty": 3.9344,
           "notional": 2000.0,
-          "mark_price": 509.16,
-          "unrealized_pnl": 2.23,
-          "unrealized_pct": 0.11,
-          "hold_days": 1,
+          "mark_price": 512.61,
+          "unrealized_pnl": 15.8,
+          "unrealized_pct": 0.79,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1181,10 +1185,10 @@
           "entry_price": 69.47,
           "qty": 28.7894,
           "notional": 2000.0,
-          "mark_price": 68.89,
-          "unrealized_pnl": -17.7,
-          "unrealized_pct": -0.88,
-          "hold_days": 1,
+          "mark_price": 68.45,
+          "unrealized_pnl": -30.37,
+          "unrealized_pct": -1.52,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1198,10 +1202,10 @@
           "entry_price": 51.86,
           "qty": 38.5654,
           "notional": 2000.0,
-          "mark_price": 51.7,
-          "unrealized_pnl": -7.17,
-          "unrealized_pct": -0.36,
-          "hold_days": 1,
+          "mark_price": 51.56,
+          "unrealized_pnl": -12.57,
+          "unrealized_pct": -0.63,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1215,10 +1219,10 @@
           "entry_price": 63.34,
           "qty": 31.5756,
           "notional": 2000.0,
-          "mark_price": 63.09,
-          "unrealized_pnl": -8.89,
-          "unrealized_pct": -0.44,
-          "hold_days": 1,
+          "mark_price": 63.64,
+          "unrealized_pnl": 8.47,
+          "unrealized_pct": 0.42,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1232,10 +1236,10 @@
           "entry_price": 63.34,
           "qty": 31.5756,
           "notional": 2000.0,
-          "mark_price": 63.09,
-          "unrealized_pnl": -8.89,
-          "unrealized_pct": -0.44,
-          "hold_days": 1,
+          "mark_price": 63.64,
+          "unrealized_pnl": 8.47,
+          "unrealized_pct": 0.42,
+          "hold_days": 2,
           "max_hold": 5
         }
       ],
@@ -1244,13 +1248,13 @@
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "avail_slots": 0,
         "exits": [],
         "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-01",
+      "last_processed_date": "2026-12-02",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -1267,9 +1271,14 @@
           "ts": 1796158800000,
           "date": "2026-12-01",
           "equity": 9959.57
+        },
+        {
+          "ts": 1796245200000,
+          "date": "2026-12-02",
+          "equity": 9989.81
         }
       ],
-      "last_processed_ts": 1796158800000,
+      "last_processed_ts": 1796245200000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -1291,8 +1300,8 @@
         "slot_pct": 40,
         "leverage": 2
       },
-      "equity": 9919.14,
-      "total_return_pct": -0.81,
+      "equity": 9979.62,
+      "total_return_pct": -0.2,
       "win_rate": 0.0,
       "profit_factor": 0.0,
       "max_drawdown_pct": 0.81,
@@ -1315,10 +1324,10 @@
           "entry_price": 508.34,
           "qty": 7.8687,
           "notional": 4000.0,
-          "mark_price": 509.16,
-          "unrealized_pnl": 4.45,
-          "unrealized_pct": 0.11,
-          "hold_days": 1,
+          "mark_price": 512.61,
+          "unrealized_pnl": 31.6,
+          "unrealized_pct": 0.79,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1332,10 +1341,10 @@
           "entry_price": 69.47,
           "qty": 57.5788,
           "notional": 4000.0,
-          "mark_price": 68.89,
-          "unrealized_pnl": -35.4,
-          "unrealized_pct": -0.88,
-          "hold_days": 1,
+          "mark_price": 68.45,
+          "unrealized_pnl": -60.73,
+          "unrealized_pct": -1.52,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1349,10 +1358,10 @@
           "entry_price": 51.86,
           "qty": 77.1307,
           "notional": 4000.0,
-          "mark_price": 51.7,
-          "unrealized_pnl": -14.34,
-          "unrealized_pct": -0.36,
-          "hold_days": 1,
+          "mark_price": 51.56,
+          "unrealized_pnl": -25.14,
+          "unrealized_pct": -0.63,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1366,10 +1375,10 @@
           "entry_price": 63.34,
           "qty": 63.1512,
           "notional": 4000.0,
-          "mark_price": 63.09,
-          "unrealized_pnl": -17.79,
-          "unrealized_pct": -0.44,
-          "hold_days": 1,
+          "mark_price": 63.64,
+          "unrealized_pnl": 16.95,
+          "unrealized_pct": 0.42,
+          "hold_days": 2,
           "max_hold": 5
         },
         {
@@ -1383,25 +1392,25 @@
           "entry_price": 63.34,
           "qty": 63.1512,
           "notional": 4000.0,
-          "mark_price": 63.09,
-          "unrealized_pnl": -17.79,
-          "unrealized_pct": -0.44,
-          "hold_days": 1,
+          "mark_price": 63.64,
+          "unrealized_pnl": 16.95,
+          "unrealized_pct": 0.42,
+          "hold_days": 2,
           "max_hold": 5
         }
       ],
       "position_status": "5 / 5 檔持有",
-      "total_leverage": 2.0092,
+      "total_leverage": 2.003,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "avail_slots": 0,
         "exits": [],
         "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-01",
+      "last_processed_date": "2026-12-02",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -1418,9 +1427,14 @@
           "ts": 1796158800000,
           "date": "2026-12-01",
           "equity": 9919.14
+        },
+        {
+          "ts": 1796245200000,
+          "date": "2026-12-02",
+          "equity": 9979.62
         }
       ],
-      "last_processed_ts": 1796158800000,
+      "last_processed_ts": 1796245200000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }

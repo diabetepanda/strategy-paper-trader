@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-02T21:12:13.847176Z",
+  "updated_at": "2026-12-02T22:13:06.755082Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -463,9 +463,13 @@
         {
           "ts": 1796241600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796245200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796241600000,
+      "last_processed_ts": 1796245200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1264,8 +1268,8 @@
           "notional": 2000.0,
           "units": 31.575623542499876,
           "entry_fee": 1.0,
-          "hold_days": 1,
-          "last_close": 63.09000015258789
+          "hold_days": 2,
+          "last_close": 63.63999938964844
         },
         "A2_IBS_XLE_30": {
           "cell_id": "A2_IBS_XLE_30",
@@ -1278,8 +1282,8 @@
           "notional": 2000.0,
           "units": 31.575623542499876,
           "entry_fee": 1.0,
-          "hold_days": 1,
-          "last_close": 63.09000015258789
+          "hold_days": 2,
+          "last_close": 63.63999938964844
         },
         "A1_IBS_XLB_20": {
           "cell_id": "A1_IBS_XLB_20",
@@ -1292,8 +1296,8 @@
           "notional": 2000.0,
           "units": 38.5653678453831,
           "entry_fee": 1.0,
-          "hold_days": 1,
-          "last_close": 51.70000076293945
+          "hold_days": 2,
+          "last_close": 51.560001373291016
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -1306,8 +1310,8 @@
           "notional": 2000.0,
           "units": 28.789404992898852,
           "entry_fee": 1.0,
-          "hold_days": 1,
-          "last_close": 68.88999938964844
+          "hold_days": 2,
+          "last_close": 68.44999694824219
         },
         "BASE_DIA_IBS": {
           "cell_id": "BASE_DIA_IBS",
@@ -1320,8 +1324,8 @@
           "notional": 2000.0,
           "units": 3.93437465949583,
           "entry_fee": 1.0,
-          "hold_days": 1,
-          "last_close": 509.1600036621094
+          "hold_days": 2,
+          "last_close": 512.6099853515625
         }
       },
       "pending_exits": {},
@@ -1337,15 +1341,20 @@
           "ts": 1796158800000,
           "date": "2026-12-01",
           "equity": 9959.57
+        },
+        {
+          "ts": 1796245200000,
+          "date": "2026-12-02",
+          "equity": 9989.81
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.4,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-01",
-      "last_processed_ts": 1796158800000,
+      "last_processed_date": "2026-12-02",
+      "last_processed_ts": 1796245200000,
       "today_signals": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "avail_slots": 0,
         "exits": [],
         "entries": []
@@ -1379,8 +1388,8 @@
           "notional": 4000.0,
           "units": 63.15124708499975,
           "entry_fee": 2.0,
-          "hold_days": 1,
-          "last_close": 63.09000015258789
+          "hold_days": 2,
+          "last_close": 63.63999938964844
         },
         "A2_IBS_XLE_30": {
           "cell_id": "A2_IBS_XLE_30",
@@ -1393,8 +1402,8 @@
           "notional": 4000.0,
           "units": 63.15124708499975,
           "entry_fee": 2.0,
-          "hold_days": 1,
-          "last_close": 63.09000015258789
+          "hold_days": 2,
+          "last_close": 63.63999938964844
         },
         "A1_IBS_XLB_20": {
           "cell_id": "A1_IBS_XLB_20",
@@ -1407,8 +1416,8 @@
           "notional": 4000.0,
           "units": 77.1307356907662,
           "entry_fee": 2.0,
-          "hold_days": 1,
-          "last_close": 51.70000076293945
+          "hold_days": 2,
+          "last_close": 51.560001373291016
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -1421,8 +1430,8 @@
           "notional": 4000.0,
           "units": 57.578809985797704,
           "entry_fee": 2.0,
-          "hold_days": 1,
-          "last_close": 68.88999938964844
+          "hold_days": 2,
+          "last_close": 68.44999694824219
         },
         "BASE_DIA_IBS": {
           "cell_id": "BASE_DIA_IBS",
@@ -1435,8 +1444,8 @@
           "notional": 4000.0,
           "units": 7.86874931899166,
           "entry_fee": 2.0,
-          "hold_days": 1,
-          "last_close": 509.1600036621094
+          "hold_days": 2,
+          "last_close": 512.6099853515625
         }
       },
       "pending_exits": {},
@@ -1452,15 +1461,20 @@
           "ts": 1796158800000,
           "date": "2026-12-01",
           "equity": 9919.14
+        },
+        {
+          "ts": 1796245200000,
+          "date": "2026-12-02",
+          "equity": 9979.62
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.81,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-01",
-      "last_processed_ts": 1796158800000,
+      "last_processed_date": "2026-12-02",
+      "last_processed_ts": 1796245200000,
       "today_signals": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "avail_slots": 0,
         "exits": [],
         "entries": []
