@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T23:14:19.464754Z",
+  "updated_at": "2026-12-02T00:12:14.773282Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59919.1,
+      "mark_price": 59792.1,
       "trades": [],
       "equity_curve": [
         {
@@ -67,9 +67,13 @@
         {
           "ts": 1796140800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796155200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796140800000,
+      "last_processed_ts": 1796155200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -92,7 +96,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1666.17,
+      "mark_price": 1664.41,
       "trades": [],
       "equity_curve": [
         {
@@ -138,9 +142,13 @@
         {
           "ts": 1796140800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796155200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796140800000,
+      "last_processed_ts": 1796155200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -163,7 +171,7 @@
       "avg_holding_hours": 0.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 72.63,
+      "mark_price": 72.56,
       "trades": [],
       "equity_curve": [
         {
@@ -337,9 +345,13 @@
         {
           "ts": 1796162400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796166000000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796162400000,
+      "last_processed_ts": 1796166000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -376,10 +388,10 @@
         "UNI",
         "BNB",
         "FIL",
-        "LINK",
         "BCH",
-        "AAVE",
+        "LINK",
         "ADA",
+        "AAVE",
         "LTC",
         "AVAX",
         "TRX",
@@ -417,10 +429,14 @@
         {
           "ts": 1796083200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796126400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796083200000,
-      "candles_count": 99,
+      "last_processed_ts": 1796126400000,
+      "candles_count": 100,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -456,10 +472,10 @@
         "UNI",
         "BNB",
         "FIL",
-        "LINK",
         "BCH",
-        "AAVE",
+        "LINK",
         "ADA",
+        "AAVE",
         "LTC",
         "AVAX",
         "TRX",
@@ -577,7 +593,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -2.26996262443e-05,
+          "rate": -9.76266874364e-05,
           "ok": true
         },
         "MANA": {
@@ -585,7 +601,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 4.97073040246e-05,
           "ok": true
         },
         "ALGO": {
@@ -593,7 +609,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0003193761735924,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -609,7 +625,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -1.3554309289e-06,
           "ok": true
         },
         "CFX": {
@@ -670,9 +686,13 @@
         {
           "ts": 1796112000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796126400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796112000000,
+      "last_processed_ts": 1796126400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -709,10 +729,10 @@
         "UNI",
         "BNB",
         "FIL",
-        "LINK",
         "BCH",
-        "AAVE",
+        "LINK",
         "ADA",
+        "AAVE",
         "LTC",
         "AVAX",
         "TRX",
@@ -830,7 +850,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -2.26996262443e-05,
+          "rate": -9.76266874364e-05,
           "ok": true
         },
         "MANA": {
@@ -838,7 +858,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 4.97073040246e-05,
           "ok": true
         },
         "ALGO": {
@@ -846,7 +866,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0003193761735924,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -862,7 +882,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -1.3554309289e-06,
           "ok": true
         },
         "CFX": {
@@ -923,9 +943,13 @@
         {
           "ts": 1796112000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796126400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796112000000,
+      "last_processed_ts": 1796126400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
