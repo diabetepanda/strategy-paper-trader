@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-03T22:14:46.886274Z",
+  "updated_at": "2026-12-03T23:14:03.171262Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -277,24 +277,26 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9997.083009831009,
+      "equity": 10000.41710617646,
       "initial_equity": 10000.0,
-      "position": {
-        "direction": "short",
-        "entry_price": 70.502949,
-        "entry_ts": 1796256000000,
-        "qty": 59.05438938109254,
-        "notional": 4163.924995260835,
-        "initial_stop": 72.20335422900871,
-        "stop_price": 70.40424487140001,
-        "r": 1.693354229008708,
-        "breakeven_active": true,
-        "funding_total": -0.8352358676111142,
-        "entry_fee": 2.0817543013806543,
-        "entry_reason": "收盤跌破下軌",
-        "stop_mode": "intrabar"
-      },
-      "trades": [],
+      "position": null,
+      "trades": [
+        {
+          "entry_ts": 1796256000000,
+          "exit_ts": 1796335200000,
+          "direction": "short",
+          "entry_price": 70.502949,
+          "exit_price": 70.41128529588715,
+          "qty": 59.05438938109254,
+          "gross_pnl": 5.413144,
+          "fee": 4.160802,
+          "funding": -0.835236,
+          "net_pnl": 0.417106,
+          "r_multiple": 0.0042,
+          "exit_reason": "保本止損",
+          "holding_hours": 22.0
+        }
+      ],
       "equity_curve": [
         {
           "ts": 1796011200000,
@@ -655,13 +657,17 @@
         {
           "ts": 1796331600000,
           "equity": 10063.99
+        },
+        {
+          "ts": 1796335200000,
+          "equity": 10000.42
         }
       ],
-      "last_processed_ts": 1796331600000,
+      "last_processed_ts": 1796335200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
-      "max_drawdown_pct": 3.42
+      "max_drawdown_pct": 4.03
     },
     "g1l-12h": {
       "id": "g1l-12h",

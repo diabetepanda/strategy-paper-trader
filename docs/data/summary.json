@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:14:46.886281Z",
+  "updated_at": "2026-12-03T23:14:03.171268Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -10,8 +10,8 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 10077.84,
-      "total_return_pct": 0.78,
+      "equity": 10091.02,
+      "total_return_pct": 0.91,
       "win_rate": 0.0,
       "profit_factor": 0.0,
       "max_drawdown_pct": 0.72,
@@ -25,18 +25,18 @@
         "entry_ts": 1796284800000,
         "qty": 0.033944,
         "notional": 1905.33,
-        "mark_price": 53809.7,
-        "unrealized_pnl": 78.79,
-        "unrealized_pct": 4.14,
+        "mark_price": 53421.4,
+        "unrealized_pnl": 91.97,
+        "unrealized_pct": 4.83,
         "stop_price": 56052.20325909601,
         "initial_stop": 59082.38921882842,
         "take_profit": "訊號出場",
-        "r_current": 0.79,
+        "r_current": 0.92,
         "breakeven_active": true,
         "funding_total": 0.0081
       },
       "position_status": "空",
-      "mark_price": 53809.7,
+      "mark_price": 53421.4,
       "trades": [],
       "equity_curve": [
         {
@@ -155,7 +155,7 @@
       "avg_holding_hours": 4.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1641.46,
+      "mark_price": 1625.95,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -279,34 +279,35 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10039.19,
-      "total_return_pct": 0.39,
-      "win_rate": 0.0,
-      "profit_factor": 0.0,
-      "max_drawdown_pct": 3.42,
-      "trades_count": 0,
-      "avg_net_pnl": 0.0,
-      "avg_gross_pnl": 0.0,
-      "avg_holding_hours": 0.0,
-      "position": {
-        "direction": "short",
-        "entry_price": 70.502949,
-        "entry_ts": 1796256000000,
-        "qty": 59.054389,
-        "notional": 4163.51,
-        "mark_price": 69.79,
-        "unrealized_pnl": 42.1,
-        "unrealized_pct": 1.01,
-        "stop_price": 70.40424487140001,
-        "initial_stop": 72.20335422900871,
-        "take_profit": "訊號出場",
-        "r_current": 0.42,
-        "breakeven_active": true,
-        "funding_total": -0.8352
-      },
-      "position_status": "空",
-      "mark_price": 69.79,
-      "trades": [],
+      "equity": 10000.42,
+      "total_return_pct": 0.0,
+      "win_rate": 100.0,
+      "profit_factor": 0.42,
+      "max_drawdown_pct": 4.03,
+      "trades_count": 1,
+      "avg_net_pnl": 0.42,
+      "avg_gross_pnl": 5.41,
+      "avg_holding_hours": 22.0,
+      "position": null,
+      "position_status": "空手",
+      "mark_price": 69.33,
+      "trades": [
+        {
+          "entry_ts": 1796256000000,
+          "exit_ts": 1796335200000,
+          "direction": "short",
+          "entry_price": 70.502949,
+          "exit_price": 70.41128529588715,
+          "qty": 59.05438938109254,
+          "gross_pnl": 5.413144,
+          "fee": 4.160802,
+          "funding": -0.835236,
+          "net_pnl": 0.417106,
+          "r_multiple": 0.0042,
+          "exit_reason": "保本止損",
+          "holding_hours": 22.0
+        }
+      ],
       "equity_curve": [
         {
           "ts": 1796011200000,
@@ -667,9 +668,13 @@
         {
           "ts": 1796331600000,
           "equity": 10063.99
+        },
+        {
+          "ts": 1796335200000,
+          "equity": 10000.42
         }
       ],
-      "last_processed_ts": 1796331600000,
+      "last_processed_ts": 1796335200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
