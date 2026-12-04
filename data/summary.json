@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T23:14:03.171268Z",
+  "updated_at": "2026-12-04T00:14:02.793599Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -10,8 +10,8 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 10091.02,
-      "total_return_pct": 0.91,
+      "equity": 10108.84,
+      "total_return_pct": 1.09,
       "win_rate": 0.0,
       "profit_factor": 0.0,
       "max_drawdown_pct": 0.72,
@@ -25,18 +25,18 @@
         "entry_ts": 1796284800000,
         "qty": 0.033944,
         "notional": 1905.33,
-        "mark_price": 53421.4,
-        "unrealized_pnl": 91.97,
-        "unrealized_pct": 4.83,
+        "mark_price": 52899.8,
+        "unrealized_pnl": 109.67,
+        "unrealized_pct": 5.76,
         "stop_price": 56052.20325909601,
         "initial_stop": 59082.38921882842,
         "take_profit": "訊號出場",
-        "r_current": 0.92,
+        "r_current": 1.1,
         "breakeven_active": true,
-        "funding_total": 0.0081
+        "funding_total": 0.122
       },
       "position_status": "空",
-      "mark_price": 53421.4,
+      "mark_price": 52899.8,
       "trades": [],
       "equity_curve": [
         {
@@ -130,9 +130,13 @@
         {
           "ts": 1796313600000,
           "equity": 10161.79
+        },
+        {
+          "ts": 1796328000000,
+          "equity": 10111.3
         }
       ],
-      "last_processed_ts": 1796313600000,
+      "last_processed_ts": 1796328000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10161.79
@@ -155,7 +159,7 @@
       "avg_holding_hours": 4.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1625.95,
+      "mark_price": 1613.87,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -265,9 +269,13 @@
         {
           "ts": 1796313600000,
           "equity": 9898.07
+        },
+        {
+          "ts": 1796328000000,
+          "equity": 9898.07
         }
       ],
-      "last_processed_ts": 1796313600000,
+      "last_processed_ts": 1796328000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -290,7 +298,7 @@
       "avg_holding_hours": 22.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 69.33,
+      "mark_price": 68.89,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -672,9 +680,13 @@
         {
           "ts": 1796335200000,
           "equity": 10000.42
+        },
+        {
+          "ts": 1796338800000,
+          "equity": 10000.42
         }
       ],
-      "last_processed_ts": 1796335200000,
+      "last_processed_ts": 1796338800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -727,9 +739,9 @@
         "APT",
         "ETC",
         "HBAR",
-        "SAND",
-        "ATOM",
         "ALGO",
+        "ATOM",
+        "SAND",
         "BAT",
         "PEOPLE"
       ],
@@ -768,10 +780,14 @@
         {
           "ts": 1796256000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796299200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796256000000,
-      "candles_count": 99,
+      "last_processed_ts": 1796299200000,
+      "candles_count": 100,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -823,13 +839,13 @@
         "APT",
         "ETC",
         "HBAR",
-        "SAND",
-        "ATOM",
         "ALGO",
+        "ATOM",
+        "SAND",
         "BAT",
         "PEOPLE"
       ],
-      "altseason_on": false,
+      "altseason_on": true,
       "funding_status": {
         "BTC": {
           "rate": 4.3907381158e-06,
@@ -936,7 +952,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 4.08333548578e-05,
           "ok": true
         },
         "ALGO": {
@@ -944,7 +960,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 4.72276080616e-05,
+          "rate": 4.31081160742e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -960,7 +976,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 3.77107787766e-05,
           "ok": true
         },
         "CFX": {
@@ -976,7 +992,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 5e-05,
+          "rate": 2.6216358134e-05,
           "ok": true
         },
         "GALA": {
@@ -1069,9 +1085,13 @@
         {
           "ts": 1796284800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796299200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796284800000,
+      "last_processed_ts": 1796299200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1124,13 +1144,13 @@
         "APT",
         "ETC",
         "HBAR",
-        "SAND",
-        "ATOM",
         "ALGO",
+        "ATOM",
+        "SAND",
         "BAT",
         "PEOPLE"
       ],
-      "altseason_on": false,
+      "altseason_on": true,
       "funding_status": {
         "BTC": {
           "rate": 4.3907381158e-06,
@@ -1237,7 +1257,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 4.08333548578e-05,
           "ok": true
         },
         "ALGO": {
@@ -1245,7 +1265,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 4.72276080616e-05,
+          "rate": 4.31081160742e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -1261,7 +1281,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 3.77107787766e-05,
           "ok": true
         },
         "CFX": {
@@ -1277,7 +1297,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 5e-05,
+          "rate": 2.6216358134e-05,
           "ok": true
         },
         "GALA": {
@@ -1370,9 +1390,13 @@
         {
           "ts": 1796284800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796299200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796284800000,
+      "last_processed_ts": 1796299200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
