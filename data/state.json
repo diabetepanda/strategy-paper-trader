@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-04T21:14:35.043364Z",
+  "updated_at": "2026-12-04T22:14:13.930222Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -811,9 +811,13 @@
         {
           "ts": 1796414400000,
           "equity": 10004.85
+        },
+        {
+          "ts": 1796418000000,
+          "equity": 10055.5
         }
       ],
-      "last_processed_ts": 1796414400000,
+      "last_processed_ts": 1796418000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -1710,7 +1714,7 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 10000.0,
+      "equity": 9983.095231879022,
       "initial_equity": 10000.0,
       "positions": {
         "A2_IBS_XLE_25": {
@@ -1724,8 +1728,8 @@
           "notional": 2000.0,
           "units": 31.575623542499876,
           "entry_fee": 1.0,
-          "hold_days": 3,
-          "last_close": 62.83000183105469
+          "hold_days": 4,
+          "last_close": 62.90999984741211
         },
         "A2_IBS_XLE_30": {
           "cell_id": "A2_IBS_XLE_30",
@@ -1738,59 +1742,110 @@
           "notional": 2000.0,
           "units": 31.575623542499876,
           "entry_fee": 1.0,
-          "hold_days": 3,
-          "last_close": 62.83000183105469
-        },
-        "A1_IBS_XLB_20": {
-          "cell_id": "A1_IBS_XLB_20",
-          "market": "XLB",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 51.86000061035156,
-          "notional": 2000.0,
-          "units": 38.5653678453831,
-          "entry_fee": 1.0,
-          "hold_days": 3,
-          "last_close": 52.20000076293945
-        },
-        "A1_IBS_KRE_20": {
-          "cell_id": "A1_IBS_KRE_20",
-          "market": "KRE",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 69.47000122070312,
-          "notional": 2000.0,
-          "units": 28.789404992898852,
-          "entry_fee": 1.0,
-          "hold_days": 3,
-          "last_close": 67.0199966430664
-        },
-        "BASE_DIA_IBS": {
-          "cell_id": "BASE_DIA_IBS",
-          "market": "DIA",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 508.3399963378906,
-          "notional": 2000.0,
-          "units": 3.93437465949583,
-          "entry_fee": 1.0,
-          "hold_days": 3,
-          "last_close": 511.7300109863281
+          "hold_days": 4,
+          "last_close": 62.90999984741211
         }
       },
       "pending_exits": {
-        "A1_IBS_XLB_20": "signal",
-        "A1_IBS_KRE_20": "signal",
-        "BASE_DIA_IBS": "signal"
+        "A2_IBS_XLE_25": "signal",
+        "A2_IBS_XLE_30": "signal"
       },
-      "pending_entries": [],
-      "trades": [],
+      "pending_entries": [
+        [
+          0.13705017582451628,
+          "A1_IBS_XLI_20"
+        ],
+        [
+          0.14586302683222263,
+          "BASE_DIA_IBS"
+        ],
+        [
+          0.18371123538383324,
+          "BASE_IWM_IBS"
+        ],
+        [
+          0.18391221229004553,
+          "A1_IBS_XBI_20"
+        ],
+        [
+          0.19844416148139746,
+          "BASE_QQQ_IBS"
+        ]
+      ],
+      "trades": [
+        {
+          "cell_id": "A1_IBS_XLB_20",
+          "coin": "XLB",
+          "market": "XLB",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 51.860001,
+          "exit_price": 52.450001,
+          "qty": 38.565368,
+          "notional": 2000.0,
+          "gross_pnl": 22.753573,
+          "fee": 2.011377,
+          "funding": 0.0,
+          "net_pnl": 20.742196,
+          "ret_pct": 1.0371,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_KRE_20",
+          "coin": "KRE",
+          "market": "KRE",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 69.470001,
+          "exit_price": 67.669998,
+          "qty": 28.789405,
+          "notional": 2000.0,
+          "gross_pnl": -51.821017,
+          "fee": 1.974089,
+          "funding": 0.0,
+          "net_pnl": -53.795106,
+          "ret_pct": -2.6898,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "BASE_DIA_IBS",
+          "coin": "DIA",
+          "market": "DIA",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 508.339996,
+          "exit_price": 512.955017,
+          "qty": 3.934375,
+          "notional": 2000.0,
+          "gross_pnl": 18.157221,
+          "fee": 2.009079,
+          "funding": 0.0,
+          "net_pnl": 16.148142,
+          "ret_pct": 0.8074,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        }
+      ],
       "equity_curve": [
         {
           "ts": 1796072400000,
@@ -1811,37 +1866,77 @@
           "ts": 1796331600000,
           "date": "2026-12-03",
           "equity": 9918.71
+        },
+        {
+          "ts": 1796418000000,
+          "date": "2026-12-04",
+          "equity": 9953.94
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.81,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-03",
-      "last_processed_ts": 1796331600000,
+      "last_processed_date": "2026-12-04",
+      "last_processed_ts": 1796418000000,
       "today_signals": {
-        "date": "2026-12-03",
-        "avail_slots": 3,
+        "date": "2026-12-04",
+        "avail_slots": 5,
         "exits": [
           {
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
             "reason": "訊號出場"
           },
           {
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
+            "cell_id": "A2_IBS_XLE_30",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
             "reason": "訊號出場"
           }
         ],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "score": 0.1371,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
+            "strategy": "IBS",
+            "score": 0.1459,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
+            "strategy": "IBS",
+            "score": 0.1837,
+            "will_fill": true
+          },
+          {
+            "rank": 4,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1839,
+            "will_fill": true
+          },
+          {
+            "rank": 5,
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
+            "strategy": "IBS",
+            "score": 0.1984,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
@@ -1858,7 +1953,7 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 10000.0,
+      "equity": 9966.190463758046,
       "initial_equity": 10000.0,
       "positions": {
         "A2_IBS_XLE_25": {
@@ -1872,8 +1967,8 @@
           "notional": 4000.0,
           "units": 63.15124708499975,
           "entry_fee": 2.0,
-          "hold_days": 3,
-          "last_close": 62.83000183105469
+          "hold_days": 4,
+          "last_close": 62.90999984741211
         },
         "A2_IBS_XLE_30": {
           "cell_id": "A2_IBS_XLE_30",
@@ -1886,59 +1981,110 @@
           "notional": 4000.0,
           "units": 63.15124708499975,
           "entry_fee": 2.0,
-          "hold_days": 3,
-          "last_close": 62.83000183105469
-        },
-        "A1_IBS_XLB_20": {
-          "cell_id": "A1_IBS_XLB_20",
-          "market": "XLB",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 51.86000061035156,
-          "notional": 4000.0,
-          "units": 77.1307356907662,
-          "entry_fee": 2.0,
-          "hold_days": 3,
-          "last_close": 52.20000076293945
-        },
-        "A1_IBS_KRE_20": {
-          "cell_id": "A1_IBS_KRE_20",
-          "market": "KRE",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 69.47000122070312,
-          "notional": 4000.0,
-          "units": 57.578809985797704,
-          "entry_fee": 2.0,
-          "hold_days": 3,
-          "last_close": 67.0199966430664
-        },
-        "BASE_DIA_IBS": {
-          "cell_id": "BASE_DIA_IBS",
-          "market": "DIA",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-01",
-          "entry_ts": 1796158800000,
-          "entry_open": 508.3399963378906,
-          "notional": 4000.0,
-          "units": 7.86874931899166,
-          "entry_fee": 2.0,
-          "hold_days": 3,
-          "last_close": 511.7300109863281
+          "hold_days": 4,
+          "last_close": 62.90999984741211
         }
       },
       "pending_exits": {
-        "A1_IBS_XLB_20": "signal",
-        "A1_IBS_KRE_20": "signal",
-        "BASE_DIA_IBS": "signal"
+        "A2_IBS_XLE_25": "signal",
+        "A2_IBS_XLE_30": "signal"
       },
-      "pending_entries": [],
-      "trades": [],
+      "pending_entries": [
+        [
+          0.13705017582451628,
+          "A1_IBS_XLI_20"
+        ],
+        [
+          0.14586302683222263,
+          "BASE_DIA_IBS"
+        ],
+        [
+          0.18371123538383324,
+          "BASE_IWM_IBS"
+        ],
+        [
+          0.18391221229004553,
+          "A1_IBS_XBI_20"
+        ],
+        [
+          0.19844416148139746,
+          "BASE_QQQ_IBS"
+        ]
+      ],
+      "trades": [
+        {
+          "cell_id": "A1_IBS_XLB_20",
+          "coin": "XLB",
+          "market": "XLB",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 51.860001,
+          "exit_price": 52.450001,
+          "qty": 77.130736,
+          "notional": 4000.0,
+          "gross_pnl": 45.507146,
+          "fee": 4.022754,
+          "funding": 0.0,
+          "net_pnl": 41.484392,
+          "ret_pct": 1.0371,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_KRE_20",
+          "coin": "KRE",
+          "market": "KRE",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 69.470001,
+          "exit_price": 67.669998,
+          "qty": 57.57881,
+          "notional": 4000.0,
+          "gross_pnl": -103.642034,
+          "fee": 3.948179,
+          "funding": 0.0,
+          "net_pnl": -107.590213,
+          "ret_pct": -2.6898,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "BASE_DIA_IBS",
+          "coin": "DIA",
+          "market": "DIA",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-01",
+          "exit_date": "2026-12-04",
+          "entry_ts": 1796158800000,
+          "exit_ts": 1796418000000,
+          "entry_price": 508.339996,
+          "exit_price": 512.955017,
+          "qty": 7.868749,
+          "notional": 4000.0,
+          "gross_pnl": 36.314441,
+          "fee": 4.018157,
+          "funding": 0.0,
+          "net_pnl": 32.296284,
+          "ret_pct": 0.8074,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        }
+      ],
       "equity_curve": [
         {
           "ts": 1796072400000,
@@ -1959,37 +2105,77 @@
           "ts": 1796331600000,
           "date": "2026-12-03",
           "equity": 9837.42
+        },
+        {
+          "ts": 1796418000000,
+          "date": "2026-12-04",
+          "equity": 9907.88
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 1.63,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-03",
-      "last_processed_ts": 1796331600000,
+      "last_processed_date": "2026-12-04",
+      "last_processed_ts": 1796418000000,
       "today_signals": {
-        "date": "2026-12-03",
-        "avail_slots": 3,
+        "date": "2026-12-04",
+        "avail_slots": 5,
         "exits": [
           {
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
             "reason": "訊號出場"
           },
           {
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
+            "cell_id": "A2_IBS_XLE_30",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
             "reason": "訊號出場"
           }
         ],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "score": 0.1371,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
+            "strategy": "IBS",
+            "score": 0.1459,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
+            "strategy": "IBS",
+            "score": 0.1837,
+            "will_fill": true
+          },
+          {
+            "rank": 4,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1839,
+            "will_fill": true
+          },
+          {
+            "rank": 5,
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
+            "strategy": "IBS",
+            "score": 0.1984,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
