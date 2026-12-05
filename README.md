@@ -1,12 +1,20 @@
 # 策略紙上交易場
 
+## English summary
+
+**Strategy Paper Trader** ([live site](https://diabetepanda.github.io/strategy-paper-trader/)) is an automated paper-trading system. It runs fully rule-based strategies on public market data only — OKX public quotes for crypto perpetuals and Yahoo Finance data for US stock ETFs. No real orders are ever placed, and it needs no exchange account, API key, or password.
+
+Eight virtual accounts run side by side, each starting with a virtual balance of 10,000: three single-coin crypto strategies, three multi-coin crypto portfolios (G1L, V2X, V2XTP), and two US ETF dip-buying portfolios (1x and 2x leverage). Results refresh automatically every hour (US ETF portfolios update after the US market close). Accounts that failed to show stable profit after fees in backtesting were removed on 2026-12-01.
+
+This is a simulation only — not real trading, and not investment advice.
+
 只用 OKX「公開」行情做紙上模擬交易，不下任何真單、不需要任何交易所帳號、API 金鑰、密碼或 Secrets。
 
 > 本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。
 
 ## 這是什麼
 
-每一個「策略 × 幣種」都是一個完全獨立的虛擬帳戶，各自從 10,000 USDT 起跑，讓你逐一比較績效。
+目前共有 8 個虛擬帳戶，各自從 10,000 起跑，讓你逐一比較績效：3 個單幣加密策略、3 個加密多幣組合、2 個美股 ETF 組合。
 
 | 策略 | 時框 | 幣種 |
 |---|---|---|
@@ -15,6 +23,8 @@
 | G1L 12H Keltner 多頭組合 | 12H | 40 個幣的幣池，每輪取成交額前 30 名，一個帳戶同時持有多個幣 |
 | V2X：V2x-T 分散切K＋時間停損 | 12H | 40 個幣的幣池，每輪取成交額前 30 名，三種切法（00/04/08 UTC），同一幣最多三個子倉 |
 | V2XTP：V2x-T＋5R 半倉停利 | 12H | 和 V2X 完全相同，只多一條 5R 半倉停利 |
+| 美股 ETF 跌深反彈（1 倍槓桿） | 日線 | 美股 ETF（38 檔池），最多同時持 5 檔 |
+| 美股 ETF 跌深反彈（2 倍槓桿） | 日線 | 美股 ETF（38 檔池），最多同時持 5 檔 |
 
 其他帳戶因為回測扣掉手續費後沒有穩定獲利，已於 2026-12-01 下架（下架的帳戶：4H Keltner SOL、BNB；1H Dual Thrust BTC；4H 布林通道 ETH、SOL；1H R-Breaker BTC、ETH、SOL；PSAR＋EMA200 ETH、SOL）。它們的歷史資料封存在 `data/archive/removed-accounts-2026-12-01.json`，策略程式檔留著不刪，只是不再被呼叫。
 
