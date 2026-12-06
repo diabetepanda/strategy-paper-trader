@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-06T00:10:00.291410Z",
+  "updated_at": "2026-12-06T01:14:02.442433Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -15,7 +15,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9999.345238396172,
+      "equity": 9999.367044811663,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -27,7 +27,7 @@
         "stop_price": 56052.20325909601,
         "r": 2945.989218828424,
         "breakeven_active": true,
-        "funding_total": 0.29790288661395686,
+        "funding_total": 0.3197093021036965,
         "entry_fee": 0.9526644904410475,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -173,9 +173,13 @@
         {
           "ts": 1796486400000,
           "equity": 10438.93
+        },
+        {
+          "ts": 1796500800000,
+          "equity": 10443.15
         }
       ],
-      "last_processed_ts": 1796486400000,
+      "last_processed_ts": 1796500800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -193,7 +197,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9897.59384596376,
+      "equity": 9897.57676948327,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -205,7 +209,7 @@
         "stop_price": 1411.7094529362,
         "r": 158.6757833435422,
         "breakeven_active": true,
-        "funding_total": -0.03401838190172206,
+        "funding_total": -0.051094862391011055,
         "entry_fee": 0.44092384109575855,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -367,9 +371,13 @@
         {
           "ts": 1796486400000,
           "equity": 9960.9
+        },
+        {
+          "ts": 1796500800000,
+          "equity": 9950.51
         }
       ],
-      "last_processed_ts": 1796486400000,
+      "last_processed_ts": 1796500800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -387,7 +395,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9999.184474049245,
+      "equity": 9999.057168533984,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -399,7 +407,7 @@
         "stop_price": 62.346348741599996,
         "r": 3.2178967176158215,
         "breakeven_active": true,
-        "funding_total": -0.2624897387278721,
+        "funding_total": -0.3897952539901423,
         "entry_fee": 0.9701423884851185,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -977,9 +985,17 @@
         {
           "ts": 1796508000000,
           "equity": 10194.16
+        },
+        {
+          "ts": 1796511600000,
+          "equity": 10180.98
+        },
+        {
+          "ts": 1796515200000,
+          "equity": 10158.91
         }
       ],
-      "last_processed_ts": 1796508000000,
+      "last_processed_ts": 1796515200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
