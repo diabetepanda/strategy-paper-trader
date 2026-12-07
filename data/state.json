@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-06T23:28:43.766185Z",
+  "updated_at": "2026-12-07T00:14:10.237218Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -15,7 +15,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9999.300315004057,
+      "equity": 9999.325067110396,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -27,7 +27,7 @@
         "stop_price": 56052.20325909601,
         "r": 2945.989218828424,
         "breakeven_active": true,
-        "funding_total": 0.2529794944967641,
+        "funding_total": 0.27773160083618614,
         "entry_fee": 0.9526644904410475,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -197,9 +197,13 @@
         {
           "ts": 1796572800000,
           "equity": 10320.39
+        },
+        {
+          "ts": 1796587200000,
+          "equity": 10329.45
         }
       ],
-      "last_processed_ts": 1796572800000,
+      "last_processed_ts": 1796587200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -416,9 +420,13 @@
         {
           "ts": 1796572800000,
           "equity": 9898.22
+        },
+        {
+          "ts": 1796587200000,
+          "equity": 9898.22
         }
       ],
-      "last_processed_ts": 1796572800000,
+      "last_processed_ts": 1796587200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1123,9 +1131,13 @@
         {
           "ts": 1796594400000,
           "equity": 10000.28
+        },
+        {
+          "ts": 1796598000000,
+          "equity": 10000.28
         }
       ],
-      "last_processed_ts": 1796594400000,
+      "last_processed_ts": 1796598000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -1204,11 +1216,15 @@
         {
           "ts": 1796515200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796558400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796515200000,
+      "last_processed_ts": 1796558400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1231,8 +1247,8 @@
         "TRX",
         "DOT",
         "XLM",
-        "OP",
         "ALGO",
+        "OP",
         "SHIB",
         "ICP",
         "CRV",
@@ -1458,11 +1474,15 @@
         {
           "ts": 1796544000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796558400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796544000000,
+      "last_processed_ts": 1796558400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1485,8 +1505,8 @@
         "TRX",
         "DOT",
         "XLM",
-        "OP",
         "ALGO",
+        "OP",
         "SHIB",
         "ICP",
         "CRV",
@@ -1640,7 +1660,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0002801058948133,
+          "rate": -7.71616227523e-05,
           "ok": true
         },
         "MANA": {
@@ -1648,7 +1668,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": -0.0001068499525185,
           "ok": true
         },
         "ALGO": {
@@ -1656,7 +1676,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 5e-05,
+          "rate": -0.000123393629592,
           "ok": true
         },
         "PEOPLE": {
@@ -1672,7 +1692,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -8.8127767567e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
@@ -1875,11 +1895,15 @@
         {
           "ts": 1796544000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796558400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796544000000,
+      "last_processed_ts": 1796558400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1902,8 +1926,8 @@
         "TRX",
         "DOT",
         "XLM",
-        "OP",
         "ALGO",
+        "OP",
         "SHIB",
         "ICP",
         "CRV",
@@ -2057,7 +2081,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0002801058948133,
+          "rate": -7.71616227523e-05,
           "ok": true
         },
         "MANA": {
@@ -2065,7 +2089,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": -0.0001068499525185,
           "ok": true
         },
         "ALGO": {
@@ -2073,7 +2097,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 5e-05,
+          "rate": -0.000123393629592,
           "ok": true
         },
         "PEOPLE": {
@@ -2089,7 +2113,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -8.8127767567e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
