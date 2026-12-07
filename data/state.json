@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-07T07:12:33.094651Z",
+  "updated_at": "2026-12-07T08:06:28.104067Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -1518,11 +1518,15 @@
         {
           "ts": 1796572800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796587200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796572800000,
+      "last_processed_ts": 1796587200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1700,7 +1704,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -4.34657522822e-05,
+          "rate": -0.0001705268194047,
           "ok": true
         },
         "MANA": {
@@ -1708,7 +1712,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 3.42463331784e-05,
+          "rate": -0.0003702298788939,
           "ok": true
         },
         "ALGO": {
@@ -1716,7 +1720,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001092586228782,
+          "rate": -0.0002659336181347,
           "ok": true
         },
         "PEOPLE": {
@@ -1732,7 +1736,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 1.83504479006e-05,
+          "rate": 3.47928904897e-05,
           "ok": true
         },
         "CFX": {
@@ -1943,11 +1947,15 @@
         {
           "ts": 1796572800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796587200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796572800000,
+      "last_processed_ts": 1796587200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2125,7 +2133,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -4.34657522822e-05,
+          "rate": -0.0001705268194047,
           "ok": true
         },
         "MANA": {
@@ -2133,7 +2141,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 3.42463331784e-05,
+          "rate": -0.0003702298788939,
           "ok": true
         },
         "ALGO": {
@@ -2141,7 +2149,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001092586228782,
+          "rate": -0.0002659336181347,
           "ok": true
         },
         "PEOPLE": {
@@ -2157,7 +2165,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 1.83504479006e-05,
+          "rate": 3.47928904897e-05,
           "ok": true
         },
         "CFX": {
