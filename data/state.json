@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-08T07:49:00.523329Z",
+  "updated_at": "2026-12-08T08:12:19.487873Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -231,9 +231,13 @@
         {
           "ts": 1796688000000,
           "equity": 10279.44
+        },
+        {
+          "ts": 1796702400000,
+          "equity": 10279.44
         }
       ],
-      "last_processed_ts": 1796688000000,
+      "last_processed_ts": 1796702400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -482,9 +486,13 @@
         {
           "ts": 1796688000000,
           "equity": 9898.22
+        },
+        {
+          "ts": 1796702400000,
+          "equity": 9898.22
         }
       ],
-      "last_processed_ts": 1796688000000,
+      "last_processed_ts": 1796702400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1317,9 +1325,13 @@
         {
           "ts": 1796709600000,
           "equity": 10000.28
+        },
+        {
+          "ts": 1796713200000,
+          "equity": 10000.28
         }
       ],
-      "last_processed_ts": 1796709600000,
+      "last_processed_ts": 1796713200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -1696,11 +1708,15 @@
         {
           "ts": 1796659200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796673600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796659200000,
+      "last_processed_ts": 1796673600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1878,7 +1894,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0002837981625407,
+          "rate": -4.72836017865e-05,
           "ok": true
         },
         "MANA": {
@@ -1886,7 +1902,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 4.77689640263e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -1894,7 +1910,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 2.25540256804e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -1910,7 +1926,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -6.4609260778e-06,
+          "rate": -4.434828079e-07,
           "ok": true
         },
         "CFX": {
@@ -1934,7 +1950,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0001056045836646,
+          "rate": -0.0001072954252102,
           "ok": true
         },
         "CHZ": {
@@ -2145,11 +2161,15 @@
         {
           "ts": 1796659200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796673600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796659200000,
+      "last_processed_ts": 1796673600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2327,7 +2347,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0002837981625407,
+          "rate": -4.72836017865e-05,
           "ok": true
         },
         "MANA": {
@@ -2335,7 +2355,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 4.77689640263e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -2343,7 +2363,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 2.25540256804e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -2359,7 +2379,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -6.4609260778e-06,
+          "rate": -4.434828079e-07,
           "ok": true
         },
         "CFX": {
@@ -2383,7 +2403,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0001056045836646,
+          "rate": -0.0001072954252102,
           "ok": true
         },
         "CHZ": {
