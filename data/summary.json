@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T21:13:17.244544Z",
+  "updated_at": "2026-12-09T22:12:18.741629Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 96.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 50150.2,
+      "mark_price": 50028.8,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -300,7 +300,7 @@
       "avg_holding_hours": 18.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1506.38,
+      "mark_price": 1503.82,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -594,7 +594,7 @@
       "avg_holding_hours": 33.5,
       "position": null,
       "position_status": "空手",
-      "mark_price": 61.96,
+      "mark_price": 61.9,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -1559,9 +1559,13 @@
         {
           "ts": 1796846400000,
           "equity": 10000.28
+        },
+        {
+          "ts": 1796850000000,
+          "equity": 10000.28
         }
       ],
-      "last_processed_ts": 1796846400000,
+      "last_processed_ts": 1796850000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -2618,36 +2622,19 @@
         "slot_pct": 20,
         "leverage": 1
       },
-      "equity": 9852.26,
-      "total_return_pct": -1.48,
-      "win_rate": 40.0,
-      "profit_factor": 0.58,
+      "equity": 9920.3,
+      "total_return_pct": -0.8,
+      "win_rate": 33.3,
+      "profit_factor": 0.49,
       "max_drawdown_pct": 1.48,
-      "trades_count": 5,
-      "trades_per_month": 19.02,
-      "avg_net_pnl": -5.44,
-      "avg_gross_pnl": -3.45,
-      "avg_hold_days": 3.4,
-      "avg_holding_hours": 81.6,
+      "trades_count": 6,
+      "trades_per_month": 20.29,
+      "avg_net_pnl": -6.31,
+      "avg_gross_pnl": -4.32,
+      "avg_hold_days": 3.17,
+      "avg_holding_hours": 76.1,
       "position": null,
       "positions": [
-        {
-          "cell_id": "BASE_DIA_IBS",
-          "coin": "DIA",
-          "market": "DIA",
-          "strategy": "IBS",
-          "direction": "long",
-          "entry_date": "2026-12-07",
-          "entry_ts": 1796677200000,
-          "entry_price": 508.42,
-          "qty": 3.923,
-          "notional": 1994.56,
-          "mark_price": 507.52,
-          "unrealized_pnl": -4.53,
-          "unrealized_pct": -0.23,
-          "hold_days": 2,
-          "max_hold": 5
-        },
         {
           "cell_id": "BASE_IWM_IBS",
           "coin": "IWM",
@@ -2659,10 +2646,10 @@
           "entry_price": 274.9,
           "qty": 7.2556,
           "notional": 1994.56,
-          "mark_price": 270.49,
-          "unrealized_pnl": -32.99,
-          "unrealized_pct": -1.65,
-          "hold_days": 2,
+          "mark_price": 272.44,
+          "unrealized_pnl": -18.85,
+          "unrealized_pct": -0.94,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -2676,10 +2663,10 @@
           "entry_price": 646.8,
           "qty": 3.0837,
           "notional": 1994.56,
-          "mark_price": 649.73,
-          "unrealized_pnl": 8.04,
-          "unrealized_pct": 0.4,
-          "hold_days": 2,
+          "mark_price": 653.69,
+          "unrealized_pnl": 20.25,
+          "unrealized_pct": 1.02,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -2693,10 +2680,10 @@
           "entry_price": 162.735,
           "qty": 12.2565,
           "notional": 1994.56,
-          "mark_price": 157.57,
-          "unrealized_pnl": -64.3,
-          "unrealized_pct": -3.22,
-          "hold_days": 2,
+          "mark_price": 160.52,
+          "unrealized_pnl": -28.15,
+          "unrealized_pct": -1.41,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -2710,24 +2697,53 @@
           "entry_price": 168.95,
           "qty": 11.8056,
           "notional": 1994.56,
-          "mark_price": 166.77,
-          "unrealized_pnl": -26.73,
-          "unrealized_pct": -1.34,
-          "hold_days": 2,
+          "mark_price": 168.58,
+          "unrealized_pnl": -5.37,
+          "unrealized_pct": -0.27,
+          "hold_days": 3,
           "max_hold": 5
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_10",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-09",
+          "entry_ts": 1796850000000,
+          "entry_price": 117.23,
+          "qty": 16.7966,
+          "notional": 1969.06,
+          "mark_price": 116.71,
+          "unrealized_pnl": -9.72,
+          "unrealized_pct": -0.49,
+          "hold_days": 1,
+          "max_hold": 10
         }
       ],
       "position_status": "5 / 5 檔持有",
-      "total_leverage": 1.0005,
+      "total_leverage": 0.999,
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-08",
-        "avail_slots": 1,
+        "date": "2026-12-09",
+        "avail_slots": 3,
         "exits": [
           {
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
             "strategy": "IBS",
             "reason": "訊號出場"
           }
@@ -2735,24 +2751,16 @@
         "entries": [
           {
             "rank": 1,
-            "cell_id": "A1_RSI2_XLY_10",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "score": 0.0364,
-            "will_fill": true
-          },
-          {
-            "rank": 2,
             "cell_id": "A1_RSI2_XLY_15",
             "market": "XLY",
             "strategy": "RSI2",
-            "score": 0.0364,
-            "will_fill": false
+            "score": 0.0237,
+            "will_fill": true
           }
         ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-08",
+      "last_processed_date": "2026-12-09",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -2878,6 +2886,30 @@
           "holding_hours": 96,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "BASE_DIA_IBS",
+          "coin": "DIA",
+          "market": "DIA",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-07",
+          "exit_date": "2026-12-09",
+          "entry_ts": 1796677200000,
+          "exit_ts": 1796850000000,
+          "entry_price": 508.420013,
+          "exit_price": 506.209991,
+          "qty": 3.923049,
+          "notional": 1994.56,
+          "gross_pnl": -8.670025,
+          "fee": 1.990222,
+          "funding": 0.0,
+          "net_pnl": -10.660246,
+          "ret_pct": -0.5345,
+          "hold_days": 2,
+          "holding_hours": 48,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -2915,9 +2947,14 @@
           "ts": 1796763600000,
           "date": "2026-12-08",
           "equity": 9852.26
+        },
+        {
+          "ts": 1796850000000,
+          "date": "2026-12-09",
+          "equity": 9920.3
         }
       ],
-      "last_processed_ts": 1796763600000,
+      "last_processed_ts": 1796850000000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -2939,36 +2976,19 @@
         "slot_pct": 40,
         "leverage": 2
       },
-      "equity": 9705.19,
-      "total_return_pct": -2.95,
-      "win_rate": 40.0,
-      "profit_factor": 0.58,
+      "equity": 9841.13,
+      "total_return_pct": -1.59,
+      "win_rate": 33.3,
+      "profit_factor": 0.49,
       "max_drawdown_pct": 2.95,
-      "trades_count": 5,
-      "trades_per_month": 19.02,
-      "avg_net_pnl": -10.89,
-      "avg_gross_pnl": -6.89,
-      "avg_hold_days": 3.4,
-      "avg_holding_hours": 81.6,
+      "trades_count": 6,
+      "trades_per_month": 20.29,
+      "avg_net_pnl": -12.62,
+      "avg_gross_pnl": -8.62,
+      "avg_hold_days": 3.17,
+      "avg_holding_hours": 76.1,
       "position": null,
       "positions": [
-        {
-          "cell_id": "BASE_DIA_IBS",
-          "coin": "DIA",
-          "market": "DIA",
-          "strategy": "IBS",
-          "direction": "long",
-          "entry_date": "2026-12-07",
-          "entry_ts": 1796677200000,
-          "entry_price": 508.42,
-          "qty": 7.8247,
-          "notional": 3978.23,
-          "mark_price": 507.52,
-          "unrealized_pnl": -9.03,
-          "unrealized_pct": -0.23,
-          "hold_days": 2,
-          "max_hold": 5
-        },
         {
           "cell_id": "BASE_IWM_IBS",
           "coin": "IWM",
@@ -2980,10 +3000,10 @@
           "entry_price": 274.9,
           "qty": 14.4715,
           "notional": 3978.23,
-          "mark_price": 270.49,
-          "unrealized_pnl": -65.81,
-          "unrealized_pct": -1.65,
-          "hold_days": 2,
+          "mark_price": 272.44,
+          "unrealized_pnl": -37.59,
+          "unrealized_pct": -0.94,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -2997,10 +3017,10 @@
           "entry_price": 646.8,
           "qty": 6.1506,
           "notional": 3978.23,
-          "mark_price": 649.73,
-          "unrealized_pnl": 16.03,
-          "unrealized_pct": 0.4,
-          "hold_days": 2,
+          "mark_price": 653.69,
+          "unrealized_pnl": 40.39,
+          "unrealized_pct": 1.02,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -3014,10 +3034,10 @@
           "entry_price": 162.735,
           "qty": 24.446,
           "notional": 3978.23,
-          "mark_price": 157.57,
-          "unrealized_pnl": -128.25,
-          "unrealized_pct": -3.22,
-          "hold_days": 2,
+          "mark_price": 160.52,
+          "unrealized_pnl": -56.14,
+          "unrealized_pct": -1.41,
+          "hold_days": 3,
           "max_hold": 5
         },
         {
@@ -3031,24 +3051,53 @@
           "entry_price": 168.95,
           "qty": 23.5468,
           "notional": 3978.23,
-          "mark_price": 166.77,
-          "unrealized_pnl": -53.32,
-          "unrealized_pct": -1.34,
-          "hold_days": 2,
+          "mark_price": 168.58,
+          "unrealized_pnl": -10.7,
+          "unrealized_pct": -0.27,
+          "hold_days": 3,
           "max_hold": 5
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_10",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-09",
+          "entry_ts": 1796850000000,
+          "entry_price": 117.23,
+          "qty": 33.0678,
+          "notional": 3876.53,
+          "mark_price": 116.71,
+          "unrealized_pnl": -19.13,
+          "unrealized_pct": -0.49,
+          "hold_days": 1,
+          "max_hold": 10
         }
       ],
       "position_status": "5 / 5 檔持有",
-      "total_leverage": 2.0258,
+      "total_leverage": 2.0034,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-08",
-        "avail_slots": 1,
+        "date": "2026-12-09",
+        "avail_slots": 3,
         "exits": [
           {
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
             "strategy": "IBS",
             "reason": "訊號出場"
           }
@@ -3056,24 +3105,16 @@
         "entries": [
           {
             "rank": 1,
-            "cell_id": "A1_RSI2_XLY_10",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "score": 0.0364,
-            "will_fill": true
-          },
-          {
-            "rank": 2,
             "cell_id": "A1_RSI2_XLY_15",
             "market": "XLY",
             "strategy": "RSI2",
-            "score": 0.0364,
-            "will_fill": false
+            "score": 0.0237,
+            "will_fill": true
           }
         ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-08",
+      "last_processed_date": "2026-12-09",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -3199,6 +3240,30 @@
           "holding_hours": 96,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "BASE_DIA_IBS",
+          "coin": "DIA",
+          "market": "DIA",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-07",
+          "exit_date": "2026-12-09",
+          "entry_ts": 1796677200000,
+          "exit_ts": 1796850000000,
+          "entry_price": 508.420013,
+          "exit_price": 506.209991,
+          "qty": 7.824685,
+          "notional": 3978.23,
+          "gross_pnl": -17.292727,
+          "fee": 3.96958,
+          "funding": 0.0,
+          "net_pnl": -21.262307,
+          "ret_pct": -0.5345,
+          "hold_days": 2,
+          "holding_hours": 48,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -3236,9 +3301,14 @@
           "ts": 1796763600000,
           "date": "2026-12-08",
           "equity": 9705.19
+        },
+        {
+          "ts": 1796850000000,
+          "date": "2026-12-09",
+          "equity": 9841.13
         }
       ],
-      "last_processed_ts": 1796763600000,
+      "last_processed_ts": 1796850000000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }
