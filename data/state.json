@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-10T16:14:42.524446Z",
+  "updated_at": "2026-12-10T17:13:11.037919Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -622,9 +622,23 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 10000.28179701283,
+      "equity": 9998.773290269668,
       "initial_equity": 10000.0,
-      "position": null,
+      "position": {
+        "direction": "short",
+        "entry_price": 58.9941,
+        "entry_ts": 1796918400000,
+        "qty": 51.14093589574545,
+        "notional": 3017.315217848982,
+        "initial_stop": 60.9554358210024,
+        "stop_price": 60.9554358210024,
+        "r": 1.9554358210024039,
+        "breakeven_active": false,
+        "funding_total": 0.0,
+        "entry_fee": 1.5085067431635986,
+        "entry_reason": "收盤跌破下軌",
+        "stop_mode": "intrabar"
+      },
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -1665,19 +1679,17 @@
         {
           "ts": 1796914800000,
           "equity": 10000.28
+        },
+        {
+          "ts": 1796918400000,
+          "equity": 9985.17
         }
       ],
-      "last_processed_ts": 1796914800000,
-      "pending": {
-        "action": "short",
-        "stop_distance": 1.9554358210024039,
-        "stop_mode": "intrabar",
-        "reason": "收盤跌破下軌",
-        "exit_reason": null
-      },
+      "last_processed_ts": 1796918400000,
+      "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
-      "max_drawdown_pct": 4.03
+      "max_drawdown_pct": 4.18
     },
     "g1l-12h": {
       "id": "g1l-12h",
