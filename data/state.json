@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-09T23:14:16.473583Z",
+  "updated_at": "2026-12-10T00:14:06.428148Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -271,9 +271,13 @@
         {
           "ts": 1796832000000,
           "equity": 10279.44
+        },
+        {
+          "ts": 1796846400000,
+          "equity": 10279.44
         }
       ],
-      "last_processed_ts": 1796832000000,
+      "last_processed_ts": 1796846400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -562,9 +566,13 @@
         {
           "ts": 1796832000000,
           "equity": 9898.22
+        },
+        {
+          "ts": 1796846400000,
+          "equity": 9898.22
         }
       ],
-      "last_processed_ts": 1796832000000,
+      "last_processed_ts": 1796846400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1557,9 +1565,13 @@
         {
           "ts": 1796853600000,
           "equity": 10000.28
+        },
+        {
+          "ts": 1796857200000,
+          "equity": 10000.28
         }
       ],
-      "last_processed_ts": 1796853600000,
+      "last_processed_ts": 1796857200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -1662,11 +1674,15 @@
         {
           "ts": 1796774400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796817600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796774400000,
+      "last_processed_ts": 1796817600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -1688,8 +1704,8 @@
         "AVAX",
         "TRX",
         "ALGO",
-        "DOT",
         "XLM",
+        "DOT",
         "OP",
         "SHIB",
         "ICP",
@@ -1988,11 +2004,15 @@
         {
           "ts": 1796803200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796817600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796803200000,
+      "last_processed_ts": 1796817600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2014,8 +2034,8 @@
         "AVAX",
         "TRX",
         "ALGO",
-        "DOT",
         "XLM",
+        "DOT",
         "OP",
         "SHIB",
         "ICP",
@@ -2170,7 +2190,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001431133493772,
+          "rate": -0.0001605365487545,
           "ok": true
         },
         "MANA": {
@@ -2178,7 +2198,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.65494005398e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -2186,7 +2206,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -1.41605543501e-05,
+          "rate": -0.0001306858637675,
           "ok": true
         },
         "PEOPLE": {
@@ -2202,7 +2222,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -2.02364769041e-05,
+          "rate": -0.0002096153811806,
           "ok": true
         },
         "CFX": {
@@ -2218,7 +2238,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 5e-05,
+          "rate": 2.0061205427e-06,
           "ok": true
         },
         "GALA": {
@@ -2226,7 +2246,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0006148516378435,
+          "rate": -2.07191584172e-05,
           "ok": true
         },
         "CHZ": {
@@ -2477,11 +2497,15 @@
         {
           "ts": 1796803200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796817600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1796803200000,
+      "last_processed_ts": 1796817600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2503,8 +2527,8 @@
         "AVAX",
         "TRX",
         "ALGO",
-        "DOT",
         "XLM",
+        "DOT",
         "OP",
         "SHIB",
         "ICP",
@@ -2659,7 +2683,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001431133493772,
+          "rate": -0.0001605365487545,
           "ok": true
         },
         "MANA": {
@@ -2667,7 +2691,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.65494005398e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -2675,7 +2699,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -1.41605543501e-05,
+          "rate": -0.0001306858637675,
           "ok": true
         },
         "PEOPLE": {
@@ -2691,7 +2715,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -2.02364769041e-05,
+          "rate": -0.0002096153811806,
           "ok": true
         },
         "CFX": {
@@ -2707,7 +2731,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 5e-05,
+          "rate": 2.0061205427e-06,
           "ok": true
         },
         "GALA": {
@@ -2715,7 +2739,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0006148516378435,
+          "rate": -2.07191584172e-05,
           "ok": true
         },
         "CHZ": {
