@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T23:12:20.037312Z",
+  "updated_at": "2026-12-12T00:14:07.447421Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 96.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 46759.0,
+      "mark_price": 46943.1,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -323,9 +323,13 @@
         {
           "ts": 1797004800000,
           "equity": 10279.44
+        },
+        {
+          "ts": 1797019200000,
+          "equity": 10279.44
         }
       ],
-      "last_processed_ts": 1797004800000,
+      "last_processed_ts": 1797019200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -348,7 +352,7 @@
       "avg_holding_hours": 18.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1444.32,
+      "mark_price": 1448.98,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -665,9 +669,13 @@
         {
           "ts": 1797004800000,
           "equity": 9898.22
+        },
+        {
+          "ts": 1797019200000,
+          "equity": 9898.22
         }
       ],
-      "last_processed_ts": 1797004800000,
+      "last_processed_ts": 1797019200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -679,8 +687,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10098.54,
-      "total_return_pct": 0.99,
+      "equity": 10086.53,
+      "total_return_pct": 0.87,
       "win_rate": 50.0,
       "profit_factor": 3.08,
       "max_drawdown_pct": 4.18,
@@ -694,18 +702,18 @@
         "entry_ts": 1796918400000,
         "qty": 51.140936,
         "notional": 3017.01,
-        "mark_price": 57.05,
-        "unrealized_pnl": 99.42,
-        "unrealized_pct": 3.3,
+        "mark_price": 57.29,
+        "unrealized_pnl": 87.15,
+        "unrealized_pct": 2.89,
         "stop_price": 58.911508260000005,
         "initial_stop": 60.9554358210024,
         "take_profit": "訊號出場",
-        "r_current": 0.99,
+        "r_current": 0.87,
         "breakeven_active": true,
-        "funding_total": 0.3411
+        "funding_total": 0.6039
       },
       "position_status": "空",
-      "mark_price": 57.05,
+      "mark_price": 57.29,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -1870,9 +1878,13 @@
         {
           "ts": 1797026400000,
           "equity": 10095.98
+        },
+        {
+          "ts": 1797030000000,
+          "equity": 10087.04
         }
       ],
-      "last_processed_ts": 1797026400000,
+      "last_processed_ts": 1797030000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -2030,10 +2042,14 @@
         {
           "ts": 1796947200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796990400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796947200000,
-      "candles_count": 99,
+      "last_processed_ts": 1796990400000,
+      "candles_count": 100,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -2190,7 +2206,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -4.75752727563e-05,
           "ok": true
         },
         "MANA": {
@@ -2198,7 +2214,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 3.54851095752e-05,
+          "rate": -0.0001196468226492,
           "ok": true
         },
         "ALGO": {
@@ -2206,7 +2222,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -6.5738346119e-05,
+          "rate": -8.6283896777e-06,
           "ok": true
         },
         "PEOPLE": {
@@ -2222,7 +2238,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -0.0001079203261646,
           "ok": true
         },
         "CFX": {
@@ -2246,7 +2262,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0003064226109211,
+          "rate": -0.0005124792133151,
           "ok": true
         },
         "CHZ": {
@@ -2523,9 +2539,13 @@
         {
           "ts": 1796976000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796990400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796976000000,
+      "last_processed_ts": 1796990400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -2683,7 +2703,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -4.75752727563e-05,
           "ok": true
         },
         "MANA": {
@@ -2691,7 +2711,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 3.54851095752e-05,
+          "rate": -0.0001196468226492,
           "ok": true
         },
         "ALGO": {
@@ -2699,7 +2719,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -6.5738346119e-05,
+          "rate": -8.6283896777e-06,
           "ok": true
         },
         "PEOPLE": {
@@ -2715,7 +2735,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -0.0001079203261646,
           "ok": true
         },
         "CFX": {
@@ -2739,7 +2759,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0003064226109211,
+          "rate": -0.0005124792133151,
           "ok": true
         },
         "CHZ": {
@@ -3016,9 +3036,13 @@
         {
           "ts": 1796976000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1796990400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1796976000000,
+      "last_processed_ts": 1796990400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
