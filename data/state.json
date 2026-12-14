@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-13T23:12:21.492589Z",
+  "updated_at": "2026-12-14T00:14:27.968706Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -367,9 +367,13 @@
         {
           "ts": 1797177600000,
           "equity": 10279.44
+        },
+        {
+          "ts": 1797192000000,
+          "equity": 10279.44
         }
       ],
-      "last_processed_ts": 1797177600000,
+      "last_processed_ts": 1797192000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -754,9 +758,13 @@
         {
           "ts": 1797177600000,
           "equity": 9898.22
+        },
+        {
+          "ts": 1797192000000,
+          "equity": 9898.22
         }
       ],
-      "last_processed_ts": 1797177600000,
+      "last_processed_ts": 1797192000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -774,7 +782,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9999.46657844562,
+      "equity": 9999.36321798458,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -786,7 +794,7 @@
         "stop_price": 58.911508260000005,
         "r": 1.9554358210024039,
         "breakeven_active": true,
-        "funding_total": 0.6932881759498949,
+        "funding_total": 0.5899277149114353,
         "entry_fee": 1.5085067431635986,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -2147,9 +2155,13 @@
         {
           "ts": 1797199200000,
           "equity": 10067.69
+        },
+        {
+          "ts": 1797202800000,
+          "equity": 10079.35
         }
       ],
-      "last_processed_ts": 1797199200000,
+      "last_processed_ts": 1797202800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -2284,11 +2296,15 @@
         {
           "ts": 1797120000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797163200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797120000000,
+      "last_processed_ts": 1797163200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2305,8 +2321,8 @@
         "BCH",
         "ADA",
         "LINK",
-        "AAVE",
         "LTC",
+        "AAVE",
         "AVAX",
         "ALGO",
         "TRX",
@@ -2317,12 +2333,12 @@
         "ICP",
         "CRV",
         "HBAR",
-        "APT",
         "ETC",
+        "APT",
         "ATOM",
+        "CFX",
         "SAND",
-        "PEOPLE",
-        "CFX"
+        "PEOPLE"
       ],
       "skipped_coins": [],
       "universe": [
@@ -2706,11 +2722,15 @@
         {
           "ts": 1797148800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797163200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797148800000,
+      "last_processed_ts": 1797163200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2727,8 +2747,8 @@
         "BCH",
         "ADA",
         "LINK",
-        "AAVE",
         "LTC",
+        "AAVE",
         "AVAX",
         "ALGO",
         "TRX",
@@ -2739,12 +2759,12 @@
         "ICP",
         "CRV",
         "HBAR",
-        "APT",
         "ETC",
+        "APT",
         "ATOM",
+        "CFX",
         "SAND",
-        "PEOPLE",
-        "CFX"
+        "PEOPLE"
       ],
       "skipped_coins": [],
       "universe": [
@@ -2888,7 +2908,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001330773726347,
+          "rate": -0.0001531373869594,
           "ok": true
         },
         "MANA": {
@@ -2896,7 +2916,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.63478383886e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -2904,7 +2924,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0004816358645905,
+          "rate": -0.0002718012001058,
           "ok": true
         },
         "PEOPLE": {
@@ -2944,7 +2964,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0003120169235991,
+          "rate": -0.0002577625072088,
           "ok": true
         },
         "CHZ": {
@@ -3291,11 +3311,15 @@
         {
           "ts": 1797148800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797163200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797148800000,
+      "last_processed_ts": 1797163200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -3312,8 +3336,8 @@
         "BCH",
         "ADA",
         "LINK",
-        "AAVE",
         "LTC",
+        "AAVE",
         "AVAX",
         "ALGO",
         "TRX",
@@ -3324,12 +3348,12 @@
         "ICP",
         "CRV",
         "HBAR",
-        "APT",
         "ETC",
+        "APT",
         "ATOM",
+        "CFX",
         "SAND",
-        "PEOPLE",
-        "CFX"
+        "PEOPLE"
       ],
       "skipped_coins": [],
       "universe": [
@@ -3473,7 +3497,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001330773726347,
+          "rate": -0.0001531373869594,
           "ok": true
         },
         "MANA": {
@@ -3481,7 +3505,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": -2.63478383886e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "ALGO": {
@@ -3489,7 +3513,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0004816358645905,
+          "rate": -0.0002718012001058,
           "ok": true
         },
         "PEOPLE": {
@@ -3529,7 +3553,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -0.0003120169235991,
+          "rate": -0.0002577625072088,
           "ok": true
         },
         "CHZ": {
