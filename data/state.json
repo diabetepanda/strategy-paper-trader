@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-15T21:14:10.347627Z",
+  "updated_at": "2026-12-15T22:14:10.039526Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -2441,9 +2441,13 @@
         {
           "ts": 1797364800000,
           "equity": 10162.79
+        },
+        {
+          "ts": 1797368400000,
+          "equity": 10178.65
         }
       ],
-      "last_processed_ts": 1797364800000,
+      "last_processed_ts": 1797368400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -3970,8 +3974,8 @@
           "notional": 1969.063944633751,
           "units": 16.796586950854934,
           "entry_fee": 0.9845319723168755,
-          "hold_days": 4,
-          "last_close": 115.43000030517578
+          "hold_days": 5,
+          "last_close": 113.66000366210938
         },
         "A1_RSI2_XLY_15": {
           "cell_id": "A1_RSI2_XLY_15",
@@ -3984,8 +3988,8 @@
           "notional": 1963.869486520155,
           "units": 16.95768524238627,
           "entry_fee": 0.9819347432600776,
-          "hold_days": 3,
-          "last_close": 115.43000030517578
+          "hold_days": 4,
+          "last_close": 113.66000366210938
         },
         "A1_IBS_XME_20": {
           "cell_id": "A1_IBS_XME_20",
@@ -3998,8 +4002,8 @@
           "notional": 1952.62278247746,
           "units": 22.888557476939717,
           "entry_fee": 0.97631139123873,
-          "hold_days": 2,
-          "last_close": 82.48999786376953
+          "hold_days": 3,
+          "last_close": 81.3499984741211
         },
         "A1_IBS_XLP_20": {
           "cell_id": "A1_IBS_XLP_20",
@@ -4012,8 +4016,8 @@
           "notional": 1962.8380755491935,
           "units": 21.831142204439583,
           "entry_fee": 0.9814190377745967,
-          "hold_days": 1,
-          "last_close": 89.05000305175781
+          "hold_days": 2,
+          "last_close": 87.9000015258789
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -4026,67 +4030,55 @@
           "notional": 1962.8380755491935,
           "units": 31.151216121813608,
           "entry_fee": 0.9814190377745967,
-          "hold_days": 1,
-          "last_close": 61.54999923706055
+          "hold_days": 2,
+          "last_close": 60.2400016784668
         }
       },
       "pending_exits": {},
       "pending_entries": [
         [
-          0.002716724274047488,
-          "BASE_QQQ_IBS"
-        ],
-        [
-          0.007032777421286331,
-          "A1_3DN_IGV_h7"
-        ],
-        [
-          0.009078860478325722,
-          "BASE_DIA_IBS"
-        ],
-        [
-          0.01140096786446418,
-          "A2_IBS_SMH_25"
-        ],
-        [
-          0.01140096786446418,
-          "A2_IBS_SMH_30"
-        ],
-        [
-          0.01140096786446418,
-          "BASE_SMH_IBS"
-        ],
-        [
-          0.011633339839013976,
-          "BASE_IWM_IBS"
-        ],
-        [
-          0.016215569751281533,
+          0.007406172469722572,
           "A1_IBS_XLB_20"
         ],
         [
-          0.029701698858614775,
+          0.012166190835075162,
           "A1_IBS_XLI_20"
         ],
         [
-          0.06443290860468774,
+          0.012838597849938228,
+          "A2_IBS_SMH_25"
+        ],
+        [
+          0.012838597849938228,
+          "A2_IBS_SMH_30"
+        ],
+        [
+          0.012838597849938228,
+          "BASE_SMH_IBS"
+        ],
+        [
+          0.013206555558779812,
+          "BASE_DIA_IBS"
+        ],
+        [
+          0.01474035105995104,
+          "BASE_QQQ_IBS"
+        ],
+        [
+          0.030418890693896496,
           "A1_IBS_XBI_20"
         ],
         [
-          0.0710873912084495,
+          0.03275787047381605,
+          "BASE_IWM_IBS"
+        ],
+        [
+          0.06962055878007088,
           "A2_IBS_XLE_25"
         ],
         [
-          0.0710873912084495,
+          0.06962055878007088,
           "A2_IBS_XLE_30"
-        ],
-        [
-          0.09397891184753746,
-          "A1_RSI2_IGV_10"
-        ],
-        [
-          0.09397891184753746,
-          "A1_RSI2_IGV_15"
         ]
       ],
       "trades": [
@@ -4410,128 +4402,109 @@
           "ts": 1797282000000,
           "date": "2026-12-14",
           "equity": 9690.91
+        },
+        {
+          "ts": 1797368400000,
+          "date": "2026-12-15",
+          "equity": 9539.16
         }
       ],
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 3.09,
+      "max_drawdown_pct": 4.61,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-14",
-      "last_processed_ts": 1797282000000,
+      "last_processed_date": "2026-12-15",
+      "last_processed_ts": 1797368400000,
       "today_signals": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "avail_slots": 0,
         "exits": [],
         "entries": [
           {
             "rank": 1,
-            "cell_id": "BASE_QQQ_IBS",
-            "market": "QQQ",
+            "cell_id": "A1_IBS_XLB_20",
+            "market": "XLB",
             "strategy": "IBS",
-            "score": 0.0027,
+            "score": 0.0074,
             "will_fill": false
           },
           {
             "rank": 2,
-            "cell_id": "A1_3DN_IGV_h7",
-            "market": "IGV",
-            "strategy": "3DownDays",
-            "score": 0.007,
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "score": 0.0122,
             "will_fill": false
           },
           {
             "rank": 3,
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
-            "score": 0.0091,
+            "cell_id": "A2_IBS_SMH_25",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 4,
-            "cell_id": "A2_IBS_SMH_25",
+            "cell_id": "A2_IBS_SMH_30",
             "market": "SMH",
             "strategy": "IBS_Relax",
-            "score": 0.0114,
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 5,
-            "cell_id": "A2_IBS_SMH_30",
+            "cell_id": "BASE_SMH_IBS",
             "market": "SMH",
-            "strategy": "IBS_Relax",
-            "score": 0.0114,
+            "strategy": "IBS",
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 6,
-            "cell_id": "BASE_SMH_IBS",
-            "market": "SMH",
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
             "strategy": "IBS",
-            "score": 0.0114,
+            "score": 0.0132,
             "will_fill": false
           },
           {
             "rank": 7,
-            "cell_id": "BASE_IWM_IBS",
-            "market": "IWM",
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
             "strategy": "IBS",
-            "score": 0.0116,
+            "score": 0.0147,
             "will_fill": false
           },
           {
             "rank": 8,
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
             "strategy": "IBS",
-            "score": 0.0162,
+            "score": 0.0304,
             "will_fill": false
           },
           {
             "rank": 9,
-            "cell_id": "A1_IBS_XLI_20",
-            "market": "XLI",
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
             "strategy": "IBS",
-            "score": 0.0297,
+            "score": 0.0328,
             "will_fill": false
           },
           {
             "rank": 10,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "score": 0.0644,
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0696,
             "will_fill": false
           },
           {
             "rank": 11,
-            "cell_id": "A2_IBS_XLE_25",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0711,
-            "will_fill": false
-          },
-          {
-            "rank": 12,
             "cell_id": "A2_IBS_XLE_30",
             "market": "XLE",
             "strategy": "IBS_Relax",
-            "score": 0.0711,
-            "will_fill": false
-          },
-          {
-            "rank": 13,
-            "cell_id": "A1_RSI2_IGV_10",
-            "market": "IGV",
-            "strategy": "RSI2",
-            "score": 0.094,
-            "will_fill": false
-          },
-          {
-            "rank": 14,
-            "cell_id": "A1_RSI2_IGV_15",
-            "market": "IGV",
-            "strategy": "RSI2",
-            "score": 0.094,
+            "score": 0.0696,
             "will_fill": false
           }
         ]
@@ -4565,8 +4538,8 @@
           "notional": 3876.534066486224,
           "units": 33.06776384440789,
           "entry_fee": 1.9382670332431122,
-          "hold_days": 4,
-          "last_close": 115.43000030517578
+          "hold_days": 5,
+          "last_close": 113.66000366210938
         },
         "A1_RSI2_XLY_15": {
           "cell_id": "A1_RSI2_XLY_15",
@@ -4579,8 +4552,8 @@
           "notional": 3856.0694682344824,
           "units": 33.29651627255682,
           "entry_fee": 1.9280347341172412,
-          "hold_days": 3,
-          "last_close": 115.43000030517578
+          "hold_days": 4,
+          "last_close": 113.66000366210938
         },
         "A1_IBS_XME_20": {
           "cell_id": "A1_IBS_XME_20",
@@ -4593,8 +4566,8 @@
           "notional": 3811.5017825250843,
           "units": 44.67825450243646,
           "entry_fee": 1.9057508912625423,
-          "hold_days": 2,
-          "last_close": 82.48999786376953
+          "hold_days": 3,
+          "last_close": 81.3499984741211
         },
         "A1_IBS_XLP_20": {
           "cell_id": "A1_IBS_XLP_20",
@@ -4607,8 +4580,8 @@
           "notional": 3851.782885929855,
           "units": 42.840426304565995,
           "entry_fee": 1.9258914429649276,
-          "hold_days": 1,
-          "last_close": 89.05000305175781
+          "hold_days": 2,
+          "last_close": 87.9000015258789
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -4621,67 +4594,55 @@
           "notional": 3851.782885929855,
           "units": 61.1297093879391,
           "entry_fee": 1.9258914429649276,
-          "hold_days": 1,
-          "last_close": 61.54999923706055
+          "hold_days": 2,
+          "last_close": 60.2400016784668
         }
       },
       "pending_exits": {},
       "pending_entries": [
         [
-          0.002716724274047488,
-          "BASE_QQQ_IBS"
-        ],
-        [
-          0.007032777421286331,
-          "A1_3DN_IGV_h7"
-        ],
-        [
-          0.009078860478325722,
-          "BASE_DIA_IBS"
-        ],
-        [
-          0.01140096786446418,
-          "A2_IBS_SMH_25"
-        ],
-        [
-          0.01140096786446418,
-          "A2_IBS_SMH_30"
-        ],
-        [
-          0.01140096786446418,
-          "BASE_SMH_IBS"
-        ],
-        [
-          0.011633339839013976,
-          "BASE_IWM_IBS"
-        ],
-        [
-          0.016215569751281533,
+          0.007406172469722572,
           "A1_IBS_XLB_20"
         ],
         [
-          0.029701698858614775,
+          0.012166190835075162,
           "A1_IBS_XLI_20"
         ],
         [
-          0.06443290860468774,
+          0.012838597849938228,
+          "A2_IBS_SMH_25"
+        ],
+        [
+          0.012838597849938228,
+          "A2_IBS_SMH_30"
+        ],
+        [
+          0.012838597849938228,
+          "BASE_SMH_IBS"
+        ],
+        [
+          0.013206555558779812,
+          "BASE_DIA_IBS"
+        ],
+        [
+          0.01474035105995104,
+          "BASE_QQQ_IBS"
+        ],
+        [
+          0.030418890693896496,
           "A1_IBS_XBI_20"
         ],
         [
-          0.0710873912084495,
+          0.03275787047381605,
+          "BASE_IWM_IBS"
+        ],
+        [
+          0.06962055878007088,
           "A2_IBS_XLE_25"
         ],
         [
-          0.0710873912084495,
+          0.06962055878007088,
           "A2_IBS_XLE_30"
-        ],
-        [
-          0.09397891184753746,
-          "A1_RSI2_IGV_10"
-        ],
-        [
-          0.09397891184753746,
-          "A1_RSI2_IGV_15"
         ]
       ],
       "trades": [
@@ -5005,128 +4966,109 @@
           "ts": 1797282000000,
           "date": "2026-12-14",
           "equity": 9387.67
+        },
+        {
+          "ts": 1797368400000,
+          "date": "2026-12-15",
+          "equity": 9089.92
         }
       ],
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 6.12,
+      "max_drawdown_pct": 9.1,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-14",
-      "last_processed_ts": 1797282000000,
+      "last_processed_date": "2026-12-15",
+      "last_processed_ts": 1797368400000,
       "today_signals": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "avail_slots": 0,
         "exits": [],
         "entries": [
           {
             "rank": 1,
-            "cell_id": "BASE_QQQ_IBS",
-            "market": "QQQ",
+            "cell_id": "A1_IBS_XLB_20",
+            "market": "XLB",
             "strategy": "IBS",
-            "score": 0.0027,
+            "score": 0.0074,
             "will_fill": false
           },
           {
             "rank": 2,
-            "cell_id": "A1_3DN_IGV_h7",
-            "market": "IGV",
-            "strategy": "3DownDays",
-            "score": 0.007,
+            "cell_id": "A1_IBS_XLI_20",
+            "market": "XLI",
+            "strategy": "IBS",
+            "score": 0.0122,
             "will_fill": false
           },
           {
             "rank": 3,
-            "cell_id": "BASE_DIA_IBS",
-            "market": "DIA",
-            "strategy": "IBS",
-            "score": 0.0091,
+            "cell_id": "A2_IBS_SMH_25",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 4,
-            "cell_id": "A2_IBS_SMH_25",
+            "cell_id": "A2_IBS_SMH_30",
             "market": "SMH",
             "strategy": "IBS_Relax",
-            "score": 0.0114,
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 5,
-            "cell_id": "A2_IBS_SMH_30",
+            "cell_id": "BASE_SMH_IBS",
             "market": "SMH",
-            "strategy": "IBS_Relax",
-            "score": 0.0114,
+            "strategy": "IBS",
+            "score": 0.0128,
             "will_fill": false
           },
           {
             "rank": 6,
-            "cell_id": "BASE_SMH_IBS",
-            "market": "SMH",
+            "cell_id": "BASE_DIA_IBS",
+            "market": "DIA",
             "strategy": "IBS",
-            "score": 0.0114,
+            "score": 0.0132,
             "will_fill": false
           },
           {
             "rank": 7,
-            "cell_id": "BASE_IWM_IBS",
-            "market": "IWM",
+            "cell_id": "BASE_QQQ_IBS",
+            "market": "QQQ",
             "strategy": "IBS",
-            "score": 0.0116,
+            "score": 0.0147,
             "will_fill": false
           },
           {
             "rank": 8,
-            "cell_id": "A1_IBS_XLB_20",
-            "market": "XLB",
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
             "strategy": "IBS",
-            "score": 0.0162,
+            "score": 0.0304,
             "will_fill": false
           },
           {
             "rank": 9,
-            "cell_id": "A1_IBS_XLI_20",
-            "market": "XLI",
+            "cell_id": "BASE_IWM_IBS",
+            "market": "IWM",
             "strategy": "IBS",
-            "score": 0.0297,
+            "score": 0.0328,
             "will_fill": false
           },
           {
             "rank": 10,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "score": 0.0644,
+            "cell_id": "A2_IBS_XLE_25",
+            "market": "XLE",
+            "strategy": "IBS_Relax",
+            "score": 0.0696,
             "will_fill": false
           },
           {
             "rank": 11,
-            "cell_id": "A2_IBS_XLE_25",
-            "market": "XLE",
-            "strategy": "IBS_Relax",
-            "score": 0.0711,
-            "will_fill": false
-          },
-          {
-            "rank": 12,
             "cell_id": "A2_IBS_XLE_30",
             "market": "XLE",
             "strategy": "IBS_Relax",
-            "score": 0.0711,
-            "will_fill": false
-          },
-          {
-            "rank": 13,
-            "cell_id": "A1_RSI2_IGV_10",
-            "market": "IGV",
-            "strategy": "RSI2",
-            "score": 0.094,
-            "will_fill": false
-          },
-          {
-            "rank": 14,
-            "cell_id": "A1_RSI2_IGV_15",
-            "market": "IGV",
-            "strategy": "RSI2",
-            "score": 0.094,
+            "score": 0.0696,
             "will_fill": false
           }
         ]
