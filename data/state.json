@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-16T23:14:17.168977Z",
+  "updated_at": "2026-12-17T00:12:21.603418Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -15,7 +15,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 10278.790066364238,
+      "equity": 10278.927455911396,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -27,7 +27,7 @@
         "stop_price": 46517.23204390145,
         "r": 2407.2320439014543,
         "breakeven_active": false,
-        "funding_total": 0.2886056310865085,
+        "funding_total": 0.42599517824618416,
         "entry_fee": 0.9417058413674774,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -453,9 +453,13 @@
         {
           "ts": 1797436800000,
           "equity": 10293.15
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 10282.45
         }
       ],
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -473,7 +477,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9897.5078381858,
+      "equity": 9897.532497918895,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -485,7 +489,7 @@
         "stop_price": 1406.3204591177646,
         "r": 91.85045911776453,
         "breakeven_active": false,
-        "funding_total": 0.0,
+        "funding_total": 0.024659733095900083,
         "entry_fee": 0.7081949868993881,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -926,13 +930,17 @@
         {
           "ts": 1797436800000,
           "equity": 9857.73
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 9848.52
         }
       ],
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 1.42
+      "max_drawdown_pct": 1.51
     },
     "dualthrust-sol-1h": {
       "id": "dualthrust-sol-1h",
@@ -946,7 +954,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9999.869853268914,
+      "equity": 9999.886761045482,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -958,7 +966,7 @@
         "stop_price": 58.911508260000005,
         "r": 1.9554358210024039,
         "breakeven_active": true,
-        "funding_total": 1.096562999245646,
+        "funding_total": 1.1134707758139055,
         "entry_fee": 1.5085067431635986,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -2607,9 +2615,13 @@
         {
           "ts": 1797458400000,
           "equity": 10236.35
+        },
+        {
+          "ts": 1797462000000,
+          "equity": 10246.08
         }
       ],
-      "last_processed_ts": 1797458400000,
+      "last_processed_ts": 1797462000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -2768,11 +2780,15 @@
         {
           "ts": 1797379200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797422400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797379200000,
+      "last_processed_ts": 1797422400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -2786,8 +2802,8 @@
         "UNI",
         "BNB",
         "FIL",
-        "BCH",
         "LTC",
+        "BCH",
         "ADA",
         "LINK",
         "AAVE",
@@ -2798,10 +2814,10 @@
         "DOT",
         "OP",
         "SHIB",
-        "ICP",
         "ETC",
         "HBAR",
         "CRV",
+        "ICP",
         "APT",
         "CFX",
         "ATOM",
@@ -3262,11 +3278,15 @@
         {
           "ts": 1797408000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797422400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797408000000,
+      "last_processed_ts": 1797422400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -3280,8 +3300,8 @@
         "UNI",
         "BNB",
         "FIL",
-        "BCH",
         "LTC",
+        "BCH",
         "ADA",
         "LINK",
         "AAVE",
@@ -3292,10 +3312,10 @@
         "DOT",
         "OP",
         "SHIB",
-        "ICP",
         "ETC",
         "HBAR",
         "CRV",
+        "ICP",
         "APT",
         "CFX",
         "ATOM",
@@ -3444,7 +3464,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 3.0875146492e-06,
           "ok": true
         },
         "MANA": {
@@ -3460,7 +3480,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0004251803895855,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3492,7 +3512,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0001377199452159,
+          "rate": 7.8986561355e-05,
           "ok": true
         },
         "GALA": {
@@ -3500,7 +3520,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -9.35553083241e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
@@ -3919,11 +3939,15 @@
         {
           "ts": 1797408000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797422400000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797408000000,
+      "last_processed_ts": 1797422400000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -3937,8 +3961,8 @@
         "UNI",
         "BNB",
         "FIL",
-        "BCH",
         "LTC",
+        "BCH",
         "ADA",
         "LINK",
         "AAVE",
@@ -3949,10 +3973,10 @@
         "DOT",
         "OP",
         "SHIB",
-        "ICP",
         "ETC",
         "HBAR",
         "CRV",
+        "ICP",
         "APT",
         "CFX",
         "ATOM",
@@ -4101,7 +4125,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 3.0875146492e-06,
           "ok": true
         },
         "MANA": {
@@ -4117,7 +4141,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0004251803895855,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -4149,7 +4173,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0001377199452159,
+          "rate": 7.8986561355e-05,
           "ok": true
         },
         "GALA": {
@@ -4157,7 +4181,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -9.35553083241e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
