@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T07:13:05.668691Z",
+  "updated_at": "2026-12-17T08:13:46.191697Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -10,8 +10,8 @@
       "symbol": "BTC-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 10236.9,
-      "total_return_pct": 2.37,
+      "equity": 10239.93,
+      "total_return_pct": 2.4,
       "win_rate": 100.0,
       "profit_factor": 279.44,
       "max_drawdown_pct": 2.38,
@@ -25,18 +25,18 @@
         "entry_ts": 1797321600000,
         "qty": 0.042702,
         "notional": 1883.41,
-        "mark_price": 45089.9,
-        "unrealized_pnl": -42.03,
-        "unrealized_pct": -2.23,
+        "mark_price": 45021.7,
+        "unrealized_pnl": -39.12,
+        "unrealized_pct": -2.08,
         "stop_price": 46517.23204390145,
         "initial_stop": 46517.23204390145,
         "take_profit": "訊號出場",
-        "r_current": -0.41,
+        "r_current": -0.38,
         "breakeven_active": false,
-        "funding_total": 0.426
+        "funding_total": 0.544
       },
       "position_status": "空",
-      "mark_price": 45089.9,
+      "mark_price": 45021.7,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -466,9 +466,13 @@
         {
           "ts": 1797465600000,
           "equity": 10236.85
+        },
+        {
+          "ts": 1797480000000,
+          "equity": 10232.2
         }
       ],
-      "last_processed_ts": 1797465600000,
+      "last_processed_ts": 1797480000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -480,33 +484,18 @@
       "symbol": "ETH-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 9799.49,
-      "total_return_pct": -2.01,
-      "win_rate": 50.0,
+      "equity": 9797.5,
+      "total_return_pct": -2.03,
+      "win_rate": 33.3,
       "profit_factor": 0.0,
-      "max_drawdown_pct": 1.91,
-      "trades_count": 2,
-      "avg_net_pnl": -50.89,
-      "avg_gross_pnl": -49.58,
-      "avg_holding_hours": 18.0,
-      "position": {
-        "direction": "short",
-        "entry_price": 1314.338553,
-        "entry_ts": 1797436800000,
-        "qty": 1.077645,
-        "notional": 1416.39,
-        "mark_price": 1405.32,
-        "unrealized_pnl": -98.05,
-        "unrealized_pct": -6.92,
-        "stop_price": 1406.3204591177646,
-        "initial_stop": 1406.3204591177646,
-        "take_profit": "訊號出場",
-        "r_current": -0.99,
-        "breakeven_active": false,
-        "funding_total": 0.0247
-      },
-      "position_status": "空",
-      "mark_price": 1405.32,
+      "max_drawdown_pct": 2.02,
+      "trades_count": 3,
+      "avg_net_pnl": -67.5,
+      "avg_gross_pnl": -66.15,
+      "avg_holding_hours": 16.0,
+      "position": null,
+      "position_status": "空手",
+      "mark_price": 1403.22,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -537,6 +526,21 @@
           "r_multiple": 0.0015,
           "exit_reason": "保本止損",
           "holding_hours": 32.0
+        },
+        {
+          "entry_ts": 1797436800000,
+          "exit_ts": 1797480000000,
+          "direction": "short",
+          "entry_price": 1314.338553,
+          "exit_price": 1406.4610911636764,
+          "qty": 1.0776446985944694,
+          "gross_pnl": -99.275365,
+          "fee": 1.466028,
+          "funding": 0.02466,
+          "net_pnl": -100.716733,
+          "r_multiple": -1.0175,
+          "exit_reason": "止損",
+          "holding_hours": 12.0
         }
       ],
       "equity_curve": [
@@ -951,9 +955,13 @@
         {
           "ts": 1797465600000,
           "equity": 9809.08
+        },
+        {
+          "ts": 1797480000000,
+          "equity": 9797.5
         }
       ],
-      "last_processed_ts": 1797465600000,
+      "last_processed_ts": 1797480000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -965,8 +973,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10156.59,
-      "total_return_pct": 1.57,
+      "equity": 10151.25,
+      "total_return_pct": 1.51,
       "win_rate": 50.0,
       "profit_factor": 3.08,
       "max_drawdown_pct": 4.18,
@@ -980,18 +988,18 @@
         "entry_ts": 1796918400000,
         "qty": 51.140936,
         "notional": 3017.01,
-        "mark_price": 55.93,
-        "unrealized_pnl": 156.7,
-        "unrealized_pct": 5.19,
+        "mark_price": 56.04,
+        "unrealized_pnl": 151.08,
+        "unrealized_pct": 5.01,
         "stop_price": 58.911508260000005,
         "initial_stop": 60.9554358210024,
         "take_profit": "訊號出場",
-        "r_current": 1.57,
+        "r_current": 1.51,
         "breakeven_active": true,
-        "funding_total": 1.1135
+        "funding_total": 1.4003
       },
       "position_status": "空",
-      "mark_price": 55.93,
+      "mark_price": 56.04,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -2668,9 +2676,13 @@
         {
           "ts": 1797487200000,
           "equity": 10157.1
+        },
+        {
+          "ts": 1797490800000,
+          "equity": 10149.2
         }
       ],
-      "last_processed_ts": 1797487200000,
+      "last_processed_ts": 1797490800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -3032,7 +3044,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 4.81843230871e-05,
           "ok": true
         },
         "MANA": {
@@ -3040,7 +3052,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 7.6224583285e-06,
           "ok": true
         },
         "ALGO": {
@@ -3048,7 +3060,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.38175260205e-05,
+          "rate": -2.08988820676e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3493,9 +3505,13 @@
         {
           "ts": 1797436800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -3653,7 +3669,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 4.81843230871e-05,
           "ok": true
         },
         "MANA": {
@@ -3661,7 +3677,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 7.6224583285e-06,
           "ok": true
         },
         "ALGO": {
@@ -3669,7 +3685,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.38175260205e-05,
+          "rate": -2.08988820676e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -4114,9 +4130,13 @@
         {
           "ts": 1797436800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0

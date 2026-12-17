@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-17T07:13:05.668685Z",
+  "updated_at": "2026-12-17T08:13:46.191691Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -15,7 +15,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 10278.927455911396,
+      "equity": 10279.045496095905,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -27,7 +27,7 @@
         "stop_price": 46517.23204390145,
         "r": 2407.2320439014543,
         "breakeven_active": false,
-        "funding_total": 0.42599517824618416,
+        "funding_total": 0.5440353627543091,
         "entry_fee": 0.9417058413674774,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -461,10 +461,20 @@
         {
           "ts": 1797465600000,
           "equity": 10236.85
+        },
+        {
+          "ts": 1797480000000,
+          "equity": 10232.2
         }
       ],
-      "last_processed_ts": 1797465600000,
-      "pending": null,
+      "last_processed_ts": 1797480000000,
+      "pending": {
+        "action": "exit",
+        "stop_distance": null,
+        "stop_mode": "intrabar",
+        "reason": "收盤回到中軌上方",
+        "exit_reason": "訊號出場"
+      },
       "ctx": {},
       "peak_equity": 10470.48,
       "max_drawdown_pct": 2.38
@@ -481,23 +491,9 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9897.532497918895,
+      "equity": 9797.499300376407,
       "initial_equity": 10000.0,
-      "position": {
-        "direction": "short",
-        "entry_price": 1314.338553,
-        "entry_ts": 1797436800000,
-        "qty": 1.0776446985944694,
-        "notional": 1416.5316269614723,
-        "initial_stop": 1406.3204591177646,
-        "stop_price": 1406.3204591177646,
-        "r": 91.85045911776453,
-        "breakeven_active": false,
-        "funding_total": 0.024659733095900083,
-        "entry_fee": 0.7081949868993881,
-        "entry_reason": "收盤跌破下軌",
-        "stop_mode": "intrabar"
-      },
+      "position": null,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -528,6 +524,21 @@
           "r_multiple": 0.0015,
           "exit_reason": "保本止損",
           "holding_hours": 32.0
+        },
+        {
+          "entry_ts": 1797436800000,
+          "exit_ts": 1797480000000,
+          "direction": "short",
+          "entry_price": 1314.338553,
+          "exit_price": 1406.4610911636764,
+          "qty": 1.0776446985944694,
+          "gross_pnl": -99.275365,
+          "fee": 1.466028,
+          "funding": 0.02466,
+          "net_pnl": -100.716733,
+          "r_multiple": -1.0175,
+          "exit_reason": "止損",
+          "holding_hours": 12.0
         }
       ],
       "equity_curve": [
@@ -942,13 +953,17 @@
         {
           "ts": 1797465600000,
           "equity": 9809.08
+        },
+        {
+          "ts": 1797480000000,
+          "equity": 9797.5
         }
       ],
-      "last_processed_ts": 1797465600000,
+      "last_processed_ts": 1797480000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 1.91
+      "max_drawdown_pct": 2.02
     },
     "dualthrust-sol-1h": {
       "id": "dualthrust-sol-1h",
@@ -962,7 +977,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9999.886761045482,
+      "equity": 10000.173559413985,
       "initial_equity": 10000.0,
       "position": {
         "direction": "short",
@@ -974,7 +989,7 @@
         "stop_price": 58.911508260000005,
         "r": 1.9554358210024039,
         "breakeven_active": true,
-        "funding_total": 1.1134707758139055,
+        "funding_total": 1.400269144317246,
         "entry_fee": 1.5085067431635986,
         "entry_reason": "收盤跌破下軌",
         "stop_mode": "intrabar"
@@ -2655,9 +2670,13 @@
         {
           "ts": 1797487200000,
           "equity": 10157.1
+        },
+        {
+          "ts": 1797490800000,
+          "equity": 10149.2
         }
       ],
-      "last_processed_ts": 1797487200000,
+      "last_processed_ts": 1797490800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -3322,11 +3341,15 @@
         {
           "ts": 1797436800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -3504,7 +3527,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 4.81843230871e-05,
           "ok": true
         },
         "MANA": {
@@ -3512,7 +3535,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 7.6224583285e-06,
           "ok": true
         },
         "ALGO": {
@@ -3520,7 +3543,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.38175260205e-05,
+          "rate": -2.08988820676e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3987,11 +4010,15 @@
         {
           "ts": 1797436800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797451200000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797436800000,
+      "last_processed_ts": 1797451200000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -4169,7 +4196,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": 4.81843230871e-05,
           "ok": true
         },
         "MANA": {
@@ -4177,7 +4204,7 @@
           "ok": true
         },
         "AXS": {
-          "rate": 5e-05,
+          "rate": 7.6224583285e-06,
           "ok": true
         },
         "ALGO": {
@@ -4185,7 +4212,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.38175260205e-05,
+          "rate": -2.08988820676e-05,
           "ok": true
         },
         "PEOPLE": {
