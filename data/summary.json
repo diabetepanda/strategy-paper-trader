@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T13:15:03.102703Z",
+  "updated_at": "2026-12-17T14:12:08.704936Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 45555.4,
+      "mark_price": 45391.9,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -499,7 +499,7 @@
       "avg_holding_hours": 16.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1441.64,
+      "mark_price": 1443.55,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -981,8 +981,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10125.86,
-      "total_return_pct": 1.26,
+      "equity": 10116.21,
+      "total_return_pct": 1.16,
       "win_rate": 66.7,
       "profit_factor": 826.24,
       "max_drawdown_pct": 4.18,
@@ -996,18 +996,18 @@
         "entry_ts": 1797505200000,
         "qty": 68.923945,
         "notional": 3913.89,
-        "mark_price": 57.02,
-        "unrealized_pnl": 16.15,
-        "unrealized_pct": 0.41,
+        "mark_price": 56.88,
+        "unrealized_pnl": 6.5,
+        "unrealized_pct": 0.17,
         "stop_price": 55.31292461690295,
         "initial_stop": 55.31292461690295,
         "take_profit": "訊號出場",
-        "r_current": 0.16,
+        "r_current": 0.06,
         "breakeven_active": false,
         "funding_total": 0.0
       },
       "position_status": "多",
-      "mark_price": 57.02,
+      "mark_price": 56.88,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -2723,9 +2723,13 @@
         {
           "ts": 1797508800000,
           "equity": 10117.58
+        },
+        {
+          "ts": 1797512400000,
+          "equity": 10124.48
         }
       ],
-      "last_processed_ts": 1797508800000,
+      "last_processed_ts": 1797512400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
