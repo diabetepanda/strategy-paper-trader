@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-17T21:14:16.063493Z",
+  "updated_at": "2026-12-17T22:15:02.181460Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -2760,9 +2760,13 @@
         {
           "ts": 1797537600000,
           "equity": 10197.24
+        },
+        {
+          "ts": 1797541200000,
+          "equity": 10183.45
         }
       ],
-      "last_processed_ts": 1797537600000,
+      "last_processed_ts": 1797541200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -4401,8 +4405,8 @@
           "notional": 1969.063944633751,
           "units": 16.796586950854934,
           "entry_fee": 0.9845319723168755,
-          "hold_days": 6,
-          "last_close": 113.33000183105469
+          "hold_days": 7,
+          "last_close": 115.36000061035156
         },
         "A1_RSI2_XLY_15": {
           "cell_id": "A1_RSI2_XLY_15",
@@ -4415,8 +4419,8 @@
           "notional": 1963.869486520155,
           "units": 16.95768524238627,
           "entry_fee": 0.9819347432600776,
-          "hold_days": 5,
-          "last_close": 113.33000183105469
+          "hold_days": 6,
+          "last_close": 115.36000061035156
         },
         "A1_IBS_XME_20": {
           "cell_id": "A1_IBS_XME_20",
@@ -4429,8 +4433,8 @@
           "notional": 1952.62278247746,
           "units": 22.888557476939717,
           "entry_fee": 0.97631139123873,
-          "hold_days": 4,
-          "last_close": 81.38999938964844
+          "hold_days": 5,
+          "last_close": 83.69000244140625
         },
         "A1_IBS_XLP_20": {
           "cell_id": "A1_IBS_XLP_20",
@@ -4443,8 +4447,8 @@
           "notional": 1962.8380755491935,
           "units": 21.831142204439583,
           "entry_fee": 0.9814190377745967,
-          "hold_days": 3,
-          "last_close": 87.72000122070312
+          "hold_days": 4,
+          "last_close": 88.0199966430664
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -4457,11 +4461,16 @@
           "notional": 1962.8380755491935,
           "units": 31.151216121813608,
           "entry_fee": 0.9814190377745967,
-          "hold_days": 3,
-          "last_close": 60.540000915527344
+          "hold_days": 4,
+          "last_close": 61.33000183105469
         }
       },
-      "pending_exits": {},
+      "pending_exits": {
+        "A1_RSI2_XLY_10": "signal",
+        "A1_RSI2_XLY_15": "signal",
+        "A1_IBS_XME_20": "signal",
+        "A1_IBS_XLP_20": "signal"
+      },
       "pending_entries": [],
       "trades": [
         {
@@ -4794,17 +4803,47 @@
           "ts": 1797454800000,
           "date": "2026-12-16",
           "equity": 9534.35
+        },
+        {
+          "ts": 1797541200000,
+          "date": "2026-12-17",
+          "equity": 9686.67
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 4.66,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-16",
-      "last_processed_ts": 1797454800000,
+      "last_processed_date": "2026-12-17",
+      "last_processed_ts": 1797541200000,
       "today_signals": {
-        "date": "2026-12-16",
-        "avail_slots": 0,
-        "exits": [],
+        "date": "2026-12-17",
+        "avail_slots": 4,
+        "exits": [
+          {
+            "cell_id": "A1_IBS_XLP_20",
+            "market": "XLP",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_IBS_XME_20",
+            "market": "XME",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_RSI2_XLY_10",
+            "market": "XLY",
+            "strategy": "RSI2",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_RSI2_XLY_15",
+            "market": "XLY",
+            "strategy": "RSI2",
+            "reason": "訊號出場"
+          }
+        ],
         "entries": []
       },
       "skipped_tickers": [],
@@ -4836,8 +4875,8 @@
           "notional": 3876.534066486224,
           "units": 33.06776384440789,
           "entry_fee": 1.9382670332431122,
-          "hold_days": 6,
-          "last_close": 113.33000183105469
+          "hold_days": 7,
+          "last_close": 115.36000061035156
         },
         "A1_RSI2_XLY_15": {
           "cell_id": "A1_RSI2_XLY_15",
@@ -4850,8 +4889,8 @@
           "notional": 3856.0694682344824,
           "units": 33.29651627255682,
           "entry_fee": 1.9280347341172412,
-          "hold_days": 5,
-          "last_close": 113.33000183105469
+          "hold_days": 6,
+          "last_close": 115.36000061035156
         },
         "A1_IBS_XME_20": {
           "cell_id": "A1_IBS_XME_20",
@@ -4864,8 +4903,8 @@
           "notional": 3811.5017825250843,
           "units": 44.67825450243646,
           "entry_fee": 1.9057508912625423,
-          "hold_days": 4,
-          "last_close": 81.38999938964844
+          "hold_days": 5,
+          "last_close": 83.69000244140625
         },
         "A1_IBS_XLP_20": {
           "cell_id": "A1_IBS_XLP_20",
@@ -4878,8 +4917,8 @@
           "notional": 3851.782885929855,
           "units": 42.840426304565995,
           "entry_fee": 1.9258914429649276,
-          "hold_days": 3,
-          "last_close": 87.72000122070312
+          "hold_days": 4,
+          "last_close": 88.0199966430664
         },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
@@ -4892,11 +4931,16 @@
           "notional": 3851.782885929855,
           "units": 61.1297093879391,
           "entry_fee": 1.9258914429649276,
-          "hold_days": 3,
-          "last_close": 60.540000915527344
+          "hold_days": 4,
+          "last_close": 61.33000183105469
         }
       },
-      "pending_exits": {},
+      "pending_exits": {
+        "A1_RSI2_XLY_10": "signal",
+        "A1_RSI2_XLY_15": "signal",
+        "A1_IBS_XME_20": "signal",
+        "A1_IBS_XLP_20": "signal"
+      },
       "pending_entries": [],
       "trades": [
         {
@@ -5229,17 +5273,47 @@
           "ts": 1797454800000,
           "date": "2026-12-16",
           "equity": 9080.44
+        },
+        {
+          "ts": 1797541200000,
+          "date": "2026-12-17",
+          "equity": 9379.06
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 9.2,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-16",
-      "last_processed_ts": 1797454800000,
+      "last_processed_date": "2026-12-17",
+      "last_processed_ts": 1797541200000,
       "today_signals": {
-        "date": "2026-12-16",
-        "avail_slots": 0,
-        "exits": [],
+        "date": "2026-12-17",
+        "avail_slots": 4,
+        "exits": [
+          {
+            "cell_id": "A1_IBS_XLP_20",
+            "market": "XLP",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_IBS_XME_20",
+            "market": "XME",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_RSI2_XLY_10",
+            "market": "XLY",
+            "strategy": "RSI2",
+            "reason": "訊號出場"
+          },
+          {
+            "cell_id": "A1_RSI2_XLY_15",
+            "market": "XLY",
+            "strategy": "RSI2",
+            "reason": "訊號出場"
+          }
+        ],
         "entries": []
       },
       "skipped_tickers": [],
