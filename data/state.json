@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-17T12:14:02.838869Z",
+  "updated_at": "2026-12-17T13:15:03.102697Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -2708,9 +2708,13 @@
         {
           "ts": 1797505200000,
           "equity": 10125.86
+        },
+        {
+          "ts": 1797508800000,
+          "equity": 10117.58
         }
       ],
-      "last_processed_ts": 1797505200000,
+      "last_processed_ts": 1797508800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
