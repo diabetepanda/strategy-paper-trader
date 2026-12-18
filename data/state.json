@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-18T21:12:22.586073Z",
+  "updated_at": "2026-12-18T22:12:21.866779Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -2905,9 +2905,13 @@
         {
           "ts": 1797624000000,
           "equity": 10112.53
+        },
+        {
+          "ts": 1797627600000,
+          "equity": 10112.53
         }
       ],
-      "last_processed_ts": 1797624000000,
+      "last_processed_ts": 1797627600000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -4588,65 +4592,9 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 9861.293163969873,
+      "equity": 9729.973239423409,
       "initial_equity": 10000.0,
       "positions": {
-        "A1_RSI2_XLY_10": {
-          "cell_id": "A1_RSI2_XLY_10",
-          "market": "XLY",
-          "strategy": "RSI2",
-          "max_hold": 10,
-          "entry_date": "2026-12-09",
-          "entry_ts": 1796850000000,
-          "entry_open": 117.2300033569336,
-          "notional": 1969.063944633751,
-          "units": 16.796586950854934,
-          "entry_fee": 0.9845319723168755,
-          "hold_days": 7,
-          "last_close": 115.36000061035156
-        },
-        "A1_RSI2_XLY_15": {
-          "cell_id": "A1_RSI2_XLY_15",
-          "market": "XLY",
-          "strategy": "RSI2",
-          "max_hold": 10,
-          "entry_date": "2026-12-10",
-          "entry_ts": 1796936400000,
-          "entry_open": 115.80999755859375,
-          "notional": 1963.869486520155,
-          "units": 16.95768524238627,
-          "entry_fee": 0.9819347432600776,
-          "hold_days": 6,
-          "last_close": 115.36000061035156
-        },
-        "A1_IBS_XME_20": {
-          "cell_id": "A1_IBS_XME_20",
-          "market": "XME",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-11",
-          "entry_ts": 1797022800000,
-          "entry_open": 85.30999755859375,
-          "notional": 1952.62278247746,
-          "units": 22.888557476939717,
-          "entry_fee": 0.97631139123873,
-          "hold_days": 5,
-          "last_close": 83.69000244140625
-        },
-        "A1_IBS_XLP_20": {
-          "cell_id": "A1_IBS_XLP_20",
-          "market": "XLP",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-14",
-          "entry_ts": 1797282000000,
-          "entry_open": 89.91000366210938,
-          "notional": 1962.8380755491935,
-          "units": 21.831142204439583,
-          "entry_fee": 0.9814190377745967,
-          "hold_days": 4,
-          "last_close": 88.0199966430664
-        },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
           "market": "KRE",
@@ -4658,17 +4606,19 @@
           "notional": 1962.8380755491935,
           "units": 31.151216121813608,
           "entry_fee": 0.9814190377745967,
-          "hold_days": 4,
-          "last_close": 61.33000183105469
+          "hold_days": 5,
+          "last_close": 61.189998626708984
         }
       },
       "pending_exits": {
-        "A1_RSI2_XLY_10": "signal",
-        "A1_RSI2_XLY_15": "signal",
-        "A1_IBS_XME_20": "signal",
-        "A1_IBS_XLP_20": "signal"
+        "A1_IBS_KRE_20": "max_hold"
       },
-      "pending_entries": [],
+      "pending_entries": [
+        [
+          0.1623289331599709,
+          "A1_IBS_XBI_20"
+        ]
+      ],
       "trades": [
         {
           "cell_id": "A1_IBS_XLB_20",
@@ -4933,6 +4883,102 @@
           "holding_hours": 24,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_10",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-09",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1796850000000,
+          "exit_ts": 1797627600000,
+          "entry_price": 117.230003,
+          "exit_price": 115.639999,
+          "qty": 16.796587,
+          "notional": 1969.06,
+          "gross_pnl": -26.70664,
+          "fee": 1.955711,
+          "funding": 0.0,
+          "net_pnl": -28.662351,
+          "ret_pct": -1.4556,
+          "hold_days": 7,
+          "holding_hours": 168,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_15",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-10",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1796936400000,
+          "exit_ts": 1797627600000,
+          "entry_price": 115.809998,
+          "exit_price": 115.639999,
+          "qty": 16.957685,
+          "notional": 1963.87,
+          "gross_pnl": -2.882775,
+          "fee": 1.962428,
+          "funding": 0.0,
+          "net_pnl": -4.845204,
+          "ret_pct": -0.2467,
+          "hold_days": 6,
+          "holding_hours": 144,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_XME_20",
+          "coin": "XME",
+          "market": "XME",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-11",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1797022800000,
+          "exit_ts": 1797627600000,
+          "entry_price": 85.309998,
+          "exit_price": 82.559998,
+          "qty": 22.888557,
+          "notional": 1952.62,
+          "gross_pnl": -62.943533,
+          "fee": 1.921151,
+          "funding": 0.0,
+          "net_pnl": -64.864684,
+          "ret_pct": -3.3219,
+          "hold_days": 5,
+          "holding_hours": 120,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_XLP_20",
+          "coin": "XLP",
+          "market": "XLP",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-14",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1797282000000,
+          "exit_ts": 1797627600000,
+          "entry_price": 89.910004,
+          "exit_price": 88.489998,
+          "qty": 21.831142,
+          "notional": 1962.84,
+          "gross_pnl": -31.000349,
+          "fee": 1.947338,
+          "funding": 0.0,
+          "net_pnl": -32.947686,
+          "ret_pct": -1.6786,
+          "hold_days": 4,
+          "holding_hours": 96,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -5005,43 +5051,39 @@
           "ts": 1797541200000,
           "date": "2026-12-17",
           "equity": 9686.67
+        },
+        {
+          "ts": 1797627600000,
+          "date": "2026-12-18",
+          "equity": 9672.3
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 4.66,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-17",
-      "last_processed_ts": 1797541200000,
+      "last_processed_date": "2026-12-18",
+      "last_processed_ts": 1797627600000,
       "today_signals": {
-        "date": "2026-12-17",
-        "avail_slots": 4,
+        "date": "2026-12-18",
+        "avail_slots": 5,
         "exits": [
           {
-            "cell_id": "A1_IBS_XLP_20",
-            "market": "XLP",
+            "cell_id": "A1_IBS_KRE_20",
+            "market": "KRE",
             "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_IBS_XME_20",
-            "market": "XME",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_RSI2_XLY_10",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_RSI2_XLY_15",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "reason": "訊號出場"
+            "reason": "持有到期"
           }
         ],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
@@ -5058,65 +5100,9 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 9721.549586149604,
+      "equity": 9464.337590346513,
       "initial_equity": 10000.0,
       "positions": {
-        "A1_RSI2_XLY_10": {
-          "cell_id": "A1_RSI2_XLY_10",
-          "market": "XLY",
-          "strategy": "RSI2",
-          "max_hold": 10,
-          "entry_date": "2026-12-09",
-          "entry_ts": 1796850000000,
-          "entry_open": 117.2300033569336,
-          "notional": 3876.534066486224,
-          "units": 33.06776384440789,
-          "entry_fee": 1.9382670332431122,
-          "hold_days": 7,
-          "last_close": 115.36000061035156
-        },
-        "A1_RSI2_XLY_15": {
-          "cell_id": "A1_RSI2_XLY_15",
-          "market": "XLY",
-          "strategy": "RSI2",
-          "max_hold": 10,
-          "entry_date": "2026-12-10",
-          "entry_ts": 1796936400000,
-          "entry_open": 115.80999755859375,
-          "notional": 3856.0694682344824,
-          "units": 33.29651627255682,
-          "entry_fee": 1.9280347341172412,
-          "hold_days": 6,
-          "last_close": 115.36000061035156
-        },
-        "A1_IBS_XME_20": {
-          "cell_id": "A1_IBS_XME_20",
-          "market": "XME",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-11",
-          "entry_ts": 1797022800000,
-          "entry_open": 85.30999755859375,
-          "notional": 3811.5017825250843,
-          "units": 44.67825450243646,
-          "entry_fee": 1.9057508912625423,
-          "hold_days": 5,
-          "last_close": 83.69000244140625
-        },
-        "A1_IBS_XLP_20": {
-          "cell_id": "A1_IBS_XLP_20",
-          "market": "XLP",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-14",
-          "entry_ts": 1797282000000,
-          "entry_open": 89.91000366210938,
-          "notional": 3851.782885929855,
-          "units": 42.840426304565995,
-          "entry_fee": 1.9258914429649276,
-          "hold_days": 4,
-          "last_close": 88.0199966430664
-        },
         "A1_IBS_KRE_20": {
           "cell_id": "A1_IBS_KRE_20",
           "market": "KRE",
@@ -5128,17 +5114,19 @@
           "notional": 3851.782885929855,
           "units": 61.1297093879391,
           "entry_fee": 1.9258914429649276,
-          "hold_days": 4,
-          "last_close": 61.33000183105469
+          "hold_days": 5,
+          "last_close": 61.189998626708984
         }
       },
       "pending_exits": {
-        "A1_RSI2_XLY_10": "signal",
-        "A1_RSI2_XLY_15": "signal",
-        "A1_IBS_XME_20": "signal",
-        "A1_IBS_XLP_20": "signal"
+        "A1_IBS_KRE_20": "max_hold"
       },
-      "pending_entries": [],
+      "pending_entries": [
+        [
+          0.1623289331599709,
+          "A1_IBS_XBI_20"
+        ]
+      ],
       "trades": [
         {
           "cell_id": "A1_IBS_XLB_20",
@@ -5403,6 +5391,102 @@
           "holding_hours": 24,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_10",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-09",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1796850000000,
+          "exit_ts": 1797627600000,
+          "entry_price": 117.230003,
+          "exit_price": 115.639999,
+          "qty": 33.067764,
+          "notional": 3876.53,
+          "gross_pnl": -52.577876,
+          "fee": 3.850245,
+          "funding": 0.0,
+          "net_pnl": -56.428121,
+          "ret_pct": -1.4556,
+          "hold_days": 7,
+          "holding_hours": 168,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_RSI2_XLY_15",
+          "coin": "XLY",
+          "market": "XLY",
+          "strategy": "RSI2",
+          "direction": "long",
+          "entry_date": "2026-12-10",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1796936400000,
+          "exit_ts": 1797627600000,
+          "entry_price": 115.809998,
+          "exit_price": 115.639999,
+          "qty": 33.296516,
+          "notional": 3856.07,
+          "gross_pnl": -5.660347,
+          "fee": 3.853239,
+          "funding": 0.0,
+          "net_pnl": -9.513586,
+          "ret_pct": -0.2467,
+          "hold_days": 6,
+          "holding_hours": 144,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_XME_20",
+          "coin": "XME",
+          "market": "XME",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-11",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1797022800000,
+          "exit_ts": 1797627600000,
+          "entry_price": 85.309998,
+          "exit_price": 82.559998,
+          "qty": 44.678255,
+          "notional": 3811.5,
+          "gross_pnl": -122.8652,
+          "fee": 3.750069,
+          "funding": 0.0,
+          "net_pnl": -126.615269,
+          "ret_pct": -3.3219,
+          "hold_days": 5,
+          "holding_hours": 120,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_XLP_20",
+          "coin": "XLP",
+          "market": "XLP",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-14",
+          "exit_date": "2026-12-18",
+          "entry_ts": 1797282000000,
+          "exit_ts": 1797627600000,
+          "entry_price": 89.910004,
+          "exit_price": 88.489998,
+          "qty": 42.840426,
+          "notional": 3851.78,
+          "gross_pnl": -60.833654,
+          "fee": 3.821366,
+          "funding": 0.0,
+          "net_pnl": -64.65502,
+          "ret_pct": -1.6786,
+          "hold_days": 4,
+          "holding_hours": 96,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -5475,43 +5559,39 @@
           "ts": 1797541200000,
           "date": "2026-12-17",
           "equity": 9379.06
+        },
+        {
+          "ts": 1797627600000,
+          "date": "2026-12-18",
+          "equity": 9351.16
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 9.2,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-17",
-      "last_processed_ts": 1797541200000,
+      "last_processed_date": "2026-12-18",
+      "last_processed_ts": 1797627600000,
       "today_signals": {
-        "date": "2026-12-17",
-        "avail_slots": 4,
+        "date": "2026-12-18",
+        "avail_slots": 5,
         "exits": [
           {
-            "cell_id": "A1_IBS_XLP_20",
-            "market": "XLP",
+            "cell_id": "A1_IBS_KRE_20",
+            "market": "KRE",
             "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_IBS_XME_20",
-            "market": "XME",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_RSI2_XLY_10",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "reason": "訊號出場"
-          },
-          {
-            "cell_id": "A1_RSI2_XLY_15",
-            "market": "XLY",
-            "strategy": "RSI2",
-            "reason": "訊號出場"
+            "reason": "持有到期"
           }
         ],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
