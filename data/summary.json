@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:10:30.938794Z",
+  "updated_at": "2026-12-18T16:13:34.424265Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 44660.0,
+      "mark_price": 45194.7,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -498,9 +498,13 @@
         {
           "ts": 1797580800000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1797595200000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1797580800000,
+      "last_processed_ts": 1797595200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -523,7 +527,7 @@
       "avg_holding_hours": 16.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1459.37,
+      "mark_price": 1488.08,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1015,9 +1019,13 @@
         {
           "ts": 1797580800000,
           "equity": 9797.5
+        },
+        {
+          "ts": 1797595200000,
+          "equity": 9797.5
         }
       ],
-      "last_processed_ts": 1797580800000,
+      "last_processed_ts": 1797595200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1040,7 +1048,7 @@
       "avg_holding_hours": 60.5,
       "position": null,
       "position_status": "空手",
-      "mark_price": 55.53,
+      "mark_price": 56.12,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -2871,9 +2879,17 @@
         {
           "ts": 1797598800000,
           "equity": 10112.53
+        },
+        {
+          "ts": 1797602400000,
+          "equity": 10112.53
+        },
+        {
+          "ts": 1797606000000,
+          "equity": 10112.53
         }
       ],
-      "last_processed_ts": 1797598800000,
+      "last_processed_ts": 1797606000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -3247,7 +3263,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -7.505077625e-07,
+          "rate": -5.32518160038e-05,
           "ok": true
         },
         "MANA": {
@@ -3263,7 +3279,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001853264243058,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3279,7 +3295,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -0.0001014675022985,
           "ok": true
         },
         "CFX": {
@@ -3295,7 +3311,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 8.17484860039e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -3303,7 +3319,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -9.50111248175e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
@@ -3740,9 +3756,13 @@
         {
           "ts": 1797552000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797566400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1797552000000,
+      "last_processed_ts": 1797566400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -3900,7 +3920,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -7.505077625e-07,
+          "rate": -5.32518160038e-05,
           "ok": true
         },
         "MANA": {
@@ -3916,7 +3936,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001853264243058,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3932,7 +3952,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": -0.0001014675022985,
           "ok": true
         },
         "CFX": {
@@ -3948,7 +3968,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 8.17484860039e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -3956,7 +3976,7 @@
           "ok": true
         },
         "IOST": {
-          "rate": -9.50111248175e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
@@ -4393,9 +4413,13 @@
         {
           "ts": 1797552000000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797566400000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1797552000000,
+      "last_processed_ts": 1797566400000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
