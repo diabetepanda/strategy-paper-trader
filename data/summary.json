@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:13:23.494003Z",
+  "updated_at": "2026-12-19T14:14:24.036081Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 47214.6,
+      "mark_price": 47286.6,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -536,8 +536,8 @@
       "symbol": "ETH-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 9800.87,
-      "total_return_pct": -1.99,
+      "equity": 9804.14,
+      "total_return_pct": -1.96,
       "win_rate": 33.3,
       "profit_factor": 0.0,
       "max_drawdown_pct": 2.02,
@@ -551,18 +551,18 @@
         "entry_ts": 1797652800000,
         "qty": 0.920208,
         "notional": 1433.45,
-        "mark_price": 1562.29,
-        "unrealized_pnl": 4.18,
-        "unrealized_pct": 0.29,
+        "mark_price": 1565.85,
+        "unrealized_pnl": 7.46,
+        "unrealized_pct": 0.52,
         "stop_price": 1451.1195541036632,
         "initial_stop": 1451.1195541036632,
         "take_profit": "訊號出場",
-        "r_current": 0.04,
+        "r_current": 0.08,
         "breakeven_active": false,
         "funding_total": -0.0989
       },
       "position_status": "多",
-      "mark_price": 1562.29,
+      "mark_price": 1565.85,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1092,8 +1092,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 10115.95,
-      "total_return_pct": 1.16,
+      "equity": 10117.97,
+      "total_return_pct": 1.18,
       "win_rate": 75.0,
       "profit_factor": 832.69,
       "max_drawdown_pct": 4.18,
@@ -1107,18 +1107,18 @@
         "entry_ts": 1797660000000,
         "qty": 50.353455,
         "notional": 3030.07,
-        "mark_price": 60.28,
-        "unrealized_pnl": 5.24,
-        "unrealized_pct": 0.17,
+        "mark_price": 60.32,
+        "unrealized_pnl": 7.25,
+        "unrealized_pct": 0.24,
         "stop_price": 58.161689975461705,
         "initial_stop": 58.161689975461705,
         "take_profit": "訊號出場",
-        "r_current": 0.05,
+        "r_current": 0.07,
         "breakeven_active": false,
         "funding_total": -0.3029
       },
       "position_status": "多",
-      "mark_price": 60.28,
+      "mark_price": 60.32,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -3041,9 +3041,13 @@
         {
           "ts": 1797681600000,
           "equity": 10112.93
+        },
+        {
+          "ts": 1797685200000,
+          "equity": 10113.94
         }
       ],
-      "last_processed_ts": 1797681600000,
+      "last_processed_ts": 1797685200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
