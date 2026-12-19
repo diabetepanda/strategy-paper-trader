@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:12:39.515569Z",
+  "updated_at": "2026-12-19T16:01:16.922117Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 47257.1,
+      "mark_price": 47355.8,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -536,8 +536,8 @@
       "symbol": "ETH-USDT-SWAP",
       "timeframe": "4H",
       "rules_zh": "中軌是 20 根 EMA，上下軌是中軌加減 2.5 倍 ATR20。\n收盤價由下往上穿過上軌就做多，由上往下穿過下軌就做空。\n做多之後，收盤價跌回中軌下方就平倉；做空之後，收盤價回到中軌上方就平倉。\n出現反向進場訊號就直接反手（先平舊倉、再開新倉）。\n初始止損在進場價上下 2.5 倍 ATR14 的地方，沒有固定止盈，價格漲到賺 1R 之後，止損會移到保本再加 0.14%。",
-      "equity": 9797.95,
-      "total_return_pct": -2.02,
+      "equity": 9803.33,
+      "total_return_pct": -1.97,
       "win_rate": 33.3,
       "profit_factor": 0.0,
       "max_drawdown_pct": 2.02,
@@ -551,18 +551,18 @@
         "entry_ts": 1797652800000,
         "qty": 0.920208,
         "notional": 1433.45,
-        "mark_price": 1559.12,
-        "unrealized_pnl": 1.26,
-        "unrealized_pct": 0.09,
+        "mark_price": 1564.97,
+        "unrealized_pnl": 6.65,
+        "unrealized_pct": 0.46,
         "stop_price": 1451.1195541036632,
         "initial_stop": 1451.1195541036632,
         "take_profit": "訊號出場",
-        "r_current": 0.01,
+        "r_current": 0.07,
         "breakeven_active": false,
         "funding_total": -0.0989
       },
       "position_status": "多",
-      "mark_price": 1559.12,
+      "mark_price": 1564.97,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -4110,7 +4110,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -1.6911484721e-06,
           "ok": true
         },
         "MANA": {
@@ -4126,7 +4126,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0002164864071659,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -4142,7 +4142,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 2.02138119084e-05,
           "ok": true
         },
         "CFX": {
@@ -4158,7 +4158,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0002508347885397,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -4627,9 +4627,13 @@
         {
           "ts": 1797638400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797652800000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1797638400000,
+      "last_processed_ts": 1797652800000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
