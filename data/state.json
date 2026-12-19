@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-19T07:13:48.535543Z",
+  "updated_at": "2026-12-19T08:14:22.249428Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -510,9 +510,13 @@
         {
           "ts": 1797638400000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1797652800000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1797638400000,
+      "last_processed_ts": 1797652800000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -530,9 +534,23 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9797.499300376407,
+      "equity": 9796.683645974088,
       "initial_equity": 10000.0,
-      "position": null,
+      "position": {
+        "direction": "long",
+        "entry_price": 1557.745759,
+        "entry_ts": 1797652800000,
+        "qty": 0.9202083468228903,
+        "notional": 1433.3073189278657,
+        "initial_stop": 1451.1195541036632,
+        "stop_price": 1451.1195541036632,
+        "r": 106.4704458963368,
+        "breakeven_active": false,
+        "funding_total": -0.09892907748815341,
+        "entry_fee": 0.7167253248298793,
+        "entry_reason": "收盤突破上軌",
+        "stop_mode": "intrabar"
+      },
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1040,16 +1058,14 @@
         {
           "ts": 1797638400000,
           "equity": 9797.5
+        },
+        {
+          "ts": 1797652800000,
+          "equity": 9812.86
         }
       ],
-      "last_processed_ts": 1797638400000,
-      "pending": {
-        "action": "long",
-        "stop_distance": 106.4704458963368,
-        "stop_mode": "intrabar",
-        "reason": "收盤突破上軌",
-        "exit_reason": null
-      },
+      "last_processed_ts": 1797652800000,
+      "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
       "max_drawdown_pct": 2.02
@@ -1066,7 +1082,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 10111.019893269273,
+      "equity": 10110.717017234938,
       "initial_equity": 10000.0,
       "position": {
         "direction": "long",
@@ -1078,7 +1094,7 @@
         "stop_price": 58.161689975461705,
         "r": 2.008310024538295,
         "breakeven_active": false,
-        "funding_total": 0.0,
+        "funding_total": -0.3028760343348589,
         "entry_fee": 1.5150351945990899,
         "entry_reason": "收盤站上上軌",
         "stop_mode": "intrabar"
@@ -2981,9 +2997,13 @@
         {
           "ts": 1797660000000,
           "equity": 10106.69
+        },
+        {
+          "ts": 1797663600000,
+          "equity": 10109.41
         }
       ],
-      "last_processed_ts": 1797660000000,
+      "last_processed_ts": 1797663600000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -3712,11 +3732,15 @@
         {
           "ts": 1797609600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797624000000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797609600000,
+      "last_processed_ts": 1797624000000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -3910,7 +3934,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 5e-05,
+          "rate": -3.10951060068e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -3926,7 +3950,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -0.0001163665964998,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
@@ -3942,7 +3966,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0004403288124784,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -4425,11 +4449,15 @@
         {
           "ts": 1797609600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797624000000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797609600000,
+      "last_processed_ts": 1797624000000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -4623,7 +4651,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": 5e-05,
+          "rate": -3.10951060068e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -4639,7 +4667,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -0.0001163665964998,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
@@ -4655,7 +4683,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0004403288124784,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
