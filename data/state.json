@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-20T08:08:22.659252Z",
+  "updated_at": "2026-12-20T09:12:19.219730Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -534,9 +534,13 @@
         {
           "ts": 1797724800000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1797739200000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1797724800000,
+      "last_processed_ts": 1797739200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -554,7 +558,7 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9796.553767489318,
+      "equity": 9796.527457462442,
       "initial_equity": 10000.0,
       "position": {
         "direction": "long",
@@ -566,7 +570,7 @@
         "stop_price": 1451.1195541036632,
         "r": 106.4704458963368,
         "breakeven_active": false,
-        "funding_total": -0.22880756225813464,
+        "funding_total": -0.2551175891351914,
         "entry_fee": 0.7167253248298793,
         "entry_reason": "收盤突破上軌",
         "stop_mode": "intrabar"
@@ -1102,9 +1106,13 @@
         {
           "ts": 1797724800000,
           "equity": 9786.86
+        },
+        {
+          "ts": 1797739200000,
+          "equity": 9789.7
         }
       ],
-      "last_processed_ts": 1797724800000,
+      "last_processed_ts": 1797739200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -1122,7 +1130,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 10110.423538462132,
+      "equity": 10110.123079393657,
       "initial_equity": 10000.0,
       "position": {
         "direction": "long",
@@ -1134,7 +1142,7 @@
         "stop_price": 58.161689975461705,
         "r": 2.008310024538295,
         "breakeven_active": false,
-        "funding_total": -0.5963548071417171,
+        "funding_total": -0.8968138756165471,
         "entry_fee": 1.5150351945990899,
         "entry_reason": "收盤站上上軌",
         "stop_mode": "intrabar"
@@ -3133,9 +3141,17 @@
         {
           "ts": 1797746400000,
           "equity": 10075.88
+        },
+        {
+          "ts": 1797750000000,
+          "equity": 10084.64
+        },
+        {
+          "ts": 1797753600000,
+          "equity": 10087.16
         }
       ],
-      "last_processed_ts": 1797746400000,
+      "last_processed_ts": 1797753600000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
