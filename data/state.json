@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-21T07:13:04.532672Z",
+  "updated_at": "2026-12-21T08:14:29.345328Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -558,9 +558,13 @@
         {
           "ts": 1797811200000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1797825600000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1797811200000,
+      "last_processed_ts": 1797825600000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -578,23 +582,9 @@
         "channel_mult": 2.5,
         "stop_mult": 2.5
       },
-      "equity": 9796.493191258316,
+      "equity": 9745.93886809001,
       "initial_equity": 10000.0,
-      "position": {
-        "direction": "long",
-        "entry_price": 1557.745759,
-        "entry_ts": 1797652800000,
-        "qty": 0.9202083468228903,
-        "notional": 1433.3073189278657,
-        "initial_stop": 1451.1195541036632,
-        "stop_price": 1451.1195541036632,
-        "r": 106.4704458963368,
-        "breakeven_active": false,
-        "funding_total": -0.28938379326168995,
-        "entry_fee": 0.7167253248298793,
-        "entry_reason": "收盤突破上軌",
-        "stop_mode": "intrabar"
-      },
+      "position": null,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -640,6 +630,21 @@
           "r_multiple": -1.0175,
           "exit_reason": "止損",
           "holding_hours": 12.0
+        },
+        {
+          "entry_ts": 1797652800000,
+          "exit_ts": 1797825600000,
+          "direction": "long",
+          "entry_price": 1557.745759,
+          "exit_price": 1503.559629,
+          "qty": 0.9202083468228903,
+          "gross_pnl": -49.862529,
+          "fee": 1.408519,
+          "funding": -0.289384,
+          "net_pnl": -51.560432,
+          "r_multiple": -0.5263,
+          "exit_reason": "訊號出場",
+          "holding_hours": 48.0
         }
       ],
       "equity_curve": [
@@ -1150,19 +1155,17 @@
         {
           "ts": 1797811200000,
           "equity": 9746.77
+        },
+        {
+          "ts": 1797825600000,
+          "equity": 9745.94
         }
       ],
-      "last_processed_ts": 1797811200000,
-      "pending": {
-        "action": "exit",
-        "stop_distance": null,
-        "stop_mode": "intrabar",
-        "reason": "收盤跌回中軌下方",
-        "exit_reason": "訊號出場"
-      },
+      "last_processed_ts": 1797825600000,
+      "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
-      "max_drawdown_pct": 2.53
+      "max_drawdown_pct": 2.54
     },
     "dualthrust-sol-1h": {
       "id": "dualthrust-sol-1h",
@@ -1176,7 +1179,7 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 10109.946875312758,
+      "equity": 10109.711293582812,
       "initial_equity": 10000.0,
       "position": {
         "direction": "long",
@@ -1188,7 +1191,7 @@
         "stop_price": 58.161689975461705,
         "r": 2.008310024538295,
         "breakeven_active": false,
-        "funding_total": -1.0730179565148918,
+        "funding_total": -1.308599686460999,
         "entry_fee": 1.5150351945990899,
         "entry_reason": "收盤站上上軌",
         "stop_mode": "intrabar"
@@ -3283,9 +3286,13 @@
         {
           "ts": 1797832800000,
           "equity": 10059.79
+        },
+        {
+          "ts": 1797836400000,
+          "equity": 10057.54
         }
       ],
-      "last_processed_ts": 1797832800000,
+      "last_processed_ts": 1797836400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -4078,11 +4085,15 @@
         {
           "ts": 1797782400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797796800000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797782400000,
+      "last_processed_ts": 1797796800000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -4260,7 +4271,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -2.79242743377e-05,
           "ok": true
         },
         "MANA": {
@@ -4276,7 +4287,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.05966765714e-05,
+          "rate": -0.0002927597079343,
           "ok": true
         },
         "PEOPLE": {
@@ -4839,11 +4850,15 @@
         {
           "ts": 1797782400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1797796800000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1797782400000,
+      "last_processed_ts": 1797796800000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -5021,7 +5036,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -2.79242743377e-05,
           "ok": true
         },
         "MANA": {
@@ -5037,7 +5052,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -5.05966765714e-05,
+          "rate": -0.0002927597079343,
           "ok": true
         },
         "PEOPLE": {
