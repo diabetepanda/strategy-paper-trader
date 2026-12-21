@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T21:14:26.833091Z",
+  "updated_at": "2026-12-21T22:14:36.737678Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 44765.0,
+      "mark_price": 44960.4,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -603,7 +603,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1474.25,
+      "mark_price": 1478.86,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1215,7 +1215,7 @@
       "avg_holding_hours": 58.4,
       "position": null,
       "position_status": "空手",
-      "mark_price": 57.1,
+      "mark_price": 57.72,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -3377,9 +3377,13 @@
         {
           "ts": 1797883200000,
           "equity": 10006.53
+        },
+        {
+          "ts": 1797886800000,
+          "equity": 10006.53
         }
       ],
-      "last_processed_ts": 1797883200000,
+      "last_processed_ts": 1797886800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -5108,65 +5112,49 @@
         "slot_pct": 20,
         "leverage": 1
       },
-      "equity": 9672.3,
-      "total_return_pct": -3.28,
-      "win_rate": 20.0,
-      "profit_factor": 0.22,
+      "equity": 9648.69,
+      "total_return_pct": -3.51,
+      "win_rate": 18.8,
+      "profit_factor": 0.18,
       "max_drawdown_pct": 4.66,
-      "trades_count": 15,
-      "trades_per_month": 25.36,
-      "avg_net_pnl": -18.0,
-      "avg_gross_pnl": -16.02,
-      "avg_hold_days": 3.73,
-      "avg_holding_hours": 89.5,
+      "trades_count": 16,
+      "trades_per_month": 23.19,
+      "avg_net_pnl": -21.3,
+      "avg_gross_pnl": -19.33,
+      "avg_hold_days": 3.81,
+      "avg_holding_hours": 91.4,
       "position": null,
       "positions": [
         {
-          "cell_id": "A1_IBS_KRE_20",
-          "coin": "KRE",
-          "market": "KRE",
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
           "strategy": "IBS",
           "direction": "long",
-          "entry_date": "2026-12-14",
-          "entry_ts": 1797282000000,
-          "entry_price": 63.01,
-          "qty": 31.1512,
-          "notional": 1962.84,
-          "mark_price": 61.19,
-          "unrealized_pnl": -57.68,
-          "unrealized_pct": -2.94,
-          "hold_days": 5,
+          "entry_date": "2026-12-21",
+          "entry_ts": 1797886800000,
+          "entry_price": 158.905,
+          "qty": 12.1572,
+          "notional": 1931.84,
+          "mark_price": 158.12,
+          "unrealized_pnl": -10.51,
+          "unrealized_pct": -0.54,
+          "hold_days": 1,
           "max_hold": 5
         }
       ],
       "position_status": "1 / 5 檔持有",
-      "total_leverage": 0.1971,
+      "total_leverage": 0.1992,
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-18",
-        "avail_slots": 5,
-        "exits": [
-          {
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
-            "reason": "持有到期"
-          }
-        ],
-        "entries": [
-          {
-            "rank": 1,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "score": 0.1623,
-            "will_fill": true
-          }
-        ]
+        "date": "2026-12-21",
+        "avail_slots": 4,
+        "exits": [],
+        "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-18",
+      "last_processed_date": "2026-12-21",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -5532,6 +5520,30 @@
           "holding_hours": 96,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_KRE_20",
+          "coin": "KRE",
+          "market": "KRE",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-14",
+          "exit_date": "2026-12-21",
+          "entry_ts": 1797282000000,
+          "exit_ts": 1797886800000,
+          "entry_price": 63.009998,
+          "exit_price": 60.799999,
+          "qty": 31.151216,
+          "notional": 1962.84,
+          "gross_pnl": -68.844159,
+          "fee": 1.928416,
+          "funding": 0.0,
+          "net_pnl": -70.772575,
+          "ret_pct": -3.6056,
+          "hold_days": 5,
+          "holding_hours": 120,
+          "exit_reason": "持有到期",
+          "exit_reason_raw": "max_hold"
         }
       ],
       "equity_curve": [
@@ -5609,9 +5621,14 @@
           "ts": 1797627600000,
           "date": "2026-12-18",
           "equity": 9672.3
+        },
+        {
+          "ts": 1797886800000,
+          "date": "2026-12-21",
+          "equity": 9648.69
         }
       ],
-      "last_processed_ts": 1797627600000,
+      "last_processed_ts": 1797886800000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -5633,65 +5650,49 @@
         "slot_pct": 40,
         "leverage": 2
       },
-      "equity": 9351.16,
-      "total_return_pct": -6.49,
-      "win_rate": 20.0,
-      "profit_factor": 0.22,
+      "equity": 9305.16,
+      "total_return_pct": -6.95,
+      "win_rate": 18.8,
+      "profit_factor": 0.18,
       "max_drawdown_pct": 9.2,
-      "trades_count": 15,
-      "trades_per_month": 25.36,
-      "avg_net_pnl": -35.71,
-      "avg_gross_pnl": -31.79,
-      "avg_hold_days": 3.73,
-      "avg_holding_hours": 89.5,
+      "trades_count": 16,
+      "trades_per_month": 23.19,
+      "avg_net_pnl": -42.16,
+      "avg_gross_pnl": -38.24,
+      "avg_hold_days": 3.81,
+      "avg_holding_hours": 91.4,
       "position": null,
       "positions": [
         {
-          "cell_id": "A1_IBS_KRE_20",
-          "coin": "KRE",
-          "market": "KRE",
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
           "strategy": "IBS",
           "direction": "long",
-          "entry_date": "2026-12-14",
-          "entry_ts": 1797282000000,
-          "entry_price": 63.01,
-          "qty": 61.1297,
-          "notional": 3851.78,
-          "mark_price": 61.19,
-          "unrealized_pnl": -113.18,
-          "unrealized_pct": -2.94,
-          "hold_days": 5,
+          "entry_date": "2026-12-21",
+          "entry_ts": 1797886800000,
+          "entry_price": 158.905,
+          "qty": 23.4743,
+          "notional": 3730.18,
+          "mark_price": 158.12,
+          "unrealized_pnl": -20.29,
+          "unrealized_pct": -0.54,
+          "hold_days": 1,
           "max_hold": 5
         }
       ],
       "position_status": "1 / 5 檔持有",
-      "total_leverage": 0.4,
+      "total_leverage": 0.3989,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-18",
-        "avail_slots": 5,
-        "exits": [
-          {
-            "cell_id": "A1_IBS_KRE_20",
-            "market": "KRE",
-            "strategy": "IBS",
-            "reason": "持有到期"
-          }
-        ],
-        "entries": [
-          {
-            "rank": 1,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "score": 0.1623,
-            "will_fill": true
-          }
-        ]
+        "date": "2026-12-21",
+        "avail_slots": 4,
+        "exits": [],
+        "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-18",
+      "last_processed_date": "2026-12-21",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -6057,6 +6058,30 @@
           "holding_hours": 96,
           "exit_reason": "訊號出場",
           "exit_reason_raw": "signal"
+        },
+        {
+          "cell_id": "A1_IBS_KRE_20",
+          "coin": "KRE",
+          "market": "KRE",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-14",
+          "exit_date": "2026-12-21",
+          "entry_ts": 1797282000000,
+          "exit_ts": 1797886800000,
+          "entry_price": 63.009998,
+          "exit_price": 60.799999,
+          "qty": 61.129709,
+          "notional": 3851.78,
+          "gross_pnl": -135.096602,
+          "fee": 3.784235,
+          "funding": 0.0,
+          "net_pnl": -138.880836,
+          "ret_pct": -3.6056,
+          "hold_days": 5,
+          "holding_hours": 120,
+          "exit_reason": "持有到期",
+          "exit_reason_raw": "max_hold"
         }
       ],
       "equity_curve": [
@@ -6134,9 +6159,14 @@
           "ts": 1797627600000,
           "date": "2026-12-18",
           "equity": 9351.16
+        },
+        {
+          "ts": 1797886800000,
+          "date": "2026-12-21",
+          "equity": 9305.16
         }
       ],
-      "last_processed_ts": 1797627600000,
+      "last_processed_ts": 1797886800000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }
