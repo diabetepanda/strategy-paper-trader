@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T01:12:56.882150Z",
+  "updated_at": "2026-12-23T02:14:18.883484Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 47473.2,
+      "mark_price": 47149.4,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -631,7 +631,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1528.19,
+      "mark_price": 1520.65,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1260,33 +1260,18 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9910.86,
-      "total_return_pct": -0.89,
-      "win_rate": 60.0,
-      "profit_factor": 1.06,
-      "max_drawdown_pct": 4.84,
-      "trades_count": 5,
-      "avg_net_pnl": 1.31,
-      "avg_gross_pnl": 4.85,
-      "avg_holding_hours": 58.4,
-      "position": {
-        "direction": "long",
-        "entry_price": 61.166115999999995,
-        "entry_ts": 1797976800000,
-        "qty": 50.541406,
-        "notional": 3091.42,
-        "mark_price": 59.31,
-        "unrealized_pnl": -93.81,
-        "unrealized_pct": -3.03,
-        "stop_price": 59.180133046321856,
-        "initial_stop": 59.180133046321856,
-        "take_profit": "訊號出場",
-        "r_current": -0.94,
-        "breakeven_active": false,
-        "funding_total": -0.3052
-      },
-      "position_status": "多",
-      "mark_price": 59.31,
+      "equity": 9902.51,
+      "total_return_pct": -0.97,
+      "win_rate": 50.0,
+      "profit_factor": 0.54,
+      "max_drawdown_pct": 4.97,
+      "trades_count": 6,
+      "avg_net_pnl": -16.25,
+      "avg_gross_pnl": -12.74,
+      "avg_holding_hours": 49.17,
+      "position": null,
+      "position_status": "空手",
+      "mark_price": 58.71,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -1362,6 +1347,21 @@
           "r_multiple": -1.0483,
           "exit_reason": "止損",
           "holding_hours": 50.0
+        },
+        {
+          "entry_ts": 1797976800000,
+          "exit_ts": 1797987600000,
+          "direction": "long",
+          "entry_price": 61.166115999999995,
+          "exit_price": 59.17421503301723,
+          "qty": 50.54140587659837,
+          "gross_pnl": -100.673475,
+          "fee": 3.041085,
+          "funding": -0.30522,
+          "net_pnl": -104.01978,
+          "r_multiple": -1.0395,
+          "exit_reason": "止損",
+          "holding_hours": 3.0
         }
       ],
       "equity_curve": [
@@ -3560,9 +3560,13 @@
         {
           "ts": 1797984000000,
           "equity": 9915.92
+        },
+        {
+          "ts": 1797987600000,
+          "equity": 9902.51
         }
       ],
-      "last_processed_ts": 1797984000000,
+      "last_processed_ts": 1797987600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
