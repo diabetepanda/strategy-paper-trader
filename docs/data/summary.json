@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:12:51.042470Z",
+  "updated_at": "2026-12-23T21:26:26.805417Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 47114.9,
+      "mark_price": 46942.3,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -651,7 +651,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1522.48,
+      "mark_price": 1515.23,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1311,7 +1311,7 @@
       "avg_holding_hours": 49.17,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59.31,
+      "mark_price": 58.82,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -5523,13 +5523,13 @@
         "slot_pct": 20,
         "leverage": 1
       },
-      "equity": 9616.84,
-      "total_return_pct": -3.83,
+      "equity": 9636.78,
+      "total_return_pct": -3.63,
       "win_rate": 18.8,
       "profit_factor": 0.18,
       "max_drawdown_pct": 4.66,
       "trades_count": 16,
-      "trades_per_month": 22.14,
+      "trades_per_month": 21.17,
       "avg_net_pnl": -21.3,
       "avg_gross_pnl": -19.33,
       "avg_hold_days": 3.81,
@@ -5547,25 +5547,32 @@
           "entry_price": 158.905,
           "qty": 12.1572,
           "notional": 1931.84,
-          "mark_price": 155.5,
-          "unrealized_pnl": -42.36,
-          "unrealized_pct": -2.19,
-          "hold_days": 2,
+          "mark_price": 157.14,
+          "unrealized_pnl": -22.42,
+          "unrealized_pct": -1.16,
+          "hold_days": 3,
           "max_hold": 5
         }
       ],
       "position_status": "1 / 5 檔持有",
-      "total_leverage": 0.1966,
+      "total_leverage": 0.1982,
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-22",
-        "avail_slots": 4,
-        "exits": [],
+        "date": "2026-12-23",
+        "avail_slots": 5,
+        "exits": [
+          {
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          }
+        ],
         "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-22",
+      "last_processed_date": "2026-12-23",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -6042,9 +6049,14 @@
           "ts": 1797973200000,
           "date": "2026-12-22",
           "equity": 9616.84
+        },
+        {
+          "ts": 1798059600000,
+          "date": "2026-12-23",
+          "equity": 9636.78
         }
       ],
-      "last_processed_ts": 1797973200000,
+      "last_processed_ts": 1798059600000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -6066,13 +6078,13 @@
         "slot_pct": 40,
         "leverage": 2
       },
-      "equity": 9243.66,
-      "total_return_pct": -7.56,
+      "equity": 9282.16,
+      "total_return_pct": -7.18,
       "win_rate": 18.8,
       "profit_factor": 0.18,
       "max_drawdown_pct": 9.2,
       "trades_count": 16,
-      "trades_per_month": 22.14,
+      "trades_per_month": 21.17,
       "avg_net_pnl": -42.16,
       "avg_gross_pnl": -38.24,
       "avg_hold_days": 3.81,
@@ -6090,25 +6102,32 @@
           "entry_price": 158.905,
           "qty": 23.4743,
           "notional": 3730.18,
-          "mark_price": 155.5,
-          "unrealized_pnl": -81.8,
-          "unrealized_pct": -2.19,
-          "hold_days": 2,
+          "mark_price": 157.14,
+          "unrealized_pnl": -43.3,
+          "unrealized_pct": -1.16,
+          "hold_days": 3,
           "max_hold": 5
         }
       ],
       "position_status": "1 / 5 檔持有",
-      "total_leverage": 0.3949,
+      "total_leverage": 0.3974,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-22",
-        "avail_slots": 4,
-        "exits": [],
+        "date": "2026-12-23",
+        "avail_slots": 5,
+        "exits": [
+          {
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "reason": "訊號出場"
+          }
+        ],
         "entries": []
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-22",
+      "last_processed_date": "2026-12-23",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -6585,9 +6604,14 @@
           "ts": 1797973200000,
           "date": "2026-12-22",
           "equity": 9243.66
+        },
+        {
+          "ts": 1798059600000,
+          "date": "2026-12-23",
+          "equity": 9282.16
         }
       ],
-      "last_processed_ts": 1797973200000,
+      "last_processed_ts": 1798059600000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }
