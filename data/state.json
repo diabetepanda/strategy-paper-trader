@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-24T18:12:19.570439Z",
+  "updated_at": "2026-12-24T19:14:20.828434Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -1339,23 +1339,9 @@
         "atr_period": 14,
         "stop_mult": 2.5
       },
-      "equity": 9900.526887370817,
+      "equity": 9798.790744370854,
       "initial_equity": 10000.0,
-      "position": {
-        "direction": "long",
-        "entry_price": 61.476147,
-        "entry_ts": 1798131600000,
-        "qty": 64.39121290158224,
-        "notional": 3958.12785706026,
-        "initial_stop": 59.932133930550265,
-        "stop_price": 59.932133930550265,
-        "r": 1.5378660694497364,
-        "breakeven_active": false,
-        "funding_total": 0.0,
-        "entry_fee": 1.979261834922983,
-        "entry_reason": "收盤站上上軌",
-        "stop_mode": "intrabar"
-      },
+      "position": null,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -1446,6 +1432,21 @@
           "r_multiple": -1.0395,
           "exit_reason": "止損",
           "holding_hours": 3.0
+        },
+        {
+          "entry_ts": 1798131600000,
+          "exit_ts": 1798135200000,
+          "direction": "long",
+          "entry_price": 61.476147,
+          "exit_price": 59.92614071715721,
+          "qty": 64.39121290158224,
+          "gross_pnl": -99.806785,
+          "fee": 3.90862,
+          "funding": 0.0,
+          "net_pnl": -103.715405,
+          "r_multiple": -1.0474,
+          "exit_reason": "止損",
+          "holding_hours": 1.0
         }
       ],
       "equity_curve": [
@@ -3808,13 +3809,17 @@
         {
           "ts": 1798131600000,
           "equity": 9877.59
+        },
+        {
+          "ts": 1798135200000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798131600000,
+      "last_processed_ts": 1798135200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
-      "max_drawdown_pct": 5.21
+      "max_drawdown_pct": 5.97
     },
     "g1l-12h": {
       "id": "g1l-12h",
