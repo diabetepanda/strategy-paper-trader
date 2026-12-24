@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-24T21:13:51.814436Z",
+  "updated_at": "2026-12-24T22:13:57.502894Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -3829,9 +3829,13 @@
         {
           "ts": 1798142400000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798146000000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798142400000,
+      "last_processed_ts": 1798146000000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -5848,27 +5852,10 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 9659.200664317996,
+      "equity": 9639.953436582897,
       "initial_equity": 10000.0,
-      "positions": {
-        "A1_IBS_XBI_20": {
-          "cell_id": "A1_IBS_XBI_20",
-          "market": "XBI",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-21",
-          "entry_ts": 1797886800000,
-          "entry_open": 158.90499877929688,
-          "notional": 1931.8401328635991,
-          "units": 12.157201772782061,
-          "entry_fee": 0.9659200664317996,
-          "hold_days": 3,
-          "last_close": 157.13999938964844
-        }
-      },
-      "pending_exits": {
-        "A1_IBS_XBI_20": "signal"
-      },
+      "positions": {},
+      "pending_exits": {},
       "pending_entries": [],
       "trades": [
         {
@@ -6254,6 +6241,30 @@
           "holding_hours": 120,
           "exit_reason": "持有到期",
           "exit_reason_raw": "max_hold"
+        },
+        {
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-21",
+          "exit_date": "2026-12-24",
+          "entry_ts": 1797886800000,
+          "exit_ts": 1798146000000,
+          "entry_price": 158.904999,
+          "exit_price": 157.479996,
+          "qty": 12.157202,
+          "notional": 1931.84,
+          "gross_pnl": -17.32405,
+          "fee": 1.923178,
+          "funding": 0.0,
+          "net_pnl": -19.247228,
+          "ret_pct": -0.9963,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -6346,24 +6357,22 @@
           "ts": 1798059600000,
           "date": "2026-12-23",
           "equity": 9636.78
+        },
+        {
+          "ts": 1798146000000,
+          "date": "2026-12-24",
+          "equity": 9639.95
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 4.66,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-23",
-      "last_processed_ts": 1798059600000,
+      "last_processed_date": "2026-12-24",
+      "last_processed_ts": 1798146000000,
       "today_signals": {
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "avail_slots": 5,
-        "exits": [
-          {
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          }
-        ],
+        "exits": [],
         "entries": []
       },
       "skipped_tickers": [],
@@ -6381,27 +6390,10 @@
         "max_pos": 5,
         "cost_bps": 5.0
       },
-      "equity": 9325.45675398005,
+      "equity": 9288.29235578285,
       "initial_equity": 10000.0,
-      "positions": {
-        "A1_IBS_XBI_20": {
-          "cell_id": "A1_IBS_XBI_20",
-          "market": "XBI",
-          "strategy": "IBS",
-          "max_hold": 5,
-          "entry_date": "2026-12-21",
-          "entry_ts": 1797886800000,
-          "entry_open": 158.90499877929688,
-          "notional": 3730.1827015920203,
-          "units": 23.474294265423772,
-          "entry_fee": 1.8650913507960103,
-          "hold_days": 3,
-          "last_close": 157.13999938964844
-        }
-      },
-      "pending_exits": {
-        "A1_IBS_XBI_20": "signal"
-      },
+      "positions": {},
+      "pending_exits": {},
       "pending_entries": [],
       "trades": [
         {
@@ -6787,6 +6779,30 @@
           "holding_hours": 120,
           "exit_reason": "持有到期",
           "exit_reason_raw": "max_hold"
+        },
+        {
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-21",
+          "exit_date": "2026-12-24",
+          "entry_ts": 1797886800000,
+          "exit_ts": 1798146000000,
+          "entry_price": 158.904999,
+          "exit_price": 157.479996,
+          "qty": 23.474294,
+          "notional": 3730.18,
+          "gross_pnl": -33.450941,
+          "fee": 3.713457,
+          "funding": 0.0,
+          "net_pnl": -37.164398,
+          "ret_pct": -0.9963,
+          "hold_days": 3,
+          "holding_hours": 72,
+          "exit_reason": "訊號出場",
+          "exit_reason_raw": "signal"
         }
       ],
       "equity_curve": [
@@ -6879,24 +6895,22 @@
           "ts": 1798059600000,
           "date": "2026-12-23",
           "equity": 9282.16
+        },
+        {
+          "ts": 1798146000000,
+          "date": "2026-12-24",
+          "equity": 9288.29
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 9.2,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-23",
-      "last_processed_ts": 1798059600000,
+      "last_processed_date": "2026-12-24",
+      "last_processed_ts": 1798146000000,
       "today_signals": {
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "avail_slots": 5,
-        "exits": [
-          {
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
-            "strategy": "IBS",
-            "reason": "訊號出場"
-          }
-        ],
+        "exits": [],
         "entries": []
       },
       "skipped_tickers": [],
