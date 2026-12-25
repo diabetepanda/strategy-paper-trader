@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:13:54.712730Z",
+  "updated_at": "2026-12-25T00:12:45.642945Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 49073.8,
+      "mark_price": 49134.5,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -650,9 +650,13 @@
         {
           "ts": 1798128000000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1798142400000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1798128000000,
+      "last_processed_ts": 1798142400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -675,7 +679,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1558.44,
+      "mark_price": 1558.09,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1334,9 +1338,13 @@
         {
           "ts": 1798128000000,
           "equity": 9745.94
+        },
+        {
+          "ts": 1798142400000,
+          "equity": 9745.94
         }
       ],
-      "last_processed_ts": 1798128000000,
+      "last_processed_ts": 1798142400000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1359,7 +1367,7 @@
       "avg_holding_hours": 42.29,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60.93,
+      "mark_price": 61.13,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -3847,9 +3855,13 @@
         {
           "ts": 1798149600000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798153200000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798149600000,
+      "last_processed_ts": 1798153200000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -3905,8 +3917,8 @@
         "ICP",
         "CFX",
         "ATOM",
-        "SAND",
-        "GALA"
+        "GALA",
+        "SAND"
       ],
       "altseason_on": null,
       "funding_status": {},
@@ -4111,10 +4123,14 @@
         {
           "ts": 1798070400000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798113600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798070400000,
-      "candles_count": 99,
+      "last_processed_ts": 1798113600000,
+      "candles_count": 100,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -4169,8 +4185,8 @@
         "ICP",
         "CFX",
         "ATOM",
-        "SAND",
-        "GALA"
+        "GALA",
+        "SAND"
       ],
       "altseason_on": true,
       "funding_status": {
@@ -4303,7 +4319,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 1.3453498656e-05,
           "ok": true
         },
         "CFX": {
@@ -4319,7 +4335,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0002905317951528,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -4916,9 +4932,13 @@
         {
           "ts": 1798099200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798113600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798099200000,
+      "last_processed_ts": 1798113600000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -4974,8 +4994,8 @@
         "ICP",
         "CFX",
         "ATOM",
-        "SAND",
-        "GALA"
+        "GALA",
+        "SAND"
       ],
       "altseason_on": true,
       "funding_status": {
@@ -5108,7 +5128,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 1.3453498656e-05,
           "ok": true
         },
         "CFX": {
@@ -5124,7 +5144,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": 0.0002905317951528,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -5721,9 +5741,13 @@
         {
           "ts": 1798099200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798113600000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798099200000,
+      "last_processed_ts": 1798113600000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
