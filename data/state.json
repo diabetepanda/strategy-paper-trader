@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-26T15:14:14.553807Z",
+  "updated_at": "2026-12-26T16:12:29.762161Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -686,9 +686,13 @@
         {
           "ts": 1798272000000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1798286400000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1798272000000,
+      "last_processed_ts": 1798286400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10470.48,
@@ -1407,9 +1411,13 @@
         {
           "ts": 1798272000000,
           "equity": 9745.94
+        },
+        {
+          "ts": 1798286400000,
+          "equity": 9745.94
         }
       ],
-      "last_processed_ts": 1798272000000,
+      "last_processed_ts": 1798286400000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10000.0,
@@ -4077,9 +4085,13 @@
         {
           "ts": 1798293600000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798297200000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798293600000,
+      "last_processed_ts": 1798297200000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -5044,11 +5056,15 @@
         {
           "ts": 1798243200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798257600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1798243200000,
+      "last_processed_ts": 1798257600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -5226,7 +5242,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -8.43256984535e-05,
           "ok": true
         },
         "MANA": {
@@ -5242,7 +5258,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001200246928792,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -5258,7 +5274,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -9.20836848375e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
@@ -5274,7 +5290,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": -8.1377169704e-06,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
@@ -5933,11 +5949,15 @@
         {
           "ts": 1798243200000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798257600000,
+          "equity": 10000.0
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 0.0,
-      "last_processed_ts": 1798243200000,
+      "last_processed_ts": 1798257600000,
       "pending": {},
       "ctx": {},
       "filter_on": false,
@@ -6115,7 +6135,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -8.43256984535e-05,
           "ok": true
         },
         "MANA": {
@@ -6131,7 +6151,7 @@
           "ok": true
         },
         "KSM": {
-          "rate": -0.0001200246928792,
+          "rate": 5e-05,
           "ok": true
         },
         "PEOPLE": {
@@ -6147,7 +6167,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": -9.20836848375e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CFX": {
@@ -6163,7 +6183,7 @@
           "ok": true
         },
         "TRB": {
-          "rate": -8.1377169704e-06,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
