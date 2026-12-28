@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:14:50.371752Z",
+  "updated_at": "2026-12-28T22:12:46.575773Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 48646.8,
+      "mark_price": 48627.0,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -771,7 +771,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1555.33,
+      "mark_price": 1555.32,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1551,7 +1551,7 @@
       "avg_holding_hours": 42.29,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59.3,
+      "mark_price": 59.21,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -4415,9 +4415,13 @@
         {
           "ts": 1798488000000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798491600000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798488000000,
+      "last_processed_ts": 1798491600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -6544,25 +6548,34 @@
       "profit_factor": 0.17,
       "max_drawdown_pct": 4.66,
       "trades_count": 17,
-      "trades_per_month": 21.56,
+      "trades_per_month": 18.48,
       "avg_net_pnl": -21.18,
       "avg_gross_pnl": -19.21,
       "avg_hold_days": 3.76,
       "avg_holding_hours": 90.2,
       "position": null,
       "positions": [],
-      "position_status": "空手",
+      "position_status": "空手 · 今日買進訊號 1 筆",
       "total_leverage": 0.0,
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "avail_slots": 5,
         "exits": [],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-24",
+      "last_processed_date": "2026-12-28",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -7073,9 +7086,14 @@
           "ts": 1798146000000,
           "date": "2026-12-24",
           "equity": 9639.95
+        },
+        {
+          "ts": 1798491600000,
+          "date": "2026-12-28",
+          "equity": 9639.95
         }
       ],
-      "last_processed_ts": 1798146000000,
+      "last_processed_ts": 1798491600000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -7103,25 +7121,34 @@
       "profit_factor": 0.17,
       "max_drawdown_pct": 9.2,
       "trades_count": 17,
-      "trades_per_month": 21.56,
+      "trades_per_month": 18.48,
       "avg_net_pnl": -41.87,
       "avg_gross_pnl": -37.96,
       "avg_hold_days": 3.76,
       "avg_holding_hours": 90.2,
       "position": null,
       "positions": [],
-      "position_status": "空手",
+      "position_status": "空手 · 今日買進訊號 1 筆",
       "total_leverage": 0.0,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "avail_slots": 5,
         "exits": [],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-24",
+      "last_processed_date": "2026-12-28",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -7632,9 +7659,14 @@
           "ts": 1798146000000,
           "date": "2026-12-24",
           "equity": 9288.29
+        },
+        {
+          "ts": 1798491600000,
+          "date": "2026-12-28",
+          "equity": 9288.29
         }
       ],
-      "last_processed_ts": 1798146000000,
+      "last_processed_ts": 1798491600000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }

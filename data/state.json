@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-11-30T05:26:14.375847Z",
-  "updated_at": "2026-12-28T21:14:50.371734Z",
+  "updated_at": "2026-12-28T22:12:46.575765Z",
   "accounts": {
     "keltner-btc-4h": {
       "id": "keltner-btc-4h",
@@ -4405,9 +4405,13 @@
         {
           "ts": 1798488000000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798491600000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798488000000,
+      "last_processed_ts": 1798491600000,
       "pending": null,
       "ctx": {},
       "peak_equity": 10420.63,
@@ -6652,7 +6656,12 @@
       "initial_equity": 10000.0,
       "positions": {},
       "pending_exits": {},
-      "pending_entries": [],
+      "pending_entries": [
+        [
+          0.1622842534281871,
+          "A1_IBS_XBI_20"
+        ]
+      ],
       "trades": [
         {
           "cell_id": "A1_IBS_XLB_20",
@@ -7158,18 +7167,32 @@
           "ts": 1798146000000,
           "date": "2026-12-24",
           "equity": 9639.95
+        },
+        {
+          "ts": 1798491600000,
+          "date": "2026-12-28",
+          "equity": 9639.95
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 4.66,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-24",
-      "last_processed_ts": 1798146000000,
+      "last_processed_date": "2026-12-28",
+      "last_processed_ts": 1798491600000,
       "today_signals": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "avail_slots": 5,
         "exits": [],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
@@ -7190,7 +7213,12 @@
       "initial_equity": 10000.0,
       "positions": {},
       "pending_exits": {},
-      "pending_entries": [],
+      "pending_entries": [
+        [
+          0.1622842534281871,
+          "A1_IBS_XBI_20"
+        ]
+      ],
       "trades": [
         {
           "cell_id": "A1_IBS_XLB_20",
@@ -7696,18 +7724,32 @@
           "ts": 1798146000000,
           "date": "2026-12-24",
           "equity": 9288.29
+        },
+        {
+          "ts": 1798491600000,
+          "date": "2026-12-28",
+          "equity": 9288.29
         }
       ],
       "peak_equity": 10000.0,
       "max_drawdown_pct": 9.2,
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-24",
-      "last_processed_ts": 1798146000000,
+      "last_processed_date": "2026-12-28",
+      "last_processed_ts": 1798491600000,
       "today_signals": {
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "avail_slots": 5,
         "exits": [],
-        "entries": []
+        "entries": [
+          {
+            "rank": 1,
+            "cell_id": "A1_IBS_XBI_20",
+            "market": "XBI",
+            "strategy": "IBS",
+            "score": 0.1623,
+            "will_fill": true
+          }
+        ]
       },
       "skipped_tickers": [],
       "blown": false
