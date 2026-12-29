@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:14:24.673938Z",
+  "updated_at": "2026-12-29T22:13:14.500595Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 47982.1,
+      "mark_price": 48061.2,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -795,7 +795,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1534.46,
+      "mark_price": 1538.06,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1599,7 +1599,7 @@
       "avg_holding_hours": 42.29,
       "position": null,
       "position_status": "空手",
-      "mark_price": 59.0,
+      "mark_price": 59.25,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -4559,9 +4559,13 @@
         {
           "ts": 1798574400000,
           "equity": 9798.79
+        },
+        {
+          "ts": 1798578000000,
+          "equity": 9798.79
         }
       ],
-      "last_processed_ts": 1798574400000,
+      "last_processed_ts": 1798578000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -6738,40 +6742,74 @@
         "slot_pct": 20,
         "leverage": 1
       },
-      "equity": 9639.95,
-      "total_return_pct": -3.6,
+      "equity": 9636.13,
+      "total_return_pct": -3.64,
       "win_rate": 17.6,
       "profit_factor": 0.17,
       "max_drawdown_pct": 4.66,
       "trades_count": 17,
-      "trades_per_month": 18.48,
+      "trades_per_month": 17.84,
       "avg_net_pnl": -21.18,
       "avg_gross_pnl": -19.21,
       "avg_hold_days": 3.76,
       "avg_holding_hours": 90.2,
       "position": null,
-      "positions": [],
-      "position_status": "空手 · 今日買進訊號 1 筆",
-      "total_leverage": 0.0,
+      "positions": [
+        {
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-29",
+          "entry_ts": 1798578000000,
+          "entry_price": 154.95,
+          "qty": 12.4427,
+          "notional": 1927.99,
+          "mark_price": 154.72,
+          "unrealized_pnl": -3.83,
+          "unrealized_pct": -0.2,
+          "hold_days": 1,
+          "max_hold": 5
+        }
+      ],
+      "position_status": "1 / 5 檔持有",
+      "total_leverage": 0.1998,
       "max_pos": 5,
       "leverage_target": 1.0,
       "today_signals": {
-        "date": "2026-12-28",
-        "avail_slots": 5,
+        "date": "2026-12-29",
+        "avail_slots": 4,
         "exits": [],
         "entries": [
           {
             "rank": 1,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
+            "cell_id": "A2_IBS_SMH_25",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.1736,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "A2_IBS_SMH_30",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.1736,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "BASE_SMH_IBS",
+            "market": "SMH",
             "strategy": "IBS",
-            "score": 0.1623,
+            "score": 0.1736,
             "will_fill": true
           }
         ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-28",
+      "last_processed_date": "2026-12-29",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -7287,9 +7325,14 @@
           "ts": 1798491600000,
           "date": "2026-12-28",
           "equity": 9639.95
+        },
+        {
+          "ts": 1798578000000,
+          "date": "2026-12-29",
+          "equity": 9636.13
         }
       ],
-      "last_processed_ts": 1798491600000,
+      "last_processed_ts": 1798578000000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     },
@@ -7311,40 +7354,74 @@
         "slot_pct": 40,
         "leverage": 2
       },
-      "equity": 9288.29,
-      "total_return_pct": -7.12,
+      "equity": 9280.92,
+      "total_return_pct": -7.19,
       "win_rate": 17.6,
       "profit_factor": 0.17,
       "max_drawdown_pct": 9.2,
       "trades_count": 17,
-      "trades_per_month": 18.48,
+      "trades_per_month": 17.84,
       "avg_net_pnl": -41.87,
       "avg_gross_pnl": -37.96,
       "avg_hold_days": 3.76,
       "avg_holding_hours": 90.2,
       "position": null,
-      "positions": [],
-      "position_status": "空手 · 今日買進訊號 1 筆",
-      "total_leverage": 0.0,
+      "positions": [
+        {
+          "cell_id": "A1_IBS_XBI_20",
+          "coin": "XBI",
+          "market": "XBI",
+          "strategy": "IBS",
+          "direction": "long",
+          "entry_date": "2026-12-29",
+          "entry_ts": 1798578000000,
+          "entry_price": 154.95,
+          "qty": 23.9775,
+          "notional": 3715.32,
+          "mark_price": 154.72,
+          "unrealized_pnl": -7.37,
+          "unrealized_pct": -0.2,
+          "hold_days": 1,
+          "max_hold": 5
+        }
+      ],
+      "position_status": "1 / 5 檔持有",
+      "total_leverage": 0.3997,
       "max_pos": 5,
       "leverage_target": 2.0,
       "today_signals": {
-        "date": "2026-12-28",
-        "avail_slots": 5,
+        "date": "2026-12-29",
+        "avail_slots": 4,
         "exits": [],
         "entries": [
           {
             "rank": 1,
-            "cell_id": "A1_IBS_XBI_20",
-            "market": "XBI",
+            "cell_id": "A2_IBS_SMH_25",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.1736,
+            "will_fill": true
+          },
+          {
+            "rank": 2,
+            "cell_id": "A2_IBS_SMH_30",
+            "market": "SMH",
+            "strategy": "IBS_Relax",
+            "score": 0.1736,
+            "will_fill": true
+          },
+          {
+            "rank": 3,
+            "cell_id": "BASE_SMH_IBS",
+            "market": "SMH",
             "strategy": "IBS",
-            "score": 0.1623,
+            "score": 0.1736,
             "will_fill": true
           }
         ]
       },
       "start_date": "2026-11-30",
-      "last_processed_date": "2026-12-28",
+      "last_processed_date": "2026-12-29",
       "skipped_tickers": [],
       "universe_count": 16,
       "available_tickers": 16,
@@ -7860,9 +7937,14 @@
           "ts": 1798491600000,
           "date": "2026-12-28",
           "equity": 9288.29
+        },
+        {
+          "ts": 1798578000000,
+          "date": "2026-12-29",
+          "equity": 9280.92
         }
       ],
-      "last_processed_ts": 1798491600000,
+      "last_processed_ts": 1798578000000,
       "warmup_ok": true,
       "peak_equity": 10000.0
     }
