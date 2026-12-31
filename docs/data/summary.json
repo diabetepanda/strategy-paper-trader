@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:14:08.640728Z",
+  "updated_at": "2026-12-31T20:14:56.801426Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 49188.6,
+      "mark_price": 49285.0,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -814,9 +814,13 @@
         {
           "ts": 1798718400000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1798732800000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1798718400000,
+      "last_processed_ts": 1798732800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -839,7 +843,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1581.94,
+      "mark_price": 1589.65,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1662,9 +1666,13 @@
         {
           "ts": 1798718400000,
           "equity": 9745.94
+        },
+        {
+          "ts": 1798732800000,
+          "equity": 9745.94
         }
       ],
-      "last_processed_ts": 1798718400000,
+      "last_processed_ts": 1798732800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1676,18 +1684,33 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9593.79,
-      "total_return_pct": -4.06,
+      "equity": 9577.08,
+      "total_return_pct": -4.23,
       "win_rate": 33.3,
       "profit_factor": 0.22,
-      "max_drawdown_pct": 7.93,
+      "max_drawdown_pct": 8.11,
       "trades_count": 9,
       "avg_net_pnl": -45.13,
       "avg_gross_pnl": -41.42,
       "avg_holding_hours": 34.0,
-      "position": null,
-      "position_status": "空手",
-      "mark_price": 59.19,
+      "position": {
+        "direction": "short",
+        "entry_price": 59.114087999999995,
+        "entry_ts": 1798743600000,
+        "qty": 49.804783,
+        "notional": 2944.16,
+        "mark_price": 59.42,
+        "unrealized_pnl": -15.24,
+        "unrealized_pct": -0.52,
+        "stop_price": 61.04627880031356,
+        "initial_stop": 61.04627880031356,
+        "take_profit": "訊號出場",
+        "r_current": -0.16,
+        "breakeven_active": false,
+        "funding_total": 0.0
+      },
+      "position_status": "空",
+      "mark_price": 59.42,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -4861,9 +4884,13 @@
         {
           "ts": 1798740000000,
           "equity": 9593.79
+        },
+        {
+          "ts": 1798743600000,
+          "equity": 9575.59
         }
       ],
-      "last_processed_ts": 1798740000000,
+      "last_processed_ts": 1798743600000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -5245,11 +5272,11 @@
       "altseason_on": true,
       "funding_status": {
         "BTC": {
-          "rate": 1.71945751399e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "ETH": {
-          "rate": 5.70900799552e-05,
+          "rate": 4.43586625125e-05,
           "ok": true
         },
         "SOL": {
@@ -5261,7 +5288,7 @@
           "ok": true
         },
         "XRP": {
-          "rate": 3.62270449931e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "DOGE": {
@@ -5273,23 +5300,23 @@
           "ok": true
         },
         "AVAX": {
-          "rate": 5.68555451781e-05,
+          "rate": -1.40874914086e-05,
           "ok": true
         },
         "LINK": {
-          "rate": 0.0001,
+          "rate": -8.0682644898e-06,
           "ok": true
         },
         "LTC": {
-          "rate": 4.25608591773e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "TRX": {
-          "rate": 8.57560638388e-05,
+          "rate": 3.76400636346e-05,
           "ok": true
         },
         "DOT": {
-          "rate": 0.0001,
+          "rate": 2.7364352515e-05,
           "ok": true
         },
         "BCH": {
@@ -5297,39 +5324,39 @@
           "ok": true
         },
         "ATOM": {
-          "rate": 2.04082890081e-05,
+          "rate": -5.29529630503e-05,
           "ok": true
         },
         "NEAR": {
-          "rate": 0.0001,
+          "rate": 2.09225458216e-05,
           "ok": true
         },
         "FIL": {
-          "rate": 4.12661914954e-05,
+          "rate": -7.40495386e-07,
           "ok": true
         },
         "ETC": {
-          "rate": 3.88496922804e-05,
+          "rate": -1.5381068613e-06,
           "ok": true
         },
         "UNI": {
-          "rate": 0.0001,
+          "rate": 8.98461509955e-05,
           "ok": true
         },
         "APT": {
-          "rate": -6.08478334447e-05,
+          "rate": 9.3179594725e-06,
           "ok": true
         },
         "OP": {
-          "rate": 0.0001,
+          "rate": 5.7595982317e-06,
           "ok": true
         },
         "XLM": {
-          "rate": 4.5303619329e-06,
+          "rate": -3.2832548471e-05,
           "ok": true
         },
         "HBAR": {
-          "rate": 0.0001,
+          "rate": 7.92361033409e-05,
           "ok": true
         },
         "AAVE": {
@@ -5341,11 +5368,11 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -0.000187329510544,
           "ok": true
         },
         "MANA": {
-          "rate": 0.0001,
+          "rate": -0.0002514842426576,
           "ok": true
         },
         "AXS": {
@@ -5353,7 +5380,7 @@
           "ok": true
         },
         "ALGO": {
-          "rate": -0.0001658505512891,
+          "rate": -8.81365087064e-05,
           "ok": true
         },
         "KSM": {
@@ -5361,11 +5388,11 @@
           "ok": true
         },
         "PEOPLE": {
-          "rate": 4.6552360848e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "SHIB": {
-          "rate": 0.0001,
+          "rate": -0.000164266838194,
           "ok": true
         },
         "ICP": {
@@ -5377,31 +5404,31 @@
           "ok": true
         },
         "CFX": {
-          "rate": 5.2022385436e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "BAT": {
-          "rate": -2.7717280036e-06,
+          "rate": -0.0004578938961512,
           "ok": true
         },
         "DYDX": {
-          "rate": 8.82307699443e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "TRB": {
-          "rate": 0.0001412593798265,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
-          "rate": -0.0005872186847165,
+          "rate": -0.0002968610884722,
           "ok": true
         },
         "IOST": {
-          "rate": -3.39476751407e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
-          "rate": 0.0001,
+          "rate": 6.89342221894e-05,
           "ok": true
         }
       },
@@ -6150,9 +6177,13 @@
         {
           "ts": 1798689600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798704000000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798689600000,
+      "last_processed_ts": 1798704000000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -6214,11 +6245,11 @@
       "altseason_on": true,
       "funding_status": {
         "BTC": {
-          "rate": 1.71945751399e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "ETH": {
-          "rate": 5.70900799552e-05,
+          "rate": 4.43586625125e-05,
           "ok": true
         },
         "SOL": {
@@ -6230,7 +6261,7 @@
           "ok": true
         },
         "XRP": {
-          "rate": 3.62270449931e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "DOGE": {
@@ -6242,23 +6273,23 @@
           "ok": true
         },
         "AVAX": {
-          "rate": 5.68555451781e-05,
+          "rate": -1.40874914086e-05,
           "ok": true
         },
         "LINK": {
-          "rate": 0.0001,
+          "rate": -8.0682644898e-06,
           "ok": true
         },
         "LTC": {
-          "rate": 4.25608591773e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "TRX": {
-          "rate": 8.57560638388e-05,
+          "rate": 3.76400636346e-05,
           "ok": true
         },
         "DOT": {
-          "rate": 0.0001,
+          "rate": 2.7364352515e-05,
           "ok": true
         },
         "BCH": {
@@ -6266,39 +6297,39 @@
           "ok": true
         },
         "ATOM": {
-          "rate": 2.04082890081e-05,
+          "rate": -5.29529630503e-05,
           "ok": true
         },
         "NEAR": {
-          "rate": 0.0001,
+          "rate": 2.09225458216e-05,
           "ok": true
         },
         "FIL": {
-          "rate": 4.12661914954e-05,
+          "rate": -7.40495386e-07,
           "ok": true
         },
         "ETC": {
-          "rate": 3.88496922804e-05,
+          "rate": -1.5381068613e-06,
           "ok": true
         },
         "UNI": {
-          "rate": 0.0001,
+          "rate": 8.98461509955e-05,
           "ok": true
         },
         "APT": {
-          "rate": -6.08478334447e-05,
+          "rate": 9.3179594725e-06,
           "ok": true
         },
         "OP": {
-          "rate": 0.0001,
+          "rate": 5.7595982317e-06,
           "ok": true
         },
         "XLM": {
-          "rate": 4.5303619329e-06,
+          "rate": -3.2832548471e-05,
           "ok": true
         },
         "HBAR": {
-          "rate": 0.0001,
+          "rate": 7.92361033409e-05,
           "ok": true
         },
         "AAVE": {
@@ -6310,11 +6341,11 @@
           "ok": true
         },
         "SAND": {
-          "rate": 5e-05,
+          "rate": -0.000187329510544,
           "ok": true
         },
         "MANA": {
-          "rate": 0.0001,
+          "rate": -0.0002514842426576,
           "ok": true
         },
         "AXS": {
@@ -6322,7 +6353,7 @@
           "ok": true
         },
         "ALGO": {
-          "rate": -0.0001658505512891,
+          "rate": -8.81365087064e-05,
           "ok": true
         },
         "KSM": {
@@ -6330,11 +6361,11 @@
           "ok": true
         },
         "PEOPLE": {
-          "rate": 4.6552360848e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "SHIB": {
-          "rate": 0.0001,
+          "rate": -0.000164266838194,
           "ok": true
         },
         "ICP": {
@@ -6346,31 +6377,31 @@
           "ok": true
         },
         "CFX": {
-          "rate": 5.2022385436e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "BAT": {
-          "rate": -2.7717280036e-06,
+          "rate": -0.0004578938961512,
           "ok": true
         },
         "DYDX": {
-          "rate": 8.82307699443e-05,
+          "rate": 0.0001,
           "ok": true
         },
         "TRB": {
-          "rate": 0.0001412593798265,
+          "rate": 5e-05,
           "ok": true
         },
         "GALA": {
-          "rate": -0.0005872186847165,
+          "rate": -0.0002968610884722,
           "ok": true
         },
         "IOST": {
-          "rate": -3.39476751407e-05,
+          "rate": 5e-05,
           "ok": true
         },
         "CHZ": {
-          "rate": 0.0001,
+          "rate": 6.89342221894e-05,
           "ok": true
         }
       },
@@ -7119,9 +7150,13 @@
         {
           "ts": 1798689600000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798704000000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798689600000,
+      "last_processed_ts": 1798704000000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
