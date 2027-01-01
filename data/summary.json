@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T14:14:17.941295Z",
+  "updated_at": "2027-01-01T15:14:17.229341Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 49488.7,
+      "mark_price": 48924.8,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -859,7 +859,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1619.53,
+      "mark_price": 1609.08,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1727,7 +1727,7 @@
       "avg_holding_hours": 32.4,
       "position": null,
       "position_status": "空手",
-      "mark_price": 60.97,
+      "mark_price": 60.45,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -4992,9 +4992,13 @@
         {
           "ts": 1798808400000,
           "equity": 9494.36
+        },
+        {
+          "ts": 1798812000000,
+          "equity": 9494.36
         }
       ],
-      "last_processed_ts": 1798808400000,
+      "last_processed_ts": 1798812000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
