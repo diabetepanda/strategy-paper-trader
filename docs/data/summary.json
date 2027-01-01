@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T07:14:21.197995Z",
+  "updated_at": "2027-01-01T08:13:43.832109Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 49349.8,
+      "mark_price": 49386.0,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -826,9 +826,13 @@
         {
           "ts": 1798761600000,
           "equity": 10231.04
+        },
+        {
+          "ts": 1798776000000,
+          "equity": 10231.04
         }
       ],
-      "last_processed_ts": 1798761600000,
+      "last_processed_ts": 1798776000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10470.48
@@ -851,7 +855,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1601.84,
+      "mark_price": 1599.67,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1686,9 +1690,13 @@
         {
           "ts": 1798761600000,
           "equity": 9745.94
+        },
+        {
+          "ts": 1798776000000,
+          "equity": 9745.94
         }
       ],
-      "last_processed_ts": 1798761600000,
+      "last_processed_ts": 1798776000000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -1700,8 +1708,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9542.09,
-      "total_return_pct": -4.58,
+      "equity": 9539.32,
+      "total_return_pct": -4.61,
       "win_rate": 33.3,
       "profit_factor": 0.22,
       "max_drawdown_pct": 8.45,
@@ -1715,18 +1723,18 @@
         "entry_ts": 1798743600000,
         "qty": 49.804783,
         "notional": 2944.16,
-        "mark_price": 60.12,
-        "unrealized_pnl": -50.1,
-        "unrealized_pct": -1.7,
+        "mark_price": 60.18,
+        "unrealized_pnl": -53.09,
+        "unrealized_pct": -1.8,
         "stop_price": 61.04627880031356,
         "initial_stop": 61.04627880031356,
         "take_profit": "訊號出場",
-        "r_current": -0.52,
+        "r_current": -0.55,
         "breakeven_active": false,
-        "funding_total": -0.1274
+        "funding_total": 0.0943
       },
       "position_status": "空",
-      "mark_price": 60.12,
+      "mark_price": 60.18,
       "trades": [
         {
           "entry_ts": 1796256000000,
@@ -4948,9 +4956,13 @@
         {
           "ts": 1798783200000,
           "equity": 9539.6
+        },
+        {
+          "ts": 1798786800000,
+          "equity": 9541.32
         }
       ],
-      "last_processed_ts": 1798783200000,
+      "last_processed_ts": 1798786800000,
       "candles_count": 600,
       "warmup_ok": true,
       "peak_equity": 10420.63
@@ -5432,7 +5444,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001822663433301,
+          "rate": 1.88278260641e-05,
           "ok": true
         },
         "MANA": {
@@ -5464,7 +5476,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 0.0002032212620175,
           "ok": true
         },
         "CFX": {
@@ -6253,9 +6265,13 @@
         {
           "ts": 1798732800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798747200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798732800000,
+      "last_processed_ts": 1798747200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
@@ -6413,7 +6429,7 @@
           "ok": true
         },
         "SAND": {
-          "rate": -0.0001822663433301,
+          "rate": 1.88278260641e-05,
           "ok": true
         },
         "MANA": {
@@ -6445,7 +6461,7 @@
           "ok": true
         },
         "BICO": {
-          "rate": 5e-05,
+          "rate": 0.0002032212620175,
           "ok": true
         },
         "CFX": {
@@ -7234,9 +7250,13 @@
         {
           "ts": 1798732800000,
           "equity": 10000.0
+        },
+        {
+          "ts": 1798747200000,
+          "equity": 10000.0
         }
       ],
-      "last_processed_ts": 1798732800000,
+      "last_processed_ts": 1798747200000,
       "candles_count": 99,
       "warmup_ok": true,
       "peak_equity": 10000.0
