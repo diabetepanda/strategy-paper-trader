@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:13:52.212824Z",
+  "updated_at": "2027-01-01T02:54:41.540685Z",
   "initial_equity": 10000,
   "disclaimer": "本站僅為紙上模擬交易，不是真實下單，也不構成任何投資建議。",
   "accounts": [
@@ -21,7 +21,7 @@
       "avg_holding_hours": 72.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 49188.8,
+      "mark_price": 49269.4,
       "trades": [
         {
           "entry_ts": 1796284800000,
@@ -847,7 +847,7 @@
       "avg_holding_hours": 24.0,
       "position": null,
       "position_status": "空手",
-      "mark_price": 1588.56,
+      "mark_price": 1593.23,
       "trades": [
         {
           "entry_ts": 1796299200000,
@@ -1692,8 +1692,8 @@
       "symbol": "SOL-USDT-SWAP",
       "timeframe": "1H",
       "rules_zh": "每天早上 UTC 00:00 換新價位。用前 4 個已收盤的 UTC 日 K 算：最高價的最高是 HH、最低價的最低是 LL、收盤價的最高是 HC、收盤價的最低是 LC，Range 取 HH 減 LC、HC 減 LL 兩者較大的一個。\n上軌是今天 UTC 開盤價加 0.5 倍 Range，下軌是開盤價減 0.5 倍 Range。\n1 小時收盤站上上軌就做多，跌破下軌就做空，持倉中出現反向訊號就直接反手，永遠在場。\n緊急止損在進場價上下 2.5 倍 ATR14（1H）。被止損打掉的那一根不反手，等下一個收盤訊號再進場。沒有固定止盈。",
-      "equity": 9570.48,
-      "total_return_pct": -4.3,
+      "equity": 9548.07,
+      "total_return_pct": -4.52,
       "win_rate": 33.3,
       "profit_factor": 0.22,
       "max_drawdown_pct": 8.41,
@@ -1707,18 +1707,18 @@
         "entry_ts": 1798743600000,
         "qty": 49.804783,
         "notional": 2944.16,
-        "mark_price": 59.55,
-        "unrealized_pnl": -21.71,
-        "unrealized_pct": -0.74,
+        "mark_price": 60.0,
+        "unrealized_pnl": -44.12,
+        "unrealized_pct": -1.5,
         "stop_price": 61.04627880031356,
         "initial_stop": 61.04627880031356,
         "take_profit": "訊號出場",
-        "r_current": -0.23,
+        "r_current": -0.46,
         "breakeven_active": false,
         "funding_total": -0.1274
       },
       "position_status": "空",
-      "mark_price": 59.55,
+      "mark_price": 60.0,
       "trades": [
         {
           "entry_ts": 1796256000000,
